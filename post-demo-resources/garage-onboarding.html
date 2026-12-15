@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Garage Onboarding</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#101828;--ink2:#344054;--mut:#667085;--mut2:#98a2b3;--line:#e4e7ec;--line2:#f0f2f5;--bg:#f5f6f8;--blue:#1570c9;--blue2:#0f5fae;--blue-soft:#eef5fc;--ok:#16a34a;--ok-bg:#e9f7ef;--warn:#c2410c;--warn-bg:#fff4ec;--amber:#b45309;--amber-bg:#fef6e7;--bad:#d92d20;--bad-bg:#fef0ef;--side:256px}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue);text-decoration:none;cursor:pointer}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:grid;grid-template-columns:var(--side) minmax(0,1fr);min-height:100vh;transition:grid-template-columns .2s}
+.app.rail{--side:48px}
+/* side menu */
+.side{position:sticky;top:0;height:100vh;background:#fff;border-right:1px solid var(--line);overflow-y:auto;overflow-x:hidden}
+.logo{display:flex;align-items:center;height:60px;padding:0 20px;border-bottom:1px solid var(--line)}
+.logo b{font-size:22px;font-weight:700;color:#0b4f9c;letter-spacing:-.6px}.logo b i{font-style:normal;color:#1f7ae0}
+.logo small{display:block;font-size:7px;letter-spacing:.5px;color:#0b4f9c;text-transform:uppercase;margin-top:1px}
+.grp{margin:12px 12px 0;background:#fff;border:1px solid var(--line);border-radius:10px}
+.grp-h{display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:500;color:var(--ink2);cursor:pointer;font-size:14px}
+.grp-h .ch{margin-left:auto;color:var(--mut)}
+.grp-b{padding:0 6px 8px}
+.nv{display:flex;align-items:center;gap:8px;padding:9px 12px 9px 32px;border-radius:8px;color:var(--ink2);cursor:pointer;font-size:14px;line-height:1.3}
+.nv:hover{background:var(--bg)}
+.nv.on{background:#101828;color:#fff;border-left:3px solid #101828}
+.nv .bd{margin-left:auto;font-size:11.5px;font-weight:600;background:#eaecf0;color:var(--ink2);border-radius:999px;padding:1px 7px}
+.nv.on .bd{background:#fff;color:#101828}
+.nv.off{color:var(--mut)}
+.railbox{display:none;flex-direction:column;align-items:center;gap:6px;padding:12px 0}
+.railbox .lg{width:32px;height:32px;border-radius:9px;background:#101828;color:#fff;display:grid;place-items:center;margin-bottom:10px}
+.railbox span{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;color:var(--ink2);cursor:pointer}
+.railbox span.on,.railbox span:hover{background:var(--bg)}
+.app.rail .logo,.app.rail .grp{display:none}.app.rail .railbox{display:flex}
+/* top bar + tabs */
+.top{position:sticky;top:0;z-index:20;background:#fff}
+.bar{height:60px;display:flex;align-items:center;gap:14px;padding:0 24px;border-bottom:1px solid var(--line)}
+.ib{width:34px;height:34px;display:grid;place-items:center;border-radius:8px;border:0;background:none;color:var(--ink2);cursor:pointer;position:relative;flex:none}
+.ib:hover{background:var(--bg)}
+.ib .dot{position:absolute;top:2px;right:2px;width:15px;height:15px;border-radius:50%;background:var(--bad);color:#fff;font-size:9px;display:grid;place-items:center;font-weight:700}
+.crumbs{color:var(--mut);white-space:nowrap}.crumbs b{color:var(--ink);font-weight:600}
+.srch{flex:1;max-width:400px;display:flex;align-items:center;gap:8px;height:36px;border-radius:9px;background:var(--bg);padding:0 12px;color:var(--mut)}
+.srch input{border:0;background:none;outline:0;flex:1;font-size:13.5px}.srch kbd{font-family:inherit;font-size:10.5px;background:#fff;border:1px solid var(--line);border-radius:5px;padding:1px 5px;color:var(--mut)}
+.who{margin-left:auto;display:flex;align-items:center;gap:6px;height:30px;padding:0 10px;border-radius:999px;background:#eaf2fd;color:var(--blue);font-size:12.5px;font-weight:600}
+.who select{border:0;background:none;color:var(--blue);font-weight:600;font-size:12.5px;outline:0;cursor:pointer}
+.tabs{display:flex;align-items:flex-end;gap:2px;padding:0 20px;border-bottom:1px solid var(--line);height:52px;background:#fff}
+.tb{display:flex;align-items:center;gap:8px;padding:0 14px;height:44px;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;font-size:14px}
+.tb.on{color:var(--ink);font-weight:500;border-color:var(--blue);background:#fafbfc;border-radius:8px 8px 0 0}
+.tb .x{color:var(--blue);font-size:15px;margin-left:6px}
+.tabs .sp{margin-left:auto;display:flex;gap:6px;color:var(--blue);padding-bottom:12px}
+/* page */
+.page{padding:28px 24px 40px}
+.bc{display:flex;gap:10px;align-items:center;color:var(--mut);font-size:14px;margin-bottom:10px}.bc b{color:var(--ink);font-weight:500}.bc a{color:var(--mut)}
+h1{font-size:19px;font-weight:600;margin:0}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:40px;padding:0 18px;border-radius:7px;border:1px solid var(--blue);background:#fff;color:var(--blue);font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap}
+.btn.p{background:var(--blue);color:#fff}.btn.p:hover{background:var(--blue2)}
+.btn.red{border-color:#f3c1bd;color:var(--bad)}
+.btn.ok{border-color:#a6d9b9;color:var(--ok);background:var(--ok-bg)}
+.btn.sm{height:32px;padding:0 12px;font-size:13px}
+.btn[disabled]{background:#98a2b3;border-color:#98a2b3;color:#fff;cursor:not-allowed}
+.btn.ghost{border-color:var(--line);color:var(--mut);height:30px;padding:0 10px;font-size:12px}
+/* list */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:42px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;min-height:86px;cursor:pointer}
+.kpi span{display:block;font-size:10.5px;font-weight:500;color:var(--mut);letter-spacing:.2px;text-transform:uppercase}
+.kpi b{display:block;font-size:24px;font-weight:600;margin-top:10px}
+.kpi.on{border-color:var(--blue)}
+.tools{display:flex;gap:10px;margin-bottom:22px;align-items:center}
+.tools .in{width:460px;height:36px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:#fff;font-size:13px}
+.tools select{height:36px;border:1px solid var(--line);border-radius:999px;padding:0 14px;background:#fff;font-weight:500}
+.tw{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+.tw th{background:#f9fafb;text-align:left;font-size:10.5px;font-weight:500;color:var(--mut);text-transform:uppercase;letter-spacing:.3px;padding:16px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tw td{padding:14px 16px;border-bottom:1px solid var(--line2);font-size:13.5px;vertical-align:middle}
+.tw tr.r:hover td{background:#fafbfc;cursor:pointer}
+.sub{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.tf{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:12.5px;color:var(--mut)}
+.pg{display:flex;gap:6px}.pg span{width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;font-size:12px}.pg span.on{background:#101828;color:#fff;border-color:#101828}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill.draft{background:#f2f4f7;color:var(--ink2)}.pill.active{background:var(--ok-bg);color:var(--ok)}.pill.kyc{background:var(--warn-bg);color:var(--warn)}.pill.hoc{background:#f4f0fe;color:#6d3fd1}.pill.ret{background:var(--amber-bg);color:var(--amber)}.pill.rej{background:var(--bad-bg);color:var(--bad)}.pill.mig{background:#f2f4f7;color:var(--mut);font-size:11px}
+/* wizard */
+.wz{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:calc(100vh - 112px)}
+.stp{background:#fff;border-right:1px solid var(--line);padding:30px 20px}
+.st{display:flex;gap:14px;align-items:flex-start;position:relative;padding-bottom:30px;cursor:pointer}
+.st:not(:last-child):after{content:"";position:absolute;left:15px;top:34px;bottom:2px;width:2px;background:var(--line)}
+.st.done:not(:last-child):after{background:var(--ok)}
+.st .c{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);background:#fff;display:grid;place-items:center;font-size:12px;color:var(--mut);flex:none}
+.st.on .c{background:#101828;border-color:#101828;color:#fff}
+.st.done .c{background:var(--ok);border-color:var(--ok);color:#fff}
+.st.err .c{background:var(--bad);border-color:var(--bad);color:#fff}
+.st .l{font-size:14px;font-weight:500;line-height:1.35;padding-top:6px;color:var(--ink)}
+.wm{padding:28px 20px 0;min-width:0;display:flex;flex-direction:column}
+.chip{display:inline-flex;align-items:center;gap:6px;height:26px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:12px;color:var(--ink2)}
+.chip:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mut2)}
+.sth{font-size:15px;font-weight:600;margin:26px 0 22px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:28px;overflow:hidden}
+.sec-h{display:flex;align-items:center;gap:12px;padding:16px 24px;background:#fafbfc;border-bottom:1px solid var(--line);cursor:pointer}
+.sec-h .n{width:20px;height:20px;border-radius:4px;background:#101828;color:#fff;font-size:11px;display:grid;place-items:center;flex:none}
+.sec-h .t{font-size:15px;font-weight:500}
+.sec-h .rt{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600}
+.sec-h .tag{font-size:11px;font-weight:600;color:var(--amber);background:var(--amber-bg);padding:2px 8px;border-radius:999px}
+.sec.closed .sec-b{display:none}
+.sec-b{padding:24px}
+.sec-b .lead{color:var(--mut);margin:0 0 22px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 22px}
+.f{display:flex;flex-direction:column;gap:7px;min-width:0}.f.full{grid-column:1/-1}
+.f label{font-size:13.5px;font-weight:500;color:var(--ink)}.f label .rq{color:var(--bad)}
+.f input,.f select,.f textarea{height:40px;border:1px solid #d0d5dd;border-radius:6px;padding:0 12px;background:#fff;font-size:14px;outline:0;width:100%}
+.f textarea{height:64px;padding:10px 12px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #e3eefb}
+.f input[readonly]{background:#f9fafb;color:var(--mut2)}
+.f .h{font-size:13px;color:var(--mut)}
+.f .e{font-size:12.5px;color:var(--bad)}
+.f.bad input,.f.bad select,.f.bad textarea{border-color:var(--bad)}
+.rad{display:flex;gap:22px;align-items:center;min-height:40px;flex-wrap:wrap}
+.rad label{display:flex;gap:8px;align-items:center;font-weight:400;cursor:pointer;font-size:14px}
+.rad input{width:18px;height:18px;accent-color:var(--blue);margin:0}
+.cps{display:flex;flex-wrap:wrap;gap:8px}
+.cp{height:32px;padding:0 13px;border:1px solid #d0d5dd;border-radius:999px;background:#fff;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13.5px;color:var(--ink2)}
+.cp.on{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.cp.ok{border-color:#a6d9b9;background:var(--ok-bg);color:var(--ok);cursor:default}.cp.no{border-color:#f3c1bd;background:var(--bad-bg);color:var(--bad);cursor:default}
+.it{width:100%;border:1px solid var(--line);border-radius:8px;border-collapse:separate;border-spacing:0;overflow:hidden}
+.it th{background:#f9fafb;text-align:left;font-size:10.5px;font-weight:500;color:var(--mut);text-transform:uppercase;padding:14px 8px;border-bottom:1px solid var(--line)}
+.it td{padding:8px;border-bottom:1px solid var(--line2);vertical-align:middle}
+.it tr:last-child td{border-bottom:0}
+.it input,.it select{width:100%;height:40px;border:1px solid #d0d5dd;border-radius:6px;padding:0 10px;background:#fff;font-size:13.5px}
+.it .x{border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;width:30px}
+.it .lb{font-weight:500;font-size:13.5px;padding-left:12px;white-space:nowrap}
+.hrs td{padding:8px 10px}.hrs input[type=time]{height:38px;width:120px}
+.empty{border:1px solid var(--line);border-radius:10px;padding:34px;text-align:center;color:var(--ink2);font-weight:500}
+.empty .ic{color:var(--mut2);margin-bottom:10px}
+.docs-h{font-size:13.5px;font-weight:500;margin:0 0 12px}
+.dr{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 16px;margin-bottom:10px;flex-wrap:wrap}
+.dr .dt{width:8px;height:8px;border-radius:50%;background:var(--mut2);flex:none}.dr.up .dt{background:var(--ok)}
+.dr .nm{flex:1;min-width:200px;font-weight:500;font-size:14px}
+.dr .rq{font-size:12px;font-weight:600;color:var(--amber);background:var(--amber-bg);padding:2px 8px;border-radius:999px}
+.dr .op{font-size:12px;color:var(--mut);background:#f2f4f7;padding:2px 8px;border-radius:999px}
+.dr input[type=date]{height:38px;border:1px solid #d0d5dd;border-radius:6px;padding:0 10px;width:150px}
+.dr .fl{display:flex;align-items:center;gap:6px;width:190px;height:30px;border-radius:6px;background:#f2f4f7;padding:0 10px;font-size:12px;color:var(--ink2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.dr.bad{border-color:var(--bad)}
+.ban{display:flex;gap:10px;align-items:flex-start;border-radius:8px;padding:14px 16px;margin-bottom:22px;font-size:14px}
+.ban.info{background:#eef5fc;color:var(--ink)}.ban.info .i{color:var(--blue)}
+.ban.ok{background:var(--ok-bg);border:1px solid #a6d9b9}.ban.bad{background:var(--bad-bg);border:1px solid #f3c1bd}.ban.warn{background:var(--amber-bg);border:1px solid #f5d9a8}
+.ban b{display:block;margin-bottom:2px}
+.ab{position:sticky;bottom:0;margin:12px -20px 0;background:#fff;border-top:1px solid var(--line);padding:14px 32px;display:flex;gap:12px;align-items:center;z-index:5}
+.ab .msg{flex:1;color:var(--bad);font-size:13px}
+.rv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.rv .sec{margin:0}
+.kv{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;padding:9px 0;font-size:13.5px}
+.kv span{color:var(--mut);font-size:12.5px}
+.ring{width:30px;height:30px}
+.cmp{color:var(--ok);background:var(--ok-bg);padding:3px 8px;border-radius:6px;font-size:12px}
+.fix{color:var(--bad);background:var(--bad-bg);padding:3px 8px;border-radius:6px;font-size:12px}
+.chk{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:22px 0 0;cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--blue)}
+/* record */
+.trk .st{cursor:default}
+.act .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.log{border-left:2px solid var(--line);margin-left:6px;padding-left:16px}
+.log div{position:relative;padding:0 0 14px}.log div:before{content:"";position:absolute;left:-22px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.log small{display:block;color:var(--mut);font-size:12px;margin-top:2px}
+/* modal + toast */
+.mb{position:fixed;inset:0;background:rgba(16,24,40,.45);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.md{background:#fff;border-radius:12px;padding:24px;width:480px;max-width:100%}
+.md h3{margin:0 0 6px;font-size:17px}.md p{margin:0 0 14px;color:var(--mut)}
+.md textarea{width:100%;height:90px;border:1px solid #d0d5dd;border-radius:6px;padding:10px}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#101828;color:#fff;padding:11px 18px;border-radius:8px;font-size:13px;opacity:0;transition:.25s;pointer-events:none;z-index:60}
+#toast.show{opacity:1}
+.af{border:1px dashed #d0d5dd;background:#fff;color:var(--mut);border-radius:7px;height:32px;padding:0 10px;font-size:12px;cursor:pointer}
+@media (max-width:1100px){.g3{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.rv{grid-template-columns:1fr}}
+@media (max-width:760px){.app{grid-template-columns:0 minmax(0,1fr)}.side{display:none}.g3{grid-template-columns:1fr}.wz{grid-template-columns:1fr}.stp{display:none}.kpis{grid-template-columns:1fr 1fr}.srch,.crumbs{display:none}.tools{flex-wrap:wrap}.tools .in{width:100%}.page{padding:20px 16px}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" id="side"></aside>
+  <div>
+    <div class="top">
+      <div class="bar">
+        <button class="ib" onclick="toggleSide()" title="Collapse or expand the menu" aria-label="Toggle menu"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg></button>
+        <div class="crumbs" id="crumbs"></div>
+        <label class="srch"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input placeholder="Search…" aria-label="Search"><kbd>⌘K</kbd></label>
+        <div class="who" title="Switch login to see each role's view"><svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><select id="role" onchange="setRole(this.value)"></select></div>
+        <button class="ib" title="Notifications"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span class="dot">1</span></button>
+        <button class="ib" title="Settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg></button>
+      </div>
+      <div class="tabs" id="tabs"></div>
+    </div>
+    <div id="page"></div>
+  </div>
+</div>
+<div id="modal"></div>
+<div id="toast"></div>
+<script>
+/* ═══ Reference data ═══ */
+var ROLES={ NE:{label:'Network Executive',user:'Mariam Al-Kuwari'}, KYC:{label:'KYC team',user:'Noora Al-Sada'}, HOC:{label:'Head of Claims',user:'Khalid Al-Thani'}, SA:{label:'Super Admin',user:'John Doe'} };
+var DAYS=['Saturday','Sunday','Monday','Tuesday','Wednesday','Thursday','Friday'];
+var CITIES=['Doha','Al Rayyan','Al Wakrah','Al Khor','Lusail','Umm Salal','Al Daayen','Dukhan'];
+var BANKS=['Qatar National Bank (QNB)','Commercial Bank of Qatar','Doha Bank','Qatar Islamic Bank (QIB)','Masraf Al Rayan','Dukhan Bank','Ahli Bank','HSBC Qatar'];
+var GARAGE_CAT=['General Workshop','Body Shop','Accident Repair Center','Mechanical Workshop','Auto Electrical','Multi-Service Center','EV Specialist','Commercial / Heavy Vehicle'];
+var COVERAGE=['Basic','Standard','Accident Repair','Full Service','Specialist'];
+var SEGMENTS=['Private Car','SUV / MPV','Light Commercial Vehicle','Truck','Bus','Motorcycle','Fleet','Mixed'];
+var SERVICES=['Body repair','Paint and spray booth','Mechanical repair','Electrical','AC repair','Glass and windscreen','Tyres and alignment','Diagnostics','ADAS calibration','Hybrid and EV repair','Vehicle storage','Towing (RSA)'];
+var CLASSES=['Cars & SUVs','Commercial & heavy','Motorcycles'];
+var MAKES=['Toyota','Nissan','Lexus','Land Rover','Mercedes-Benz','BMW','Hyundai','Kia','Ford','Chevrolet','GMC','Mitsubishi','Honda','Mazda','Audi','Volkswagen','Porsche','Jeep','Dodge','Infiniti','Genesis','Range Rover','MG','Changan','Geely','Haval','Suzuki','Isuzu','Tesla','BYD'];
+var DOCS=[
+  { id:'cr',   at:'profile',   label:'Commercial Registration (CR) certificate', rule:'M', exp:'crExpiry' },
+  { id:'tl',   at:'profile',   label:'Municipality trade licence',                rule:'M', exp:'tlExpiry' },
+  { id:'estc', at:'profile',   label:'Establishment Card',                        rule:'M', exp:'estExpiry' },
+  { id:'taxc', at:'profile',   label:'Tax Card',                                  rule:'M' },
+  { id:'aoa',  at:'profile',   label:'Articles of Association',                   rule:'C', why:'the legal form is W.L.L., LLC or Partnership', need:function(d){ return ['W.L.L.','LLC','Partnership'].indexOf(d.legalForm)>-1; } },
+  { id:'ids',  at:'contacts',  label:'Owner / signatory ID copies (QID / passport)', rule:'M', exp:true },
+  { id:'auth', at:'contacts',  label:'Signatory power of attorney',              rule:'C', why:'a signatory is not an owner', need:function(d){ var on=(d.owners||[]).map(function(o){ return nm(o.name); }); return (d.signatories||[]).some(function(s){ return s.name && on.indexOf(nm(s.name))<0; }); } },
+  { id:'bank', at:'bank',      label:'Bank letter (IBAN confirmation)',           rule:'M' },
+  { id:'agr',  at:'agreement', label:'Signed garage agreement',                   rule:'M', exp:'agTo' }
+];
+var STEPS=[ {id:'profile',label:'Garage details'}, {id:'services',label:'Services & vehicles'}, {id:'contacts',label:'Contacts & users'}, {id:'bank',label:'Bank details'}, {id:'agreement',label:'Agreement & documents'}, {id:'review',label:'Review & submit'} ];
+/* Field schema: sections per step. t: text|number|date|select|radio|email|tel|ta. c: custom renderer */
+var F={
+  profile:[
+    { h:'Garage', d:'Legal identity as on the Commercial Registration', f:[
+      { id:'legalName', l:'Garage name (legal, English)', req:1, ro:1, hint:'From the duplicate check' },
+      { id:'tradeName', l:'Trade name', req:1, hint:'The name the garage sees on its profile' },
+      { id:'garageType', l:'Garage type', req:1, hint:'e.g. Auto repair + auto body shop' },
+      { id:'yearEst', l:'Year established', t:'number', req:1 },
+      { id:'expYears', l:'Years in motor insurance', t:'number' },
+      { id:'staff', l:'Employees / technicians', t:'number' },
+      { id:'usesPortal', l:'Uses Garage Portal', t:'radio', o:['Yes','No'], req:1, hint:'No = the surveyor completes claim jobs for this garage' } ] },
+    { h:'Registration and tax', d:'From the CR, trade licence, establishment card and Tax Card — upload them at the end of this step', f:[
+      { id:'legalForm', l:'Legal form', t:'select', o:['W.L.L.','LLC','Sole proprietorship','Partnership'], req:1 },
+      { id:'crNo', l:'CR number', req:1, ro:1, hint:'From the duplicate check' },
+      { id:'crExpiry', l:'CR expiry', t:'date', req:1, fut:1 },
+      { id:'tlNo', l:'Trade licence number', req:1, ro:1 },
+      { id:'tlExpiry', l:'Trade licence expiry', t:'date', req:1, fut:1 },
+      { id:'estNo', l:'Establishment card number', req:1, ro:1 },
+      { id:'estExpiry', l:'Establishment card expiry', t:'date', req:1, fut:1 },
+      { id:'taxNo', l:'Tax Identification Number (TIN)', req:1 },
+      { id:'taxStatus', l:'Tax status', t:'select', o:['Registered','Not registered','Exempt'], req:1 } ] },
+    { h:'Network', d:'How the garage sits in the Al Koot network', f:[
+      { id:'category', l:'Network relationship', t:'radio', o:['Panel','Agency'], req:1, hint:'Agency = authorised workshop for one make' },
+      { id:'garageCat', l:'Garage category', t:'select', o:GARAGE_CAT, req:1 },
+      { id:'coverage', l:'Service coverage level', t:'select', o:COVERAGE, req:1 },
+      { id:'segment', l:'Primary vehicle segment', t:'select', o:SEGMENTS, req:1 },
+      { id:'preferred', l:'Preferred tag', t:'radio', o:['No','Yes'], req:1, hint:'Al Koot only — shown first at allocation, not shown to the garage' } ] },
+    { h:'Main location', d:'Address and GPS shown on the garage profile', f:[
+      { id:'location', l:'Address', req:1, full:1 },
+      { id:'building', l:'Building no.' }, { id:'street', l:'Street no.' }, { id:'zone', l:'Zone no.' },
+      { id:'city', l:'City', t:'select', o:CITIES, req:1 }, { id:'poBox', l:'PO Box' },
+      { id:'gps', l:'GPS coordinates', req:1, pin:1 }, { id:'mainBays', l:'Bays at this location', t:'number' } ] },
+    { h:'Working hours', d:'Day by day, with the break', c:'hours' },
+    { h:'Holiday calendar', d:'Public holidays and the workshop\'s hours on each', c:'holidays' },
+    { h:'Other locations', d:'Branches where the garage also repairs vehicles. The main location above is location 1', c:'branches' },
+    { h:'Online presence', d:'Contact channels shown on the garage profile', f:[
+      { id:'mapsUrl', l:'Google Maps link', url:1 }, { id:'website', l:'Website', url:1 },
+      { id:'rating', l:'Google rating (0–5)', t:'number' }, { id:'reviews', l:'Review count', t:'number' },
+      { id:'insNetwork', l:'Insurance network', hint:'e.g. AlKoot workshop list: Yes' },
+      { id:'phones', l:'Phones', req:1, hint:'Separate numbers with " / "' }, { id:'emails', l:'E-mails', req:1 } ] }
+  ],
+  services:[
+    { h:'Services offered', d:'Shown on the garage profile as service tags', c:'services' },
+    { h:'Vehicles serviced', d:'Vehicle classes and makes — used to match claims to garages', c:'vehicles' },
+    { h:'Capacity', d:'Shown on the profile as capacity', f:[ { id:'bays', l:'Total bays', t:'number', req:1 }, { id:'capDay', l:'Vehicles per day', t:'number', req:1 } ] }
+  ],
+  contacts:[
+    { h:'Points of contact', d:'Primary, claims and finance contacts are required. The claims contact is printed on transfer letters', c:'contacts' },
+    { h:'Portal users', d:'Login e-mails for the Garage Portal. Users get an invite at go-live. At least one Garage Admin', c:'users' },
+    { h:'Owners (20% or more, or control) — screened for KYC', c:'owners' },
+    { h:'Authorised signatories', c:'signatories' },
+    { h:'Declarations', d:'Screened with the owners for KYC', f:[
+      { id:'pep', l:'Politically exposed person (owner / UBO)?', t:'radio', o:['No','Yes'], req:1 },
+      { id:'coi', l:'Related to Al Koot staff?', t:'radio', o:['No','Yes'], req:1 },
+      { id:'declNote', l:'Details (if Yes)', req:function(d){ return d.pep==='Yes'||d.coi==='Yes'; } } ] }
+  ],
+  bank:[
+    { h:'Bank account', d:'Account for garage payments — the holder must match the legal name', f:[
+      { id:'holder', l:'Account holder', req:1 }, { id:'bankName', l:'Bank', t:'select', o:BANKS, req:1 }, { id:'branch', l:'Branch' },
+      { id:'iban', l:'IBAN', req:1, iban:1, hint:'QA + 2 check digits + 4-letter bank code + 21 characters' }, { id:'swift', l:'SWIFT / BIC' },
+      { id:'terms', l:'Payment terms (days from invoice approval)', t:'number', req:1 } ] }
+  ],
+  agreement:[
+    { h:'Agreement', d:'Panel or Agency workshop agreement', f:[
+      { id:'agTemplate', l:'Agreement type', t:'select', o:['Panel workshop agreement','Agency workshop agreement'], req:1 },
+      { id:'agRef', l:'Agreement number', ro:1 }, { id:'agFrom', l:'Start date', t:'date', req:1 },
+      { id:'agYears', l:'Validity', t:'select', o:['1 year','2 years','3 years'], req:1 }, { id:'agTo', l:'End date', ro:1, hint:'Calculated' },
+      { id:'agRenew', l:'Auto-renewal', t:'radio', o:['Yes','No'], req:1 }, { id:'agNotice', l:'Notice period (days)', t:'number', req:1 } ] },
+    { h:'Service levels', d:'Al Koot defaults, used for the claim timers — change only if agreed otherwise', f:[
+      { id:'sAccept', l:'Accept a job within (hours)', t:'number', req:1 }, { id:'sEstimate', l:'Estimate within (hours of receipt)', t:'number', req:1 },
+      { id:'sRepair', l:'Start repair after LPO (hours)', t:'number', req:1 }, { id:'sSupp', l:'Supplementary after strip-down (hours)', t:'number', req:1 } ] },
+    { h:'All documents', d:'Collected at each step — every document in one place before submission', c:'alldocs' },
+    { h:'Additional documents', d:'Optional — anything else Al Koot needs for this garage', c:'extra' }
+  ]
+};
+
+/* ═══ Helpers ═══ */
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function q(s){ return "'"+String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'")+"'"; }
+function today(){ return new Date().toISOString().slice(0,10); }
+function addDays(d,n){ var x=new Date(d); x.setDate(x.getDate()+n); return x.toISOString().slice(0,10); }
+function addYears(d,n){ var x=new Date(d); x.setFullYear(x.getFullYear()+n); x.setDate(x.getDate()-1); return x.toISOString().slice(0,10); }
+function fmtD(d){ if(!d) return '—'; var x=new Date(d); return isNaN(x)?d:x.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}); }
+function fmtT(t){ var x=new Date(t); return x.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+'<span class="sub">'+x.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</span>'; }
+function nm(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').replace(/\b(w l l|llc|co|the)\b/g,'').trim(); }
+function num(s){ return String(s||'').replace(/[\s-]/g,'').toUpperCase(); }
+function phone(s){ var d=String(s||'').replace(/\D/g,''); if(d.length===8) d='974'+d; return d; }
+function ibanOk(s){ s=num(s); if(!/^QA\d{2}[A-Z]{4}[A-Z0-9]{21}$/.test(s)) return false; var r=s.slice(4)+s.slice(0,4), t=''; for(var i=0;i<r.length;i++){ var c=r.charCodeAt(i); t+= c>64 ? (c-55) : r[i]; } var m=0; for(var j=0;j<t.length;j++) m=(m*10+(+t[j]))%97; return m===1; }
+function makeIban(bk){ var acc=''; for(var i=0;i<21;i++) acc+=Math.floor(Math.random()*10); for(var c=2;c<99;c++){ var s='QA'+String(c).padStart(2,'0')+bk+acc; if(ibanOk(s)) return s; } return 'QA00'+bk+acc; }
+function grpIban(s){ return num(s).replace(/(.{4})/g,'$1 ').trim(); }
+function rnd(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function digits(n){ var s=''; for(var i=0;i<n;i++) s+=Math.floor(Math.random()*10); return s; }
+function toast(m){ var t=document.getElementById('toast'); t.textContent=m; t.className='show'; clearTimeout(t._h); t._h=setTimeout(function(){ t.className=''; },2600); }
+function I(p,st){ return '<svg class="i" viewBox="0 0 24 24"'+(st?' style="'+st+'"':'')+'>'+p+'</svg>'; }
+var IC={ chev:'<path d="m6 9 6 6 6-6"/>', up:'<path d="m18 15-6-6-6 6"/>', check:'<path d="M5 12l5 5 9-10"/>', back:'<path d="M19 12H5M11 18l-6-6 6-6"/>', fwd:'<path d="M5 12h14M13 6l6 6-6 6"/>', plus:'<path d="M12 5v14M5 12h14"/>', clip:'<path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', x:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>', warn:'<path d="M12 3 2 21h20z"/><path d="M12 10v4M12 17h.01"/>' };
+
+/* ═══ State ═══ */
+var KEY='go-v3', S={ view:'list', id:null, step:0, role:'NE', q:'', fSt:'all', kpi:'all', showErr:false, closed:{}, rail:false, start:null };
+var G=[];
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(G)); }catch(e){} }
+function load(){ try{ var j=localStorage.getItem(KEY); if(j) return JSON.parse(j); }catch(e){} return seed(); }
+function V(id){ return G.find(function(v){ return v.id===id; }); }
+function me(){ return ROLES[S.role]; }
+function log(v,w){ v.log.push({ t:new Date().toISOString(), who:me().user+' · '+me().label, what:w }); v.updatedAt=new Date().toISOString(); save(); }
+function hoursDef(){ var h={}; DAYS.forEach(function(d){ h[d]= d==='Friday'?{open:false,from:'',to:'',bFrom:'',bTo:''}:{open:true,from:'07:30',to:'18:30',bFrom:'13:00',bTo:'14:00'}; }); return h; }
+function holDef(){ return [{date:'2026-12-18',name:'Qatar National Day',closed:true,from:'',to:''},{date:'2027-02-09',name:'National Sport Day',closed:false,from:'14:00',to:'23:00'},{date:'2027-03-20',name:'Eid al-Fitr (3 days)',closed:true,from:'',to:''},{date:'2027-05-27',name:'Eid al-Adha (3 days)',closed:true,from:'',to:''}]; }
+function newD(s){ return { legalName:s.legalName, crNo:s.crNo, tlNo:s.tlNo, estNo:s.estNo, phones:s.mobile, emails:s.email, tradeName:'', usesPortal:'Yes', preferred:'No', taxStatus:'Registered', hours:hoursDef(), holidays:holDef(), branches:[], services:[], classes:[], allMakes:false, makes:[], contacts:{ primary:{name:'',role:'',mobile:s.mobile,email:s.email,wa:'Yes'}, secondary:{name:'',role:'',mobile:'',email:'',wa:'No'}, claims:{name:'',role:'',mobile:'',email:'',wa:'Yes'}, finance:{name:'',role:'',mobile:'',email:'',wa:'No'} }, users:[], owners:[{name:'',id:'',exp:'',nat:'Qatari',pct:''}], signatories:[{name:'',id:'',auth:'All'}], pep:'No', coi:'No', agTemplate:'Panel workshop agreement', agYears:'1 year', agRenew:'Yes', agNotice:'60', agFrom:today(), agTo:addYears(today(),1), sAccept:'24', sEstimate:'24', sRepair:'24', sSupp:'24', terms:'30', extra:[] }; }
+function nextId(){ return 'VND-'+String(1+G.reduce(function(a,v){ return Math.max(a,parseInt(v.id.slice(4),10)); },0)).padStart(4,'0'); }
+function pendingWith(v){ return { 'Draft':'Network Executive','Returned for Correction':'Network Executive','Pending KYC Review':'KYC team','Pending HoC Approval':'Head of Claims' }[v.status]||'—'; }
+function mine(v){ return S.role!=='SA' && pendingWith(v)===me().label; }
+function pillCls(st){ return { 'Draft':'draft','Active':'active','Pending KYC Review':'kyc','Pending HoC Approval':'hoc','Returned for Correction':'ret','Rejected':'rej' }[st]||'draft'; }
+function pill(st){ return '<span class="pill '+pillCls(st)+'">'+esc(st)+'</span>'; }
+
+/* ═══ Validation ═══ */
+function isReq(f,d){ return typeof f.req==='function'?f.req(d):!!f.req; }
+function fErr(f,d){ var v=d[f.id], empty=v==null||String(v).trim()==='';
+  if(isReq(f,d)&&empty) return 'Required'; if(empty) return '';
+  if(f.fut && v<=today()) return 'Must be a future date';
+  if(f.t==='email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) return 'Enter a valid e-mail';
+  if(f.iban && !ibanOk(v)) return 'Not a valid Qatar IBAN';
+  if(f.url && !/^https?:\/\/\S+\.\S+/.test(v)) return 'Start with http:// or https://';
+  if(f.id==='rating' && (+v<0||+v>5)) return 'From 0 to 5';
+  if(f.id==='yearEst' && (+v<1900||+v>new Date().getFullYear())) return 'Enter a valid year';
+  return ''; }
+function docNeeded(x,d){ return x.rule==='M' || (x.need && x.need(d)); }
+function docErr(v,x){ var u=v.docs[x.id]; if(!docNeeded(x,v.d)) return ''; if(!u||!u.file) return 'Upload required'; var ex=docExp(v,x); if(x.exp && !ex) return 'Valid-until date required'; if(ex && ex<=today()) return 'Document has expired'; return ''; }
+function docExp(v,x){ if(typeof x.exp==='string') return v.d[x.exp]; return (v.docs[x.id]||{}).expiry; }
+var EM=/^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+function customErr(c,v){ var d=v.d, e=[];
+  if(c==='hours'){ var op=DAYS.filter(function(x){ return d.hours[x].open; }); if(!op.length) e.push('Mark at least one day open'); op.forEach(function(x){ var h=d.hours[x]; if(!h.from||!h.to||h.from>=h.to) e.push(x+': opening time must be before closing time'); if((h.bFrom||h.bTo)&&(!h.bFrom||!h.bTo||h.bFrom>=h.bTo||h.bFrom<h.from||h.bTo>h.to)) e.push(x+': break must sit within the opening hours'); }); }
+  if(c==='holidays') d.holidays.forEach(function(h,i){ if(!h.date||!h.name) e.push('Holiday '+(i+1)+': date and name are required'); if(!h.closed&&(!h.from||!h.to||h.from>=h.to)) e.push('Holiday '+(i+1)+': check the hours'); });
+  if(c==='branches') d.branches.forEach(function(b,i){ if(!b.name||!b.address||!b.city||!b.gps) e.push('Location '+(i+2)+': name, address, city and GPS are required'); });
+  if(c==='services' && !d.services.length) e.push('Pick at least one service');
+  if(c==='vehicles'){ if(!d.classes.length) e.push('Pick at least one vehicle class'); if(d.category==='Agency'){ if(d.allMakes||d.makes.length!==1) e.push('An Agency garage services exactly one make'); } else if(!d.allMakes&&!d.makes.length) e.push('Choose All makes or pick the makes'); }
+  if(c==='contacts') ['primary','claims','finance'].forEach(function(k){ var x=d.contacts[k]; if(!x.name||!x.role||phone(x.mobile).length<11||!EM.test(x.email||'')) e.push(cap(k)+' contact: name, role, mobile with country code and e-mail are required'); });
+  if(c==='users' && d.usesPortal==='Yes'){ if(!d.users.some(function(u){ return u.role==='Garage Admin'; })) e.push('Add at least one Garage Admin'); d.users.forEach(function(u,i){ if(!u.name||!EM.test(u.email||'')) e.push('User '+(i+1)+': name and a valid login e-mail are required'); }); }
+  if(c==='owners'){ var ow=d.owners.filter(function(o){ return o.name; }); if(!ow.length) e.push('Add at least one owner'); ow.forEach(function(o,i){ if(!o.id||!o.exp||!o.pct) e.push('Owner '+(i+1)+': ID, ID expiry and % are required'); else if(o.exp<=today()) e.push('Owner '+(i+1)+': ID has expired'); }); var t=ow.reduce(function(a,o){ return a+(+o.pct||0); },0); if(t>100) e.push('Ownership adds up to '+t+'%'); }
+  if(c==='signatories'){ var sg=d.signatories.filter(function(s){ return s.name; }); if(!sg.length) e.push('Add at least one authorised signatory'); sg.forEach(function(s,i){ if(!s.id) e.push('Signatory '+(i+1)+': ID is required'); }); }
+  if(c==='extra') d.extra.forEach(function(x,i){ if(!x.name||!x.file) e.push('Additional document '+(i+1)+': name and file are required'); });
+  return e; }
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function secErr(s,v){ var e=[]; if(s.f) s.f.forEach(function(f){ var m=fErr(f,v.d); if(m) e.push(f.l+': '+m); }); if(s.c) customErr(s.c,v).forEach(function(m){ e.push(m); }); return e; }
+function docsOf(st,v){ return DOCS.filter(function(x){ return x.at===st && docNeeded(x,v.d); }); }
+function stepErr(st,v){ var e=[]; (F[st]||[]).forEach(function(s){ secErr(s,v).forEach(function(m){ e.push(m); }); }); docsOf(st,v).forEach(function(x){ var m=docErr(v,x); if(m) e.push(x.label+': '+m); }); return e; }
+function allErr(v){ var o={}; STEPS.forEach(function(s){ if(s.id!=='review') o[s.id]=stepErr(s.id,v); }); return o; }
+function secPct(s,v){ var t=0,ok=0; if(s.f) s.f.forEach(function(f){ if(isReq(f,v.d)){ t++; if(!fErr(f,v.d)) ok++; } }); if(s.c){ t++; if(!customErr(s.c,v).length) ok++; } return t?Math.round(ok*100/t):100; }
+function docPct(st,v){ var l=docsOf(st,v); if(!l.length) return 100; return Math.round(l.filter(function(x){ return !docErr(v,x); }).length*100/l.length); }
+function stepPct(st,v){ var l=(F[st]||[]).map(function(s){ return secPct(s,v); }); if(docsOf(st,v).length) l.push(docPct(st,v)); return l.length?Math.round(l.reduce(function(a,b){ return a+b; },0)/l.length):100; }
+function ring(p){ var r=13, c=2*Math.PI*r, col=p===100?'#16a34a':p>0?'#f79009':'#fda29b'; return '<svg class="ring" viewBox="0 0 32 32"><circle cx="16" cy="16" r="'+r+'" fill="none" stroke="#eaecf0" stroke-width="3"/><circle cx="16" cy="16" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="3" stroke-dasharray="'+(c*p/100)+' '+c+'" transform="rotate(-90 16 16)" stroke-linecap="round"/></svg>'; }
+
+/* ═══ Shell ═══ */
+function setRole(r){ S.role=r; document.getElementById('role').value=r; render(); toast('Signed in as '+ROLES[r].label+' — '+ROLES[r].user); }
+function toggleSide(){ S.rail=!S.rail; render(); }
+function nav(on){ return '<div class="nv'+(on?' on':'')+'" onclick="go(\'list\')">Garage Onboarding<span class="bd">'+G.filter(mine).length+'</span></div>'; }
+function side(){ var ng='<div class="nv off" onclick="toast(\'Not part of this prototype\')">';
+  var g=function(ic,t,open,body){ return '<div class="grp"><div class="grp-h">'+I(ic)+t+'<span class="ch">'+I(open?IC.up:IC.chev,'width:16px;height:16px')+'</span></div>'+(open?'<div class="grp-b">'+body+'</div>':'')+'</div>'; };
+  return '<div class="logo"><div><b>Al<i>Koot</i></b><small>Insurance &amp; Reinsurance</small></div></div>'
+    +g('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','Dashboard')+g('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>','Claims Operations')
+    +g('<path d="m14 7 3-3 3 3-3 3zM4 17l3-3 3 3-3 3zM14 17l3-3 3 3-3 3zM7 4v6M4 7h6"/>','Partner &amp; Vendor Ecosystem',true, nav(S.view!=='none')+ng+'Broker Onboarding</div>'+ng+'Vendor Onboarding</div>'+ng+'Insurers &amp; Co-Insurers</div>')
+    +g('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>','Data Master')+g('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 17a3 3 0 0 1 6 0M14 9h4M14 13h4"/>','Admin &amp; System Control')
+    +'<div class="railbox"><div class="lg">'+I('<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9z"/>','width:16px;height:16px')+'</div>'
+    +[['<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',0],['<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>',0],['<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',0],['<path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-7h10v7"/>',1],['<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',0],['<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',0]].map(function(x){ return '<span'+(x[1]?' class="on" title="Garage Onboarding" onclick="go(\'list\')"':'')+'>'+I(x[0])+'</span>'; }).join('')+'</div>'; }
+function render(){
+  var app=document.getElementById('app'); app.classList.toggle('rail', S.rail);
+  document.getElementById('side').innerHTML=side();
+  var rs=document.getElementById('role'); if(!rs.options.length) rs.innerHTML=Object.keys(ROLES).map(function(k){ return '<option value="'+k+'">'+ROLES[k].label+' — '+ROLES[k].user+'</option>'; }).join(''); rs.value=S.role;
+  var v=S.id?V(S.id):null, t=S.view==='start'?'Onboard garage':(v&&S.view!=='list'?v.name:null);
+  document.getElementById('crumbs').innerHTML='Al Koot &nbsp;/&nbsp; <b>Garage Onboarding</b>';
+  document.getElementById('tabs').innerHTML='<div class="tb">'+I(IC.doc,'width:15px;height:15px')+'Home</div><div class="tb'+(t?'':' on')+'" onclick="go(\'list\')">'+I(IC.doc,'width:15px;height:15px')+'Garage Onboarding<span class="x">×</span></div>'+(t?'<div class="tb on">'+I(IC.doc,'width:15px;height:15px')+esc(t)+'<span class="x" onclick="event.stopPropagation();go(\'list\')">×</span></div>':'')+'<div class="sp">'+I(IC.plus,'width:16px;height:16px')+I(IC.chev,'width:16px;height:16px')+'</div>';
+  var p=document.getElementById('page');
+  p.innerHTML= S.view==='list'?vList(): S.view==='start'?vStart(): S.view==='wizard'?vWizard(v): vRecord(v);
+}
+function go(view,id){ S.view=view; if(id!==undefined) S.id=id; S.showErr=false; if(view==='list'){ S.id=null; S.rail=false; } else S.rail=true; render(); window.scrollTo(0,0); }
+
+/* ═══ List ═══ */
+function vList(){
+  var grp=function(v){ return v.status==='Active'?'act':v.status==='Rejected'?'rej':'onb'; };
+  var exp=G.filter(function(v){ return v.status==='Active' && DOCS.some(function(x){ var e=docExp(v,x); return e && e<=addDays(today(),30); }); });
+  var rows=G.filter(function(v){ if(S.kpi==='act'&&grp(v)!=='act') return false; if(S.kpi==='onb'&&grp(v)!=='onb') return false; if(S.kpi==='mine'&&!mine(v)) return false; if(S.kpi==='exp'&&exp.indexOf(v)<0) return false;
+    if(S.fSt!=='all'&&v.status!==S.fSt) return false; var s=S.q.toLowerCase().trim(); return !s||[v.name,v.id,v.d.crNo,v.d.phones,v.garageCode].join(' ').toLowerCase().indexOf(s)>-1; })
+    .sort(function(a,b){ return b.updatedAt.localeCompare(a.updatedAt); });
+  var k=function(id,l,n,col){ return '<div class="kpi'+(S.kpi===id?' on':'')+'" onclick="S.kpi=S.kpi===\''+id+'\'?\'all\':\''+id+'\';render()"><span>'+l+'</span><b style="color:'+col+'">'+n+'</b></div>'; };
+  return '<div class="page"><div class="bc">Partner &amp; Vendor Ecosystem '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>Garage Onboarding</b></div>'
+    +'<div class="hd"><h1>Garage Onboarding</h1><button class="btn p" onclick="startGarage()">'+I(IC.plus)+'Onboard garage</button></div>'
+    +'<div class="kpis">'+k('all','Garages',G.length,'var(--ink)')+k('act','Active',G.filter(function(v){ return grp(v)==='act'; }).length,'var(--ok)')+k('onb','In onboarding',G.filter(function(v){ return grp(v)==='onb'; }).length,'var(--warn)')+k('mine','Pending my action',G.filter(mine).length,'#1d4ed8')+k('exp','Licence / docs expiring ≤ 30 days',exp.length,'var(--ink)')+'</div>'
+    +'<div class="tools"><input class="in" placeholder="Search garage name, Vendor code, CR number, phone, Garage code" value="'+esc(S.q)+'" oninput="S.q=this.value;var c=this.selectionStart;render();var e=document.querySelector(\'.tools .in\');e.focus();e.setSelectionRange(c,c)">'
+    +'<select onchange="S.fSt=this.value;render()"><option value="all">All statuses</option>'+['Draft','Pending KYC Review','Returned for Correction','Pending HoC Approval','Active','Rejected'].map(function(x){ return '<option'+(S.fSt===x?' selected':'')+'>'+x+'</option>'; }).join('')+'</select></div>'
+    +'<div class="tw"><table><thead><tr>'+['Vendor code','Garage name','Relationship','CR number','City','Status','Pending with','Last updated',''].map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'
+    +(rows.length?rows.map(function(v){ var pw=pendingWith(v), m=mine(v);
+      var b=(v.status==='Draft'||v.status==='Returned for Correction')&&S.role==='NE'?'Continue':m?'Review':'View';
+      return '<tr class="r" onclick="openG(\''+v.id+'\')"><td><a>'+v.id+'</a>'+(v.garageCode?'<span class="sub">'+v.garageCode+'</span>':'')+'</td><td>'+esc(v.name)+(v.migrated?' <span class="pill mig" title="Set up through the backend before onboarding went live">Migrated</span>':'')+'</td><td>'+esc(v.d.category||'—')+'</td><td>'+esc(v.d.crNo)+'</td><td>'+esc(v.d.city||'—')+'</td><td>'+pill(v.status)+'</td><td>'+esc(pw)+'</td><td>'+fmtT(v.updatedAt)+'</td><td><button class="btn sm">'+b+'</button></td></tr>'; }).join('')
+      :'<tr><td colspan="9" style="text-align:center;padding:36px;color:var(--mut)">No garages match.</td></tr>')
+    +'</tbody></table><div class="tf"><span>Showing '+rows.length+' of '+G.length+' garages</span><div class="pg"><span>‹</span><span class="on">1</span><span>›</span></div></div></div></div>';
+}
+function openG(id){ var v=V(id); if((v.status==='Draft'||v.status==='Returned for Correction')&&S.role==='NE'){ S.step=v.step||0; go('wizard',id); } else go('record',id); }
+
+/* ═══ Duplicate check ═══ */
+function startGarage(){ if(S.role!=='NE'){ toast('A garage onboarding is started by the Network Executive'); return; } S.start={ crNo:'', tlNo:'', estNo:'', legalName:'', mobile:'', email:'', res:null, err:'' }; go('start'); }
+function vStart(){ var s=S.start;
+  var f=function(id,l,rq,h){ return '<div class="f"><label>'+l+(rq?'<span class="rq">*</span>':'')+'</label><input value="'+esc(s[id])+'" oninput="S.start.'+id+'=this.value;S.start.res=null;dupBtn()">'+(h?'<div class="h">'+h+'</div>':'')+'</div>'; };
+  var full=s.crNo&&s.tlNo&&s.legalName&&s.mobile&&s.email;
+  return '<div class="wz"><div class="stp"><div class="st on"><div class="c">1</div><div class="l">Duplicate check</div></div></div><div class="wm">'
+    +'<div class="bc">Partner &amp; Vendor Ecosystem '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <a onclick="go(\'list\')">Garage Onboarding</a> '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>Onboard garage</b></div>'
+    +'<h1>Onboard a garage</h1><p style="color:var(--mut);margin:26px 0 18px">A Panel or Agency workshop. The duplicate check runs first; then the 6-step application opens.</p>'
+    +'<div class="sec"><div class="sec-h"><span class="n">1</span><span class="t">Duplicate check</span><span class="rt">'+I(IC.up,'width:16px;height:16px')+'</span></div><div class="sec-b">'
+    +'<div class="ban info">'+I(IC.info,'color:var(--blue);margin-top:1px')+'<div>The check runs before an application is created. Strong fields (CR, trade licence, establishment number) stop creation on an exact match. Name, mobile and e-mail are supporting fields.</div></div>'
+    +'<div class="g3">'+f('crNo','CR number',1,'Spaces and hyphens are ignored')+f('tlNo','Trade licence number',1)+f('estNo','Establishment card number',0,'Where held')+f('legalName','Legal name (English)',1,'As on the CR')+f('mobile','Mobile',1)+f('email','E-mail',1)+'</div>'
+    +'<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:24px"><button class="af" onclick="afStart()">⚡ Auto-fill (test)</button><button class="btn p" id="dupb" onclick="runDup()" style="width:238px"'+(full?'':' disabled')+'>Run duplicate check</button></div>'
+    +(s.err?'<div class="ban bad" style="margin-top:16px">'+esc(s.err)+'</div>':'')+(s.res?dupRes(s.res):'')+'</div></div></div></div>'; }
+function dupBtn(){ var s=S.start, b=document.getElementById('dupb'); if(b) b.disabled=!(s.crNo&&s.tlNo&&s.legalName&&s.mobile&&s.email); }
+function runDup(){ var s=S.start; s.err='';
+  if(!EM.test(s.email)){ s.err='Enter a valid e-mail.'; render(); return; } if(phone(s.mobile).length<11){ s.err='Enter a mobile with country code, e.g. +974 5xxx xxxx.'; render(); return; }
+  var res={level:'none'};
+  G.forEach(function(v){ if(res.level==='exact') return; var st=[]; if(num(v.d.crNo)===num(s.crNo)) st.push('CR number'); if(num(v.d.tlNo)===num(s.tlNo)) st.push('Trade licence number'); if(s.estNo&&num(v.d.estNo)===num(s.estNo)) st.push('Establishment card number');
+    if(st.length){ res={level:'exact',v:v,fields:st}; return; }
+    var sp=[]; if(nm(v.d.legalName)&&nm(v.d.legalName)===nm(s.legalName)) sp.push('Name'); if(phone(v.d.contacts.primary.mobile)===phone(s.mobile)) sp.push('Mobile'); if(String(v.d.contacts.primary.email).toLowerCase()===s.email.toLowerCase()) sp.push('E-mail');
+    if(sp.length&&res.level==='none') res={level:'possible',v:v,fields:sp}; });
+  s.res=res; render(); }
+function dupRes(r){
+  if(r.level==='none') return '<div class="ban ok" style="margin-top:28px;align-items:center">'+I(IC.ok,'color:var(--ok);width:24px;height:24px')+'<div style="flex:1"><b style="color:var(--ok);font-size:15px">No duplicate found</b>No existing garage matches these details.</div><button class="btn p" onclick="createDraft()">Start application '+I(IC.fwd,'width:16px;height:16px')+'</button></div>';
+  if(r.level==='possible') return '<div class="ban warn" style="margin-top:28px;align-items:center">'+I(IC.warn,'color:var(--amber);width:22px;height:22px')+'<div style="flex:1"><b style="color:var(--amber);font-size:15px">Possible match — creation allowed</b>'+esc(r.fields.join(', '))+' match <b style="display:inline">'+esc(r.v.name)+'</b> ('+r.v.id+' · '+esc(r.v.status)+'). Check it is a different garage before you continue.</div><button class="btn p" onclick="createDraft()">Start application '+I(IC.fwd,'width:16px;height:16px')+'</button></div>';
+  return '<div class="ban bad" style="margin-top:28px;align-items:center">'+I(IC.x,'color:var(--bad);width:24px;height:24px')+'<div style="flex:1"><b style="color:var(--bad);font-size:15px">Exact match — cannot proceed</b>'+esc(r.fields.join(', '))+' already belong to <b style="display:inline">'+esc(r.v.name)+'</b> ('+r.v.id+' · '+esc(r.v.status)+').</div><button class="btn" onclick="openG(\''+r.v.id+'\')">Open garage</button></div>'; }
+function afStart(){ var s=S.start, n=pick(['Barwa','Lusail','Wakra','Corniche','Pearl','Dafna','Msheireb','Sealine','Zubarah','Rawdat']), t=pick(['Auto Care','Motor Works','Car Clinic','Body Shop','Auto Centre']);
+  s.crNo='3'+digits(5); s.tlNo='TL-'+digits(5); s.estNo='EST-'+digits(5); s.legalName=n+' '+t+' W.L.L.'; s.mobile='+974 5'+digits(3)+' '+digits(4); s.email='ops@'+(n+t).toLowerCase().replace(/\s/g,'')+'.qa'; s.res=null; render(); }
+function createDraft(){ var s=S.start, id=nextId(), d=newD({ legalName:s.legalName.trim(), crNo:s.crNo.trim(), tlNo:s.tlNo.trim(), estNo:s.estNo.trim(), mobile:s.mobile.trim(), email:s.email.trim() });
+  d.tradeName=d.legalName.replace(/\s+W\.?L\.?L\.?$/i,''); d.agRef='AGR-GAR-'+today().slice(0,4)+'-'+id.slice(-4);
+  var v={ id:id, name:d.tradeName, status:'Draft', createdBy:me().user, createdAt:new Date().toISOString(), updatedAt:new Date().toISOString(), step:0, maxStep:0, d:d, docs:{}, log:[] };
+  G.push(v); log(v,'Duplicate check: '+(s.res.level==='none'?'no match':'possible match logged')+'. Draft '+id+' created'); S.step=0; go('wizard',id); toast('Draft '+id+' created'); }
+
+/* ═══ Wizard ═══ */
+function vWizard(v){
+  var errs=allErr(v), st=STEPS[S.step];
+  var stp='<div class="stp">'+STEPS.map(function(s,i){ var e=s.id!=='review'&&errs[s.id].length, seen=i<(v.maxStep||0), cls=i===S.step?'on':seen?(e?'err':'done'):'';
+    return '<div class="st '+cls+'" onclick="gotoStep('+i+')"><div class="c">'+(cls==='done'?I(IC.check,'width:15px;height:15px'):cls==='err'?'!':i+1)+'</div><div class="l">'+s.label+'</div></div>'; }).join('')+'</div>';
+  var body=st.id==='review'?vReview(v,errs):stepBody(st.id,v);
+  return '<div class="wz">'+stp+'<div class="wm">'
+    +'<div class="bc">Partner &amp; Vendor Ecosystem '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <a onclick="go(\'list\')">Garage Onboarding</a> '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>'+esc(v.name)+'</b></div>'
+    +'<div style="display:flex;justify-content:space-between;align-items:center"><h1>'+esc(v.name)+'</h1><span class="chip">'+v.id+' · '+esc(v.status)+' · Garage</span></div>'
+    +'<div class="sth">Step '+(S.step+1)+' : '+st.label+'</div>'
+    +(v.status==='Returned for Correction'?'<div class="ban warn">'+I(IC.warn,'color:var(--amber)')+'<div><b>Returned for correction</b>'+esc(v.returnNote||'')+'</div></div>':'')
+    +(S.showErr&&st.id!=='review'&&errs[st.id].length?'<div class="ban bad">'+I(IC.warn,'color:var(--bad)')+'<div><b>'+errs[st.id].length+' item(s) to fix on this step</b>'+errs[st.id].slice(0,6).map(esc).join('<br>')+(errs[st.id].length>6?'<br>…':'')+'</div></div>':'')
+    +body
+    +'<div class="ab"><button class="btn" onclick="'+(S.step?'gotoStep('+(S.step-1)+')':'go(\'list\')')+'">'+I(IC.back,'width:16px;height:16px')+'Go back</button><div class="msg" id="msg"></div>'
+    +'<button class="af" onclick="autoFill()" title="Prototype testing only">⚡ Auto-fill (test)</button><button class="btn red" onclick="go(\'list\')">Cancel</button><button class="btn" onclick="saveDraft()">Save draft</button>'
+    +(st.id==='review'?'<button class="btn p" '+(Object.keys(errs).some(function(k){ return errs[k].length; })||!v.decl?'disabled':'')+' onclick="submitApp()">Submit for KYC review '+I(IC.fwd,'width:16px;height:16px')+'</button>':'<button class="btn p" onclick="nextStep()">Continue '+I(IC.fwd,'width:16px;height:16px')+'</button>')
+    +'</div></div></div>'; }
+function secWrap(i,key,title,pct,body,extra){ var cl=S.closed[key]; return '<div class="sec'+(cl?' closed':'')+'"><div class="sec-h" onclick="S.closed[\''+key+'\']=!S.closed[\''+key+'\'];render()"><span class="n">'+i+'</span><span class="t">'+title+'</span><span class="rt">'+(extra||'')+(pct!=null?ring(pct)+pct+'%':'')+I(cl?IC.chev:IC.up,'width:16px;height:16px;color:var(--mut)')+'</span></div><div class="sec-b">'+body+'</div></div>'; }
+function stepBody(st,v){ var out='', n=0, dl=docsOf(st,v), docsDone=false;
+  var docSec=function(){ n++; docsDone=true; out+=secWrap(n, st+'docs', st==='agreement'?'Signed agreement':'Documents for this step', docPct(st,v), '<p class="lead">'+(st==='agreement'?'Upload the agreement signed by the garage.':'Upload the documents for the details above.')+' PDF, JPG or PNG · up to 5 MB each</p>'+dl.map(function(x){ return docRow(v,x); }).join('')); };
+  F[st].forEach(function(s){ if(s.c==='alldocs'&&dl.length&&!docsDone) docSec(); n++; var e=S.showErr?secErr(s,v):[];
+    var b=(s.d?'<p class="lead">'+esc(s.d)+'</p>':'')+(s.f?'<div class="g3">'+s.f.map(function(f){ return field(f,v); }).join('')+'</div>':'')+(s.c?custom(s.c,v):'')
+      +(s.c&&e.length?'<div class="f" style="margin-top:12px"><div class="e">'+e.map(esc).join('<br>')+'</div></div>':'');
+    out+=secWrap(n, st+n, s.h, s.c==='alldocs'||s.c==='extra'?null:secPct(s,v), b); });
+  if(dl.length&&!docsDone) docSec();
+  return out; }
+function field(f,v){ var d=v.d, val=d[f.id], e=S.showErr?fErr(f,d):'', rq=isReq(f,d), lab='<label>'+esc(f.l)+(rq?'<span class="rq">*</span>':'')+'</label>', inp;
+  var on='oninput="setD(\''+f.id+'\',this.value)" onchange="setD(\''+f.id+'\',this.value,true)"';
+  if(f.t==='select') inp='<select onchange="setD(\''+f.id+'\',this.value,true)"><option value="">Select…</option>'+f.o.map(function(o){ return '<option'+(val===o?' selected':'')+'>'+esc(o)+'</option>'; }).join('')+'</select>';
+  else if(f.t==='radio') inp='<div class="rad">'+f.o.map(function(o){ return '<label><input type="radio" name="'+f.id+'"'+(val===o?' checked':'')+' onchange="setD(\''+f.id+'\',\''+o+'\',true)">'+esc(o)+'</label>'; }).join('')+'</div>';
+  else inp='<input type="'+(f.t==='date'?'date':f.t==='number'?'number':'text')+'" value="'+esc(val)+'"'+(f.ro?' readonly':' '+on)+'>';
+  if(f.pin) inp='<div style="display:flex;gap:8px">'+inp.replace('<input','<input style="flex:1"')+'<button class="btn sm" type="button" onclick="pinMap()">'+I(IC.pin,'width:15px;height:15px')+'Pick on map</button></div>';
+  var extra=''; if(f.id==='holder'&&val&&nm(val)!==nm(d.legalName)) extra='<div class="h" style="color:var(--amber)">Differs from the legal name ('+esc(d.legalName)+')</div>'; if(f.iban&&val&&ibanOk(val)) extra='<div class="h" style="color:var(--ok)">✓ Valid IBAN · '+esc(grpIban(val))+'</div>';
+  return '<div class="f'+(f.full?' full':'')+(e?' bad':'')+'">'+lab+inp+(e?'<div class="e">'+e+'</div>':f.hint?'<div class="h">'+esc(f.hint)+'</div>':'')+extra+'</div>'; }
+function setD(id,val,rr){ var v=V(S.id), d=v.d; d[id]=val;
+  if(id==='tradeName') v.name=val||v.name;
+  if(id==='agFrom'||id==='agYears'){ d.agTo=addYears(d.agFrom||today(),parseInt(d.agYears,10)||1); rr=true; }
+  if(id==='category'){ if(val==='Agency'){ d.agTemplate='Agency workshop agreement'; d.allMakes=false; d.makes=d.makes.slice(0,1); } else if(d.agTemplate==='Agency workshop agreement') d.agTemplate='Panel workshop agreement'; }
+  save(); if(rr) render(); }
+function pinMap(){ setD('gps',(25.15+Math.random()*.25).toFixed(4)+', '+(51.40+Math.random()*.18).toFixed(4),true); toast('Pin dropped on the map'); }
+function docRow(v,x){ var u=v.docs[x.id]||{}, has=!!u.file, e=S.showErr?docErr(v,x):'', ex=docExp(v,x), linked=typeof x.exp==='string';
+  return '<div class="dr'+(has?' up':'')+(e?' bad':'')+'"><span class="dt"></span><span class="nm">'+esc(x.label)+(e?'<span class="sub" style="color:var(--bad)">'+e+'</span>':'')+'</span>'
+    +(x.rule==='M'?'<span class="rq">Required</span>':'<span class="rq">Required — '+esc(x.why)+'</span>')
+    +(x.exp?(linked?'<input type="date" value="'+esc(ex||'')+'" readonly title="From the details above">':'<input type="date" value="'+esc(u.expiry||'')+'" onchange="setDocExp(\''+x.id+'\',this.value)">'):'')
+    +(has?'<span class="fl">'+I(IC.clip,'width:13px;height:13px')+esc(u.file)+'</span>':'<span class="fl" style="color:var(--mut2)">No file</span>')
+    +'<label class="btn sm">'+(has?'Replace':'Upload')+'<input type="file" accept=".pdf,.jpg,.jpeg,.png" style="display:none" onchange="upDoc(\''+x.id+'\',this)"></label></div>'; }
+function upDoc(id,inp){ var f=inp.files&&inp.files[0]; if(!f) return; if(f.size>5*1024*1024){ toast('File is larger than 5 MB'); return; } if(!/\.(pdf|jpe?g|png)$/i.test(f.name)){ toast('Only PDF, JPG or PNG'); return; }
+  var v=V(S.id); v.docs[id]=Object.assign({},v.docs[id]||{},{file:f.name}); log(v,'Uploaded '+DOCS.find(function(x){ return x.id===id; }).label+' ('+f.name+')'); render(); toast('Uploaded '+f.name); }
+function setDocExp(id,val){ var v=V(S.id); v.docs[id]=Object.assign({},v.docs[id]||{},{expiry:val}); save(); render(); }
+/* custom sections */
+function custom(c,v){ var d=v.d;
+  if(c==='hours') return '<table class="it hrs"><thead><tr><th>Day</th><th>Open</th><th>Opening hours</th><th>Break</th></tr></thead><tbody>'+DAYS.map(function(x){ var h=d.hours[x];
+      return '<tr><td class="lb">'+x+'</td><td><div class="rad"><label><input type="radio" name="o'+x+'"'+(h.open?' checked':'')+' onchange="setH(\''+x+'\',\'open\',true)">Open</label><label><input type="radio" name="o'+x+'"'+(h.open?'':' checked')+' onchange="setH(\''+x+'\',\'open\',false)">Closed</label></div></td>'
+        +'<td>'+(h.open?'<input type="time" value="'+h.from+'" onchange="setH(\''+x+'\',\'from\',this.value)"> &nbsp;to&nbsp; <input type="time" value="'+h.to+'" onchange="setH(\''+x+'\',\'to\',this.value)">':'<span style="color:var(--mut)">Closed</span>')+'</td>'
+        +'<td>'+(h.open?'<input type="time" value="'+h.bFrom+'" onchange="setH(\''+x+'\',\'bFrom\',this.value)"> &nbsp;to&nbsp; <input type="time" value="'+h.bTo+'" onchange="setH(\''+x+'\',\'bTo\',this.value)">':'')+'</td></tr>'; }).join('')+'</tbody></table><div style="margin-top:12px"><a onclick="copyH()">Copy Saturday hours to all open days</a></div>';
+  if(c==='holidays') return (d.holidays.length?'<table class="it hrs"><thead><tr><th>Date</th><th>Holiday</th><th>Workshop</th><th>Hours</th><th></th></tr></thead><tbody>'+d.holidays.map(function(h,i){
+      return '<tr><td><input type="date" value="'+h.date+'" onchange="setL(\'holidays\','+i+',\'date\',this.value,1)"></td><td><input value="'+esc(h.name)+'" oninput="setL(\'holidays\','+i+',\'name\',this.value)"></td><td><div class="rad"><label><input type="radio" name="hc'+i+'"'+(h.closed?' checked':'')+' onchange="setL(\'holidays\','+i+',\'closed\',true,1)">Closed</label><label><input type="radio" name="hc'+i+'"'+(h.closed?'':' checked')+' onchange="setL(\'holidays\','+i+',\'closed\',false,1)">Own hours</label></div></td>'
+        +'<td>'+(h.closed?'':'<input type="time" value="'+h.from+'" onchange="setL(\'holidays\','+i+',\'from\',this.value,1)"> &nbsp;to&nbsp; <input type="time" value="'+h.to+'" onchange="setL(\'holidays\','+i+',\'to\',this.value,1)">')+'</td><td><button class="x" onclick="delL(\'holidays\','+i+')">×</button></td></tr>'; }).join('')+'</tbody></table>':'')
+      +'<button class="btn sm" style="margin-top:16px" onclick="addL(\'holidays\',{date:\'\',name:\'\',closed:true,from:\'\',to:\'\'})">'+I(IC.plus,'width:15px;height:15px')+'Add holiday</button>';
+  if(c==='branches') return d.branches.length?d.branches.map(function(b,i){ var inp=function(k,l,rq,o){ return '<div class="f"><label>'+l+(rq?'<span class="rq">*</span>':'')+'</label>'+(o?'<select onchange="setL(\'branches\','+i+',\''+k+'\',this.value,1)"><option value="">Select…</option>'+o.map(function(x){ return '<option'+(b[k]===x?' selected':'')+'>'+x+'</option>'; }).join('')+'</select>':'<input value="'+esc(b[k])+'" oninput="setL(\'branches\','+i+',\''+k+'\',this.value)">')+'</div>'; };
+      return '<div style="border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px"><div style="display:flex;justify-content:space-between;margin-bottom:14px"><b>Location '+(i+2)+'</b><a style="color:var(--bad)" onclick="delL(\'branches\','+i+')">Remove</a></div><div class="g3">'+inp('name','Location name',1)+inp('address','Address',1)+inp('city','City',1,CITIES)+inp('gps','GPS coordinates',1)+inp('phone','Phone')+inp('bays','Bays')+'</div></div>'; }).join('')+'<button class="btn sm" onclick="addBranch()">'+I(IC.plus,'width:15px;height:15px')+'Add location</button>'
+    :'<div class="empty"><div class="ic">'+I(IC.doc,'width:26px;height:26px')+'</div>No other locations — main location only.<div style="margin-top:14px"><button class="btn p sm" onclick="addBranch()">'+I(IC.plus,'width:15px;height:15px')+'Add location</button></div></div>';
+  if(c==='services') return '<div class="cps">'+SERVICES.map(function(s){ return '<span class="cp'+(d.services.indexOf(s)>-1?' on':'')+'" onclick="tog(\'services\','+q(s)+')">'+esc(s)+'</span>'; }).join('')+'</div>';
+  if(c==='vehicles'){ var ag=d.category==='Agency';
+    return '<div class="f" style="margin-bottom:22px"><label>Vehicle classes<span class="rq">*</span></label><div class="cps">'+CLASSES.map(function(s){ return '<span class="cp'+(d.classes.indexOf(s)>-1?' on':'')+'" onclick="tog(\'classes\','+q(s)+')">'+esc(s)+'</span>'; }).join('')+'</div></div>'
+      +'<div class="f"><label>Makes serviced<span class="rq">*</span></label>'+(ag?'<div class="h">An Agency garage services one make — pick it below</div>':'<div class="rad"><label><input type="radio" name="mk"'+(d.allMakes?' checked':'')+' onchange="setD(\'allMakes\',true,true)">All makes</label><label><input type="radio" name="mk"'+(d.allMakes?'':' checked')+' onchange="setD(\'allMakes\',false,true)">Specific makes</label></div>')
+      +(d.allMakes&&!ag?'':'<div class="cps" style="margin-top:8px">'+MAKES.map(function(m){ return '<span class="cp'+(d.makes.indexOf(m)>-1?' on':'')+'" onclick="pickMake('+q(m)+')">'+esc(m)+'</span>'; }).join('')+'</div>')+'</div>'; }
+  if(c==='contacts') return '<table class="it"><thead><tr><th style="width:110px">Contact</th><th>Name</th><th>Role</th><th>Mobile</th><th>E-mail</th><th style="width:100px">WhatsApp</th></tr></thead><tbody>'+[['primary','Primary *'],['secondary','Secondary'],['claims','Claims *'],['finance','Finance *']].map(function(r){ var x=d.contacts[r[0]];
+      var i=function(k,ph){ return '<input value="'+esc(x[k])+'" placeholder="'+(ph||'')+'" oninput="setC(\''+r[0]+'\',\''+k+'\',this.value)">'; };
+      return '<tr><td class="lb">'+r[1].replace(' *','<span style="color:var(--bad)">*</span>')+'</td><td>'+i('name')+'</td><td>'+i('role',r[0]==='claims'?'e.g. Claims coordinator':'')+'</td><td>'+i('mobile','+974')+'</td><td>'+i('email')+'</td><td><select onchange="setC(\''+r[0]+'\',\'wa\',this.value)">'+['Yes','No'].map(function(o){ return '<option'+(x.wa===o?' selected':'')+'>'+o+'</option>'; }).join('')+'</select></td></tr>'; }).join('')+'</tbody></table>';
+  if(c==='users'){ if(d.usesPortal!=='Yes') return '<div class="empty">This garage does not use the Garage Portal (Garage details step). No users are invited — the surveyor completes its claim jobs.</div>';
+    var hasA=d.users.some(function(u){ return u.role==='Garage Admin'; });
+    return '<div class="cps" style="margin-bottom:16px"><span class="cp '+(hasA?'ok':'no')+'">'+I(hasA?IC.check:IC.x.replace('<circle cx="12" cy="12" r="9"/>',''),'width:14px;height:14px')+'Garage Admin</span></div>'
+      +(d.users.length?'<table class="it"><thead><tr><th>Name</th><th>Login e-mail</th><th style="width:200px">Role</th><th style="width:40px"></th></tr></thead><tbody>'+d.users.map(function(u,i){ return '<tr><td><input value="'+esc(u.name)+'" oninput="setL(\'users\','+i+',\'name\',this.value)"></td><td><input value="'+esc(u.email)+'" oninput="setL(\'users\','+i+',\'email\',this.value)"></td><td><select onchange="setL(\'users\','+i+',\'role\',this.value,1)">'+['Garage Admin','Garage User'].map(function(o){ return '<option'+(u.role===o?' selected':'')+'>'+o+'</option>'; }).join('')+'</select></td><td><button class="x" onclick="delL(\'users\','+i+')">×</button></td></tr>'; }).join('')+'</tbody></table>':'')
+      +'<div style="display:flex;gap:10px;margin-top:16px"><button class="btn sm" onclick="addL(\'users\',{name:\'\',email:\'\',role:'+(hasA?"\\'Garage User\\'":"\\'Garage Admin\\'")+'})">'+I(IC.plus,'width:15px;height:15px')+'Add user</button><button class="btn sm" onclick="usersFromContacts()">Add from contacts</button></div>'; }
+  if(c==='owners'){ var tot=d.owners.reduce(function(a,o){ return a+(+o.pct||0); },0);
+    return '<table class="it"><thead><tr><th>Name</th><th>QID / passport no.</th><th>ID expiry</th><th>Nationality</th><th style="width:90px">%</th><th style="width:40px"></th></tr></thead><tbody>'+d.owners.map(function(o,i){ return '<tr><td><input value="'+esc(o.name)+'" oninput="setL(\'owners\','+i+',\'name\',this.value)"></td><td><input value="'+esc(o.id)+'" oninput="setL(\'owners\','+i+',\'id\',this.value)"></td><td><input type="date" value="'+esc(o.exp)+'" onchange="setL(\'owners\','+i+',\'exp\',this.value,1)"></td><td><select onchange="setL(\'owners\','+i+',\'nat\',this.value)">'+['Qatari','Indian','Egyptian','Jordanian','Lebanese','Pakistani','Filipino','Other'].map(function(x){ return '<option'+(o.nat===x?' selected':'')+'>'+x+'</option>'; }).join('')+'</select></td><td><input type="number" value="'+esc(o.pct)+'" onchange="setL(\'owners\','+i+',\'pct\',this.value,1)"></td><td><button class="x" onclick="delL(\'owners\','+i+')">×</button></td></tr>'; }).join('')+'</tbody></table>'
+      +'<div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><button class="btn sm" onclick="addL(\'owners\',{name:\'\',id:\'\',exp:\'\',nat:\'Qatari\',pct:\'\'})">'+I(IC.plus,'width:15px;height:15px')+'Add owner</button><b style="font-size:13px;color:'+(tot>100?'var(--bad)':'var(--ok)')+'">Total ownership listed: '+tot+'%</b></div>'; }
+  if(c==='signatories') return '<table class="it"><thead><tr><th>Name</th><th>QID / passport no.</th><th>Authority</th><th style="width:40px"></th></tr></thead><tbody>'+d.signatories.map(function(s,i){ return '<tr><td><input value="'+esc(s.name)+'" oninput="setL(\'signatories\','+i+',\'name\',this.value)" onchange="render()"></td><td><input value="'+esc(s.id)+'" oninput="setL(\'signatories\','+i+',\'id\',this.value)"></td><td><select onchange="setL(\'signatories\','+i+',\'auth\',this.value)">'+['All','Agreements only','Payments only'].map(function(x){ return '<option'+(s.auth===x?' selected':'')+'>'+x+'</option>'; }).join('')+'</select></td><td><button class="x" onclick="delL(\'signatories\','+i+')">×</button></td></tr>'; }).join('')+'</tbody></table>'
+    +'<button class="btn sm" style="margin-top:16px" onclick="addL(\'signatories\',{name:\'\',id:\'\',auth:\'All\'})">'+I(IC.plus,'width:15px;height:15px')+'Add signatory</button>';
+  if(c==='alldocs'){ var rows=DOCS.filter(function(x){ return x.at!=='agreement'&&docNeeded(x,d); });
+    return '<table class="it"><thead><tr><th>Document</th><th>Uploaded at</th><th>Valid until</th><th>Status</th><th></th></tr></thead><tbody>'+rows.map(function(x){ var u=v.docs[x.id]||{}, si=STEPS.findIndex(function(s){ return s.id===x.at; }), m=docErr(v,x);
+      return '<tr><td class="lb" style="white-space:normal">'+esc(x.label)+'<span class="sub">'+(u.file?esc(u.file):'Not uploaded')+'</span></td><td>'+STEPS[si].label+'</td><td>'+fmtD(docExp(v,x))+'</td><td>'+(m?'<span class="pill rej">'+m+'</span>':'<span class="pill active">Uploaded</span>')+'</td><td><a onclick="gotoStep('+si+')">'+(u.file?'View':'Upload')+'</a></td></tr>'; }).join('')+'</tbody></table>'; }
+  if(c==='extra') return (d.extra.length?'<table class="it"><thead><tr><th>Document name</th><th>Valid until (optional)</th><th style="width:240px">File</th><th style="width:40px"></th></tr></thead><tbody>'+d.extra.map(function(x,i){ return '<tr><td><input value="'+esc(x.name)+'" placeholder="e.g. Liability insurance certificate" oninput="setL(\'extra\','+i+',\'name\',this.value)"></td><td><input type="date" value="'+esc(x.expiry)+'" onchange="setL(\'extra\','+i+',\'expiry\',this.value)"></td><td>'+(x.file?'<span class="fl" style="display:inline-flex;width:auto">'+I(IC.clip,'width:13px;height:13px')+' '+esc(x.file)+'</span>':'<label class="btn sm">Upload<input type="file" style="display:none" onchange="upExtra('+i+',this)"></label>')+'</td><td><button class="x" onclick="delL(\'extra\','+i+')">×</button></td></tr>'; }).join('')+'</tbody></table>':'<div class="empty">No additional documents.</div>')
+    +'<button class="btn sm" style="margin-top:16px" onclick="addL(\'extra\',{name:\'\',expiry:\'\',file:\'\'})">'+I(IC.plus,'width:15px;height:15px')+'Add document</button>';
+  return ''; }
+function setH(day,k,val){ var h=V(S.id).d.hours[day]; h[k]=val; if(k==='open'&&val&&!h.from){ h.from='07:30'; h.to='18:30'; } save(); render(); }
+function copyH(){ var d=V(S.id).d, s=d.hours.Saturday; DAYS.forEach(function(x){ if(x!=='Saturday'&&d.hours[x].open) d.hours[x]=Object.assign({},s); }); save(); render(); toast('Saturday hours copied'); }
+function setL(k,i,f,val,rr){ V(S.id).d[k][i][f]=val; save(); if(rr) render(); }
+function addL(k,o){ V(S.id).d[k].push(o); save(); render(); }
+function delL(k,i){ V(S.id).d[k].splice(i,1); save(); render(); }
+function addBranch(){ addL('branches',{name:'',address:'',city:'',gps:'',phone:'',bays:''}); }
+function setC(k,f,val){ V(S.id).d.contacts[k][f]=val; save(); }
+function tog(k,val){ var a=V(S.id).d[k], i=a.indexOf(val); if(i>-1) a.splice(i,1); else a.push(val); save(); render(); }
+function pickMake(m){ var d=V(S.id).d, i=d.makes.indexOf(m); if(i>-1) d.makes.splice(i,1); else { if(d.category==='Agency') d.makes=[]; d.makes.push(m); } d.allMakes=false; save(); render(); }
+function usersFromContacts(dd){ var d=dd||V(S.id).d; [d.contacts.primary,d.contacts.claims,d.contacts.secondary].forEach(function(c){ if(c.name&&EM.test(c.email||'')&&!d.users.some(function(u){ return u.email.toLowerCase()===c.email.toLowerCase(); })) d.users.push({ name:c.name, email:c.email, role:d.users.some(function(u){ return u.role==='Garage Admin'; })?'Garage User':'Garage Admin' }); }); if(!dd){ save(); render(); } }
+function upExtra(i,inp){ var f=inp.files&&inp.files[0]; if(!f) return; var x=V(S.id).d.extra[i]; x.file=f.name; if(!x.name) x.name=f.name.replace(/\.[^.]+$/,''); save(); render(); }
+function gotoStep(i){ var v=V(S.id); v.maxStep=Math.max(v.maxStep||0,S.step); S.step=i; v.step=i; S.showErr=i<v.maxStep; save(); render(); window.scrollTo(0,0); }
+function nextStep(){ var v=V(S.id), e=stepErr(STEPS[S.step].id,v); if(e.length){ S.showErr=true; render(); document.getElementById('msg').textContent=e.length+' item(s) to fix on this step'; window.scrollTo(0,0); return; }
+  S.showErr=false; v.maxStep=Math.max(v.maxStep||0,S.step+1); S.step++; v.step=S.step; save(); render(); window.scrollTo(0,0); }
+function saveDraft(){ log(V(S.id),'Draft saved ('+STEPS[S.step].label+')'); toast('Draft saved'); }
+/* review */
+function summary(st,v){ var d=v.d, r=function(a,b){ return '<div class="kv"><span>'+a+'</span><div>'+esc(b||'—')+'</div></div>'; };
+  if(st==='profile') return r('Garage name',d.legalName)+r('Trade name · type',d.tradeName+' · '+(d.garageType||'—'))+r('CR · expiry',(d.crNo||'—')+' · '+fmtD(d.crExpiry))+r('Relationship',(d.category||'—')+' · '+(d.garageCat||'—'))+r('Main location',(d.location||'—')+(d.city?', '+d.city:''))+r('Working hours',DAYS.filter(function(x){ return d.hours[x].open; }).length+' days open · break '+(d.hours.Saturday.bFrom||'—')+'–'+(d.hours.Saturday.bTo||'—'))+r('Other locations',d.branches.length?d.branches.map(function(b){ return b.name; }).join(', '):'Main location only')+r('Uses Garage Portal',d.usesPortal);
+  if(st==='services') return r('Services',d.services.join(', '))+r('Vehicle classes',d.classes.join(', '))+r('Makes',d.allMakes?'All makes':d.makes.join(', '))+r('Capacity',(d.bays||'—')+' bays · '+(d.capDay||'—')+' vehicles per day');
+  if(st==='contacts') return r('Primary contact',d.contacts.primary.name+' · '+d.contacts.primary.mobile)+r('Claims contact',d.contacts.claims.name+' · '+d.contacts.claims.mobile)+r('Finance contact',d.contacts.finance.name)+r('Portal users',d.usesPortal==='Yes'?d.users.map(function(u){ return u.name+' ('+u.role+')'; }).join(', '):'Not using the portal')+r('Owners',d.owners.filter(function(o){ return o.name; }).map(function(o){ return o.name+' '+o.pct+'%'; }).join(', '))+r('Signatories',d.signatories.filter(function(s){ return s.name; }).map(function(s){ return s.name; }).join(', '));
+  if(st==='bank') return r('Bank',d.bankName)+r('IBAN',grpIban(d.iban||''))+r('Account holder',d.holder)+r('Payment terms',(d.terms||'—')+' days');
+  if(st==='agreement') return r('Agreement',d.agTemplate+' · '+(d.agRef||''))+r('Validity',fmtD(d.agFrom)+' – '+fmtD(d.agTo))+r('Auto-renewal · notice',d.agRenew+' · '+d.agNotice+' days')+r('Service levels','Accept '+d.sAccept+' h · estimate '+d.sEstimate+' h · repair '+d.sRepair+' h · supplementary '+d.sSupp+' h')+r('Documents',DOCS.filter(function(x){ return docNeeded(x,d)&&(v.docs[x.id]||{}).file; }).length+d.extra.filter(function(x){ return x.file; }).length+' uploaded');
+  return ''; }
+function vReview(v,errs){ return '<div style="font-size:19px;font-weight:600;margin:6px 0 26px">Review and submit</div><div class="rv">'+STEPS.filter(function(s){ return s.id!=='review'; }).map(function(s,i){ var e=errs[s.id], p=stepPct(s.id,v);
+    return secWrap(i+1,'rv'+s.id,s.label,p,(e.length?'<div class="f" style="margin-bottom:10px"><div class="e">'+e.slice(0,4).map(esc).join('<br>')+(e.length>4?'<br>…':'')+'</div></div>':'')+summary(s.id,v),(e.length?'<span class="fix">'+e.length+' to fix</span>':'<span class="cmp">Complete</span>')+'<a onclick="event.stopPropagation();gotoStep('+i+')" style="font-weight:500">Edit</a>'); }).join('')+'</div>'
+    +'<label class="chk"><input type="checkbox"'+(v.decl?' checked':'')+' onchange="V(S.id).decl=this.checked;save();render()">I have checked the details and documents against the originals.</label>'; }
+function submitApp(){ var v=V(S.id), back=v.status==='Returned for Correction'; v.status='Pending KYC Review'; v.decl=false; v.returnNote=null; log(v,(back?'Corrected and resubmitted':'Submitted')+' for KYC review'); go('record',v.id); toast('Submitted — with the KYC team'); }
+
+/* ═══ Record + approvals ═══ */
+var TRACK=[['Application','Network Executive'],['KYC review','KYC team'],['Head of Claims approval','Head of Claims'],['Live','Garage Master and Garage Portal']];
+function trackIdx(v){ return { 'Draft':0,'Returned for Correction':0,'Pending KYC Review':1,'Pending HoC Approval':2,'Active':4 }[v.status]; }
+function vRecord(v){ var idx=trackIdx(v), rej=v.status==='Rejected', ra=rej?(v.rejection.by==='KYC team'?1:2):-1;
+  var trk='<div class="stp trk">'+TRACK.map(function(t,i){ var cls=rej?(i<ra?'done':i===ra?'err':''):(i<idx?'done':i===idx?'on':'');
+    return '<div class="st '+cls+'"><div class="c">'+(cls==='done'?I(IC.check,'width:15px;height:15px'):cls==='err'?'✕':i+1)+'</div><div class="l">'+t[0]+'<span class="sub">'+t[1]+'</span></div></div>'; }).join('')+'</div>';
+  return '<div class="wz">'+trk+'<div class="wm" style="padding-bottom:40px">'
+    +'<div class="bc">Partner &amp; Vendor Ecosystem '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <a onclick="go(\'list\')">Garage Onboarding</a> '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>'+esc(v.name)+'</b></div>'
+    +'<div style="display:flex;justify-content:space-between;align-items:center"><h1>'+esc(v.name)+'</h1>'+pill(v.status)+'</div>'
+    +'<div style="display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 26px;font-size:13px;color:var(--mut)">'+[['Vendor code',v.id],['Garage code',v.garageCode||'Issued on approval'],['Supplier code',v.supplierCode||'Issued on approval'],['Created',v.createdBy+' · '+fmtD(v.createdAt)],['Pending with',pendingWith(v)]].map(function(x){ return '<div>'+x[0]+'<b style="display:block;color:var(--ink);font-weight:600;margin-top:3px">'+esc(x[1])+'</b></div>'; }).join('')+'</div>'
+    +(v.status==='Returned for Correction'?'<div class="ban warn">'+I(IC.warn,'color:var(--amber)')+'<div><b>Returned for correction</b>'+esc(v.returnNote||'')+'</div></div>':'')
+    +(rej?'<div class="ban bad">'+I(IC.x,'color:var(--bad)')+'<div><b>Rejected by the '+esc(v.rejection.by)+'</b>'+esc(v.rejection.note)+'</div></div>':'')
+    +(v.status==='Active'?'<div class="ban ok">'+I(IC.ok,'color:var(--ok)')+'<div><b>Live</b>Published to the Garage Master; available for claim allocation'+(v.d.usesPortal==='Yes'?'; Garage Portal invites sent to '+esc(v.d.users.map(function(u){ return u.email; }).join(', ')):'')+'.</div></div>':'')
+    +actions(v)
+    +'<div class="sth" style="margin-top:30px">Application</div><div class="rv">'+STEPS.filter(function(s){ return s.id!=='review'; }).map(function(s,i){ return secWrap(i+1,'rc'+s.id,s.label,null,summary(s.id,v)); }).join('')
+    +secWrap(6,'rcdocs','Documents',null,DOCS.filter(function(x){ return docNeeded(x,v.d); }).map(function(x){ var u=v.docs[x.id]||{}; return '<div class="kv"><span>'+esc(x.label)+'</span><div>'+(u.file?esc(u.file)+(docExp(v,x)?' · valid until '+fmtD(docExp(v,x)):''):'<span style="color:var(--bad)">Not uploaded</span>')+'</div></div>'; }).join('')+v.d.extra.filter(function(x){ return x.file; }).map(function(x){ return '<div class="kv"><span>'+esc(x.name)+'</span><div>'+esc(x.file)+'</div></div>'; }).join(''))
+    +'</div><div class="sth" style="margin-top:30px">Activity</div><div class="sec"><div class="sec-b"><div class="log">'+v.log.slice().reverse().map(function(e){ return '<div>'+esc(e.what)+'<small>'+esc(e.who)+' · '+new Date(e.t).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+'</small></div>'; }).join('')+'</div></div></div>'
+    +'</div></div>'; }
+function actions(v){ var r=S.role, b='', note='', id=q(v.id);
+  if((v.status==='Draft'||v.status==='Returned for Correction')&&r==='NE'){ note='The application is with you.'; b='<button class="btn p" onclick="S.step='+(v.step||0)+';go(\'wizard\','+id+')">Continue editing</button><button class="btn red" onclick="ask(\'withdraw\','+id+')">Withdraw</button>'; }
+  if(v.status==='Pending KYC Review'&&r==='KYC'){ note='Check the garage, its owners and signatories against the documents, and screen them for KYC / AML. Approving sends the garage to the Head of Claims.'; b='<button class="btn ok" onclick="act(\'kycOk\','+id+')">Approve</button><button class="btn" onclick="ask(\'kycBack\','+id+')">Return to maker</button><button class="btn red" onclick="ask(\'kycRej\','+id+')">Reject</button>'; }
+  if(v.status==='Pending HoC Approval'&&r==='HOC'){ note='KYC review is complete. Approving makes the garage Active, issues the Garage code and Supplier code, and publishes it to the Garage Master and the Garage Portal.'; b='<button class="btn ok" onclick="act(\'hocOk\','+id+')">Approve</button><button class="btn" onclick="ask(\'hocBack\','+id+')">Send back</button><button class="btn red" onclick="ask(\'hocRej\','+id+')">Decline</button>'; }
+  if(v.status==='Active'&&(r==='NE'||r==='HOC')){ note='Changes to a live garage follow the change-request flow.'; b='<button class="btn" onclick="toast(\'Change request created\')">Request change</button>'; }
+  var body=b?'<p class="lead" style="margin:0">'+note+'</p><div class="row">'+b+'</div>':'<p class="lead" style="margin:0">'+(r==='SA'?'Super Admin can view this request. Actions are taken by the role it is pending with.':'No action for '+esc(me().label)+' at this stage.')+' Pending with: <b style="color:var(--ink)">'+esc(pendingWith(v))+'</b>.</p>';
+  return '<div class="sec act"><div class="sec-h" style="cursor:default"><span class="n">'+I(IC.check,'width:12px;height:12px')+'</span><span class="t">Your actions · '+esc(me().label)+'</span></div><div class="sec-b">'+body+'</div></div>'; }
+function act(k,id){ var v=V(id);
+  if(k==='kycOk'){ v.status='Pending HoC Approval'; v.partyId='PTY-'+rnd(100800,100999); log(v,'KYC review approved; party created '+v.partyId+'. With the Head of Claims'); toast('Approved — with the Head of Claims'); }
+  if(k==='hocOk'){ v.status='Active'; var n=G.filter(function(x){ return x.garageCode; }).length+1; v.garageCode='GAR-QAT-'+String(n).padStart(3,'0'); v.supplierCode='SUP-GAR-'+v.id.slice(-4); log(v,'Approved by the Head of Claims. Garage code '+v.garageCode+', Supplier code '+v.supplierCode+'; published to the Garage Master'+(v.d.usesPortal==='Yes'?'; Garage Portal invites sent':'')); toast(v.name+' is Active'); }
+  save(); render(); }
+function ask(k,id){ var c={ withdraw:['Withdraw request','The request closes as withdrawn.','Withdraw'], kycBack:['Return to maker','The Network Executive sees your comment, corrects and resubmits. It comes back to the KYC team.','Return'], kycRej:['Reject','The request is closed. The reason is recorded.','Reject'], hocBack:['Send back','The Network Executive sees your comment, corrects and resubmits. It goes through KYC review again.','Send back'], hocRej:['Decline','The request is closed as declined.','Decline'] }[k];
+  document.getElementById('modal').innerHTML='<div class="mb" onclick="if(event.target===this)this.parentNode.innerHTML=\'\'"><div class="md"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><div class="f"><label>Reason<span class="rq">*</span></label><textarea id="why"></textarea><div class="e" id="whye"></div></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px"><button class="btn" onclick="document.getElementById(\'modal\').innerHTML=\'\'">Cancel</button><button class="btn '+(/Rej|withdraw/.test(k)?'red':'p')+'" onclick="doAsk(\''+k+'\','+q(id)+')">'+c[2]+'</button></div></div></div>'; }
+function doAsk(k,id){ var t=document.getElementById('why').value.trim(); if(!t){ document.getElementById('whye').textContent='A reason is required'; return; } var v=V(id); document.getElementById('modal').innerHTML='';
+  if(k==='withdraw'){ v.status='Rejected'; v.rejection={by:'Network Executive',note:'Withdrawn: '+t}; log(v,'Withdrawn: '+t); }
+  if(k==='kycBack'||k==='hocBack'){ v.status='Returned for Correction'; v.returnNote=t; log(v,(k==='kycBack'?'Returned by the KYC team: ':'Sent back by the Head of Claims: ')+t); }
+  if(k==='kycRej'){ v.status='Rejected'; v.rejection={by:'KYC team',note:t}; log(v,'Rejected by the KYC team: '+t); }
+  if(k==='hocRej'){ v.status='Rejected'; v.rejection={by:'Head of Claims',note:t}; log(v,'Declined by the Head of Claims: '+t); }
+  save(); render(); toast('Saved'); }
+
+/* ═══ Test auto-fill and seed ═══ */
+var PEOPLE=['Ahmed Al-Mohannadi','Rashid Nair','Yousef Al-Ansari','Sana Farooq','Hamad Al-Kuwari','Vinod Nair','Mohammed Iqbal','Fatima Al-Mannai','Omar Haddad','Joseph Mathew'];
+function fillStep(v,st){ var d=v.d, slug=nm(d.tradeName||d.legalName).replace(/\s/g,'')||'garage', set=function(k,val){ if(d[k]==null||String(d[k]).trim()==='') d[k]=val; };
+  if(st==='profile'){ set('tradeName',d.legalName.replace(/\s+W\.?L\.?L\.?$/i,'')); v.name=d.tradeName; set('garageType','Auto repair + auto body shop'); set('yearEst',String(rnd(2004,2019))); set('expYears',String(rnd(3,12))); set('staff',String(rnd(12,60)));
+    set('legalForm','W.L.L.'); set('crExpiry',addDays(today(),rnd(300,700))); set('tlExpiry',addDays(today(),rnd(250,600))); set('estExpiry',addDays(today(),rnd(250,600))); set('taxNo','50'+digits(8)); set('estNo','EST-'+digits(5));
+    set('category','Panel'); set('garageCat','Body Shop'); set('coverage','Full Service'); set('segment','Mixed');
+    set('location','Building '+rnd(10,90)+', Street '+rnd(10,60)+', Zone '+rnd(40,60)+', Industrial Area, Doha'); set('city','Doha'); set('poBox',String(rnd(10000,29999))); set('gps',(25.15+Math.random()*.25).toFixed(4)+', '+(51.40+Math.random()*.18).toFixed(4)); set('mainBays',String(rnd(8,40)));
+    set('mapsUrl','https://maps.app.goo.gl/'+digits(6)); set('website','https://www.'+slug+'.qa'); set('rating',(3.8+Math.random()).toFixed(1)); set('reviews',String(rnd(40,400))); set('insNetwork','AlKoot workshop list: Yes');
+    d.holidays=d.holidays.filter(function(h){ return h.date&&h.name; }); d.branches.forEach(function(b,i){ b.name=b.name||'Branch '+(i+2); b.address=b.address||'Zone '+rnd(60,90)+', Al Wakrah'; b.city=b.city||'Al Wakrah'; b.gps=b.gps||'25.16'+digits(2)+', 51.59'+digits(2); }); }
+  if(st==='services'){ if(!d.services.length) d.services=['Body repair','Paint and spray booth','Mechanical repair','Electrical','AC repair','Diagnostics']; if(!d.classes.length) d.classes=['Cars & SUVs']; if(d.category==='Agency'){ d.allMakes=false; d.makes=d.makes.length?d.makes.slice(0,1):['Toyota']; } else if(!d.makes.length) d.allMakes=true; set('bays',String(rnd(10,60))); set('capDay',String(rnd(3,15))); }
+  if(st==='contacts'){ var c=d.contacts, p1=pick(PEOPLE), p2=pick(PEOPLE);
+    ['primary','claims','finance'].forEach(function(k,i){ var x=c[k]; x.name=x.name||(k==='finance'?p2:p1); x.role=x.role||['Owner','Claims coordinator','Accounts'][i]; if(phone(x.mobile).length<11) x.mobile='+974 5'+digits(3)+' '+digits(4); if(!EM.test(x.email||'')) x.email=['ops','claims','accounts'][i]+'@'+slug+'.qa'; });
+    if(d.usesPortal==='Yes'){ d.users=d.users.filter(function(u){ return u.name&&EM.test(u.email); }); if(!d.users.length) usersFromContacts(d); if(!d.users.some(function(u){ return u.role==='Garage Admin'; })&&d.users[0]) d.users[0].role='Garage Admin'; }
+    d.owners=d.owners.filter(function(o){ return o.name; }); if(!d.owners.length) d.owners=[{name:c.primary.name,id:'28'+digits(9),exp:addDays(today(),rnd(300,900)),nat:'Qatari',pct:'100'}]; d.owners.forEach(function(o){ o.id=o.id||'28'+digits(9); o.exp=o.exp||addDays(today(),600); o.pct=o.pct||'100'; });
+    d.signatories=d.signatories.filter(function(s){ return s.name; }); if(!d.signatories.length) d.signatories=[{name:d.owners[0].name,id:d.owners[0].id,auth:'All'}]; d.signatories.forEach(function(s){ s.id=s.id||'28'+digits(9); }); }
+  if(st==='bank'){ set('holder',d.legalName); set('bankName',BANKS[0]); set('branch','Industrial Area branch, Doha'); if(!ibanOk(d.iban)) d.iban=makeIban('QNBA'); set('swift','QNBAQAQA'); set('terms','30'); }
+  if(st==='agreement'){ d.agTo=addYears(d.agFrom||today(),parseInt(d.agYears,10)||1); d.extra=d.extra.filter(function(x){ return x.name&&x.file; }); }
+  DOCS.forEach(function(x){ if(x.at===st&&docNeeded(x,d)){ var u=v.docs[x.id]||{}; v.docs[x.id]={ file:u.file||x.id+'-test.pdf', expiry:x.exp===true?(u.expiry||addDays(today(),rnd(300,700))):'' }; } }); }
+function autoFill(){ var v=V(S.id), st=STEPS[S.step].id; if(st==='review') STEPS.forEach(function(s){ fillStep(v,s.id); }); else fillStep(v,st); save(); render(); toast(st==='review'?'Test data filled on all steps':'Test data filled on this step'); }
+function seed(){ var list=[
+    ['Al Jamal Cars Service Centre','104521','Doha','Active',40],['The Spanner Garage','98110','Doha','Active',38],['Al Raed Car Services','77001','Al Rayyan','Active',36],['Al Tahreer Garage','112874','Al Rayyan','Active',34],
+    ['Key Technical Service','119045','Doha','Pending KYC Review',2],['Semco Cars and Equipment Center','122870','Doha','Pending HoC Approval',1],['Modern Car Clinic Center','109982','Doha','Returned for Correction',1],
+    ['Fast Start Center for Car Maintenance','131877','Doha','Draft',2],['Infinity Motorcycle','125540','Doha','Pending KYC Review',3],['Khat Al Asfar','140233','Al Khor','Draft',4],['Lord Garage','151902','Al Rayyan','Draft',1]];
+  var out=[]; G=out;
+  list.forEach(function(r,i){ var id='VND-'+String(i+1).padStart(4,'0'), slug=nm(r[0]).replace(/\s/g,'').slice(0,18), t=new Date(Date.now()-r[4]*864e5-i*36e5).toISOString();
+    var d=newD({ legalName:r[0]+' W.L.L.', crNo:r[1], tlNo:'TL-'+(10000+i*731), estNo:'EST-'+(20000+i*517), mobile:'+974 55'+(100000+i*7919).toString().slice(0,2)+' '+(1000+i*311), email:'ops@'+slug+'.qa' });
+    d.tradeName=r[0]; d.agRef='AGR-GAR-2026-'+id.slice(-4); d.city=r[2];
+    var v={ id:id, name:r[0], status:'Draft', createdBy:'Mariam Al-Kuwari', createdAt:t, updatedAt:t, step:0, maxStep:0, d:d, docs:{}, log:[] };
+    if(r[3]!=='Draft'||i===7){ STEPS.forEach(function(s){ fillStep(v,s.id); }); d.city=r[2]; v.maxStep=5; v.step=5; } else fillStep(v,'profile');
+    v.status=r[3]; v.name=r[0]; d.tradeName=r[0];
+    if(r[3]==='Active'){ v.migrated=true; v.garageCode='GAR-QAT-'+String(i+1).padStart(3,'0'); v.supplierCode='SUP-GAR-'+id.slice(-4); v.partyId='PTY-'+(100700+i); v.log.push({ t:t, who:'System', what:'Set up through the backend before onboarding went live (migrated)' }); }
+    else v.log.push({ t:t, who:'Mariam Al-Kuwari · Network Executive', what:'Draft '+id+' created' });
+    if(r[3]==='Pending KYC Review') v.log.push({ t:t, who:'Mariam Al-Kuwari · Network Executive', what:'Submitted for KYC review' });
+    if(r[3]==='Pending HoC Approval'){ v.partyId='PTY-100'+(800+i); v.log.push({ t:t, who:'Noora Al-Sada · KYC team', what:'KYC review approved; with the Head of Claims' }); }
+    if(r[3]==='Returned for Correction'){ v.returnNote='The trade licence copy is not readable — upload a clear copy.'; v.log.push({ t:t, who:'Noora Al-Sada · KYC team', what:'Returned by the KYC team: '+v.returnNote }); }
+    if(i===7) v.d.tradeName=r[0];
+    out.push(v); });
+  return out; }
+G=load();
+render();
+</script>
+</body>
+</html>
