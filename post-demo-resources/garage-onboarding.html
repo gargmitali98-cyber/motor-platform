@@ -63,7 +63,11 @@ h1{font-size:19px;font-weight:600;margin:0}
 .btn[disabled]{background:#98a2b3;border-color:#98a2b3;color:#fff;cursor:not-allowed}
 .btn.ghost{border-color:var(--line);color:var(--mut);height:30px;padding:0 10px;font-size:12px}
 /* list */
-.kpis{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px;margin-bottom:42px}
+.mt{display:flex;gap:30px;border-bottom:1px solid var(--line);margin:-12px 0 24px}
+.mt span{display:flex;align-items:center;gap:8px;padding:12px 6px;cursor:pointer;color:var(--ink2);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.mt span.on{color:var(--ink);border-color:var(--ink)}
+.mt b{background:#101828;color:#fff;font-size:11px;font-weight:600;border-radius:5px;padding:1px 7px}
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-bottom:42px}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px;min-height:86px;cursor:pointer}
 .kpi span{display:block;font-size:10.5px;font-weight:500;color:var(--mut);letter-spacing:.2px;text-transform:uppercase}
 .kpi b{display:block;font-size:24px;font-weight:600;margin-top:10px}
@@ -403,17 +407,29 @@ function vList(){
     .sort(function(a,b){ return b.updatedAt.localeCompare(a.updatedAt); });
   var k=function(id,l,n,col){ return '<div class="kpi'+(S.kpi===id?' on':'')+'" onclick="S.kpi=S.kpi===\''+id+'\'?\'all\':\''+id+'\';render()"><span>'+l+'</span><b style="color:'+col+'">'+n+'</b></div>'; };
   return '<div class="page"><div class="bc">Data Master '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>Garage Master</b></div>'
-    +'<div class="hd"><h1>Garage Master</h1><button class="btn p" onclick="startGarage()">'+I(IC.plus)+'Add garage</button></div>'
-    +'<div class="kpis">'+k('all','Garages',G.length,'var(--ink)')+k('act','Active',G.filter(function(v){ return grp(v)==='act'; }).length,'var(--ok)')+k('onb','In onboarding',G.filter(function(v){ return grp(v)==='onb'; }).length,'var(--warn)')+k('chg','Changes requested',G.filter(function(v){ return v.status==='Returned for Correction'||v.cr; }).length,'var(--amber)')+k('mine','Pending my action',G.filter(mine).length,'#1d4ed8')+k('exp','Licence / docs expiring ≤ 30 days',exp.length,'var(--ink)')+'</div>'
-    +'<div class="tools"><input class="in" placeholder="Search garage name, Vendor code, CR number, phone, Garage code" value="'+esc(S.q)+'" oninput="S.q=this.value;var c=this.selectionStart;render();var e=document.querySelector(\'.tools .in\');e.focus();e.setSelectionRange(c,c)">'
+    +'<div class="hd"><div><h1>Garage Master</h1><div style="color:var(--mut);margin-top:8px">Panel and Agency garages · '+G.length+' garages</div></div><button class="btn p" onclick="startGarage()">'+I(IC.plus)+'Add garage</button></div>'
+    +'<div class="kpis">'+k('all','Garages',G.length,'var(--ink)')+k('act','Active',G.filter(function(v){ return grp(v)==='act'; }).length,'var(--ok)')+k('onb','In onboarding',G.filter(function(v){ return grp(v)==='onb'; }).length,'var(--warn)')+k('mine','Pending my action',G.filter(mine).length,'#1d4ed8')+k('exp','Licence / docs expiring ≤ 30 days',exp.length,'var(--ink)')+'</div>'
+    +'<div class="mt"><span'+(S.tab!=='cr'?' class="on"':'')+' onclick="S.tab=\'g\';render()">Garages</span><span'+(S.tab==='cr'?' class="on"':'')+' onclick="S.tab=\'cr\';render()">Change requests <b>'+crRows().length+'</b></span></div>'
+    +(S.tab==='cr'?crTable():'<div class="tools"><input class="in" placeholder="Search garage name, Vendor code, CR number, phone, Garage code" value="'+esc(S.q)+'" oninput="S.q=this.value;var c=this.selectionStart;render();var e=document.querySelector(\'.tools .in\');e.focus();e.setSelectionRange(c,c)">'
     +'<select onchange="S.fSt=this.value;render()"><option value="all">All statuses</option>'+['Draft','Pending KYC Review','Returned for Correction','Pending HoC Approval','Active','Rejected'].map(function(x){ return '<option'+(S.fSt===x?' selected':'')+'>'+x+'</option>'; }).join('')+'</select></div>'
     +'<div class="tw"><table><thead><tr>'+['Vendor code','Garage name','Relationship','CR number','City','Status','Pending with','Last updated',''].map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'
     +(rows.length?rows.map(function(v){ var pw=pendingWith(v), m=mine(v);
       var b=(v.status==='Draft'||v.status==='Returned for Correction')&&S.role==='NE'?'Continue':m?'Review':'View';
       return '<tr class="r" onclick="openG(\''+v.id+'\')"><td><a>'+v.id+'</a>'+(v.garageCode?'<span class="sub">'+v.garageCode+'</span>':'')+'</td><td>'+esc(v.name)+(v.migrated?' <span class="pill mig" title="Set up through the backend before onboarding went live">Migrated</span>':'')+'</td><td>'+esc(v.d.category||'—')+'</td><td>'+esc(v.d.crNo)+'</td><td>'+esc(v.d.city||'—')+'</td><td>'+pill(v.status)+(v.cr?' <span class="pill ret">Change requested</span>':'')+'</td><td>'+esc(pw)+'</td><td>'+fmtT(v.updatedAt)+'</td><td><button class="btn sm">'+b+'</button></td></tr>'; }).join('')
       :'<tr><td colspan="9" style="text-align:center;padding:36px;color:var(--mut)">No garages match.</td></tr>')
-    +'</tbody></table><div class="tf"><span>Showing '+rows.length+' of '+G.length+' garages</span><div class="pg"><span>‹</span><span class="on">1</span><span>›</span></div></div></div></div>';
+    +'</tbody></table><div class="tf"><span>Showing '+rows.length+' of '+G.length+' garages</span><div class="pg"><span>‹</span><span class="on">1</span><span>›</span></div></div></div>')+'</div>';
 }
+function crRows(){ var out=[];
+  G.forEach(function(v){
+    if(v.cr) out.push({ v:v, req:'Profile change · '+v.cr.what, det:v.cr.changes.map(function(x){ return x[0]; }).join(', ')+(v.cr.kyc?' — needs KYC':''), by:v.cr.by, at:v.cr.at });
+    if(v.status==='Returned for Correction'){ var e=v.log.slice().reverse().find(function(x){ return /Returned by|Sent back by/.test(x.what); })||{}; out.push({ v:v, req:'Onboarding · changes requested', det:v.returnNote||'', by:(e.who||'—').split(' · ').reverse().join(' · '), at:(e.t||v.updatedAt).slice(0,10) }); }
+  }); return out.sort(function(a,b){ return String(b.at).localeCompare(String(a.at)); }); }
+function crTable(){ var rows=crRows();
+  return '<div class="tw"><table><thead><tr>'+['Garage','Request','Details','Raised by','Raised on','Pending with',''].map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'
+    +(rows.length?rows.map(function(r){ var v=r.v, m=mine(v), b=v.status==='Returned for Correction'&&S.role==='NE'?'Continue':m?'Review':'View';
+      return '<tr class="r" onclick="openG(\''+v.id+'\')"><td>'+esc(v.name)+'<span class="sub">'+v.id+(v.garageCode?' · '+v.garageCode:'')+'</span></td><td>'+esc(r.req)+'</td><td style="max-width:300px;color:var(--ink2)">'+esc(r.det)+'</td><td>'+esc(r.by)+'</td><td>'+fmtD(r.at)+'</td><td>'+(m?'<b style="color:var(--blue)">'+esc(pendingWith(v))+'</b>':esc(pendingWith(v)))+'</td><td><button class="btn sm">'+b+'</button></td></tr>'; }).join('')
+      :'<tr><td colspan="7" style="text-align:center;padding:36px;color:var(--mut)">No change requests.</td></tr>')
+    +'</tbody></table><div class="tf"><span>Showing '+rows.length+' change requests</span><div class="pg"><span>‹</span><span class="on">1</span><span>›</span></div></div></div>'; }
 function openG(id){ var v=V(id); if((v.status==='Draft'||v.status==='Returned for Correction')&&S.role==='NE'){ S.step=v.step||0; go('wizard',id); } else go('record',id); }
 
 /* ═══ Duplicate check ═══ */
@@ -421,9 +437,9 @@ function startGarage(){ if(S.role!=='NE'){ toast('A garage is added by the Netwo
 function vStart(){ var s=S.start;
   var f=function(id,l,rq,h){ return '<div class="f"><label>'+l+(rq?'<span class="rq">*</span>':'')+'</label><input value="'+esc(s[id])+'" oninput="S.start.'+id+'=this.value;S.start.res=null;dupBtn()">'+(h?'<div class="h">'+h+'</div>':'')+'</div>'; };
   var full=s.crNo&&s.tlNo&&s.legalName&&s.mobile&&s.email;
-  return '<div class="wz"><div class="stp"><div class="st on"><div class="c">1</div><div class="l">Duplicate check</div></div></div><div class="wm">'
+  return '<div class="page"><div>'
     +'<div class="bc">Data Master '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <a onclick="go(\'list\')">Garage Master</a> '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>Add garage</b></div>'
-    +'<h1>Add a garage</h1><p style="color:var(--mut);margin:26px 0 18px">A Panel or Agency workshop. The duplicate check runs first; then the 6-step application opens.</p>'
+    +'<h1>Add a garage</h1><p style="color:var(--mut);margin:14px 0 22px">Check for an existing garage before an application is created.</p>'
     +'<div class="sec"><div class="sec-h"><span class="n">1</span><span class="t">Duplicate check</span><span class="rt">'+I(IC.up,'width:16px;height:16px')+'</span></div><div class="sec-b">'
     +'<div class="ban info">'+I(IC.info,'color:var(--blue);margin-top:1px')+'<div>The check runs before an application is created. Strong fields (CR, trade licence, establishment number) stop creation on an exact match. Name, mobile and e-mail are supporting fields.</div></div>'
     +'<div class="g3">'+f('crNo','CR number',1,'Spaces and hyphens are ignored')+f('tlNo','Trade licence number',1)+f('estNo','Establishment card number',0,'Where held')+f('legalName','Legal name (English)',1,'As on the CR')+f('mobile','Mobile',1)+f('email','E-mail',1)+'</div>'
