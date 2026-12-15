@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Garage Onboarding</title>
+<title>Garage Master</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#101828;--ink2:#344054;--mut:#667085;--mut2:#98a2b3;--line:#e4e7ec;--line2:#f0f2f5;--bg:#f5f6f8;--blue:#1570c9;--blue2:#0f5fae;--blue-soft:#eef5fc;--ok:#16a34a;--ok-bg:#e9f7ef;--warn:#c2410c;--warn-bg:#fff4ec;--amber:#b45309;--amber-bg:#fef6e7;--bad:#d92d20;--bad-bg:#fef0ef;--side:256px}
@@ -253,6 +253,7 @@ var F={
     { h:'Working hours', d:'Day by day, with the break', c:'hours' },
     { h:'Holiday calendar', d:'Public holidays and the workshop\'s hours on each', c:'holidays' },
     { h:'Other locations', d:'Branches where the garage also repairs vehicles. The main location above is location 1', c:'branches' },
+    { h:'Head office (H.O.)', d:'Mark the location that is the garage\'s head office', c:'ho' },
     { h:'Online presence', d:'Contact channels shown on the garage profile', f:[
       { id:'mapsUrl', l:'Google Maps link', url:1 }, { id:'website', l:'Website', url:1 },
       { id:'rating', l:'Google rating (0–5)', t:'number' }, { id:'reviews', l:'Review count', t:'number' },
@@ -316,7 +317,7 @@ function I(p,st){ return '<svg class="i" viewBox="0 0 24 24"'+(st?' style="'+st+
 var IC={ chev:'<path d="m6 9 6 6 6-6"/>', up:'<path d="m18 15-6-6-6 6"/>', check:'<path d="M5 12l5 5 9-10"/>', back:'<path d="M19 12H5M11 18l-6-6 6-6"/>', fwd:'<path d="M5 12h14M13 6l6 6-6 6"/>', plus:'<path d="M12 5v14M5 12h14"/>', clip:'<path d="m21 11-8.5 8.5a5 5 0 0 1-7-7L14 4a3.5 3.5 0 0 1 5 5l-8.5 8.5a2 2 0 0 1-3-3L15 7"/>', info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>', doc:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>', pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>', ok:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>', x:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/>', warn:'<path d="M12 3 2 21h20z"/><path d="M12 10v4M12 17h.01"/>' };
 
 /* ═══ State ═══ */
-var KEY='go-v3b', S={ view:'list', id:null, step:0, role:'NE', q:'', fSt:'all', kpi:'all', showErr:false, closed:{}, rail:false, start:null };
+var KEY='go-v3c', S={ view:'list', id:null, step:0, role:'NE', q:'', fSt:'all', kpi:'all', showErr:false, closed:{}, rail:false, start:null };
 var G=[];
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(G)); }catch(e){} }
 function load(){ try{ var j=localStorage.getItem(KEY); if(j) return JSON.parse(j); }catch(e){} return seed(); }
@@ -327,7 +328,7 @@ function hoursDef(){ var h={}; DAYS.forEach(function(d){ h[d]= d==='Friday'?{ope
 function holDef(){ return [{date:'2026-12-18',name:'Qatar National Day',closed:true,from:'',to:''},{date:'2027-02-09',name:'National Sport Day',closed:false,from:'14:00',to:'23:00'},{date:'2027-03-20',name:'Eid al-Fitr (3 days)',closed:true,from:'',to:''},{date:'2027-05-27',name:'Eid al-Adha (3 days)',closed:true,from:'',to:''}]; }
 function newD(s){ return { legalName:s.legalName, crNo:s.crNo, tlNo:s.tlNo, estNo:s.estNo, phones:s.mobile, emails:s.email, tradeName:'', usesPortal:'Yes', preferred:'No', taxStatus:'Registered', hours:hoursDef(), holidays:holDef(), branches:[], services:[], classes:[], allMakes:false, makes:[], contacts:{ primary:{name:'',role:'',mobile:s.mobile,email:s.email,wa:'Yes'}, secondary:{name:'',role:'',mobile:'',email:'',wa:'No'}, claims:{name:'',role:'',mobile:'',email:'',wa:'Yes'}, finance:{name:'',role:'',mobile:'',email:'',wa:'No'} }, admin:{name:'',email:'',mobile:''}, owners:[{name:'',id:'',exp:'',nat:'Qatari',pct:''}], signatories:[{name:'',id:'',auth:'All'}], pep:'No', coi:'No', agTemplate:'Panel workshop agreement', agYears:'1 year', agRenew:'Yes', agNotice:'60', agFrom:today(), agTo:addYears(today(),1), sAccept:'24', sEstimate:'24', sRepair:'24', sSupp:'24', terms:'30', extra:[] }; }
 function nextId(){ return 'VND-'+String(1+G.reduce(function(a,v){ return Math.max(a,parseInt(v.id.slice(4),10)); },0)).padStart(4,'0'); }
-function pendingWith(v){ return { 'Draft':'Network Executive','Returned for Correction':'Network Executive','Pending KYC Review':'KYC team','Pending HoC Approval':'Head of Claims' }[v.status]||'—'; }
+function pendingWith(v){ if(v.cr) return v.cr.stage==='KYC'?'KYC team':'Head of Claims'; return { 'Draft':'Network Executive','Returned for Correction':'Network Executive','Pending KYC Review':'KYC team','Pending HoC Approval':'Head of Claims' }[v.status]||'—'; }
 function mine(v){ return S.role!=='SA' && pendingWith(v)===me().label; }
 function pillCls(st){ return { 'Draft':'draft','Active':'active','Pending KYC Review':'kyc','Pending HoC Approval':'hoc','Returned for Correction':'ret','Rejected':'rej' }[st]||'draft'; }
 function pill(st){ return '<span class="pill '+pillCls(st)+'">'+esc(st)+'</span>'; }
@@ -372,22 +373,22 @@ function ring(p){ var r=13, c=2*Math.PI*r, col=p===100?'#16a34a':p>0?'#f79009':'
 /* ═══ Shell ═══ */
 function setRole(r){ S.role=r; document.getElementById('role').value=r; render(); toast('Signed in as '+ROLES[r].label+' — '+ROLES[r].user); }
 function toggleSide(){ S.rail=!S.rail; render(); }
-function nav(on){ return '<div class="nv'+(on?' on':'')+'" onclick="go(\'list\')">Garage Onboarding<span class="bd">'+G.filter(mine).length+'</span></div>'; }
+function nav(on){ return '<div class="nv'+(on?' on':'')+'" onclick="go(\'list\')">Garage Master<span class="bd">'+G.filter(mine).length+'</span></div>'; }
 function side(){ var ng='<div class="nv off" onclick="toast(\'Not part of this prototype\')">';
   var g=function(ic,t,open,body){ return '<div class="grp"><div class="grp-h">'+I(ic)+t+'<span class="ch">'+I(open?IC.up:IC.chev,'width:16px;height:16px')+'</span></div>'+(open?'<div class="grp-b">'+body+'</div>':'')+'</div>'; };
   return '<div class="logo"><div><b>Al<i>Koot</i></b><small>Insurance &amp; Reinsurance</small></div></div>'
     +g('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>','Dashboard')+g('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/>','Claims Operations')
-    +g('<path d="m14 7 3-3 3 3-3 3zM4 17l3-3 3 3-3 3zM14 17l3-3 3 3-3 3zM7 4v6M4 7h6"/>','Partner &amp; Vendor Ecosystem',true, nav(S.view!=='none')+ng+'Broker Onboarding</div>'+ng+'Vendor Onboarding</div>'+ng+'Insurers &amp; Co-Insurers</div>')
-    +g('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>','Data Master')+g('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 17a3 3 0 0 1 6 0M14 9h4M14 13h4"/>','Admin &amp; System Control')
+    +g('<path d="m14 7 3-3 3 3-3 3zM4 17l3-3 3 3-3 3zM14 17l3-3 3 3-3 3zM7 4v6M4 7h6"/>','Partner &amp; Vendor Ecosystem')
+    +g('<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>','Data Master',true, ng+'Customer Master</div>'+ng+'Broker Master</div>'+nav(true))+g('<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 17a3 3 0 0 1 6 0M14 9h4M14 13h4"/>','Admin &amp; System Control')
     +'<div class="railbox"><div class="lg">'+I('<rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 9h6v6H9z"/>','width:16px;height:16px')+'</div>'
     +[['<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',0],['<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/>',0],['<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/>',0],['<path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-7h10v7"/>',1],['<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/>',0],['<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',0]].map(function(x){ return '<span'+(x[1]?' class="on" title="Garage Onboarding" onclick="go(\'list\')"':'')+'>'+I(x[0])+'</span>'; }).join('')+'</div>'; }
 function render(){
   var app=document.getElementById('app'); app.classList.toggle('rail', S.rail);
   document.getElementById('side').innerHTML=side();
   var rs=document.getElementById('role'); if(!rs.options.length) rs.innerHTML=Object.keys(ROLES).map(function(k){ return '<option value="'+k+'">'+ROLES[k].label+' — '+ROLES[k].user+'</option>'; }).join(''); rs.value=S.role;
-  var v=S.id?V(S.id):null, t=S.view==='start'?'Onboard garage':(v&&S.view!=='list'?v.name:null);
-  document.getElementById('crumbs').innerHTML='Al Koot &nbsp;/&nbsp; <b>Garage Onboarding</b>';
-  document.getElementById('tabs').innerHTML='<div class="tb">'+I(IC.doc,'width:15px;height:15px')+'Home</div><div class="tb'+(t?'':' on')+'" onclick="go(\'list\')">'+I(IC.doc,'width:15px;height:15px')+'Garage Onboarding<span class="x">×</span></div>'+(t?'<div class="tb on">'+I(IC.doc,'width:15px;height:15px')+esc(t)+'<span class="x" onclick="event.stopPropagation();go(\'list\')">×</span></div>':'')+'<div class="sp">'+I(IC.plus,'width:16px;height:16px')+I(IC.chev,'width:16px;height:16px')+'</div>';
+  var v=S.id?V(S.id):null, t=S.view==='start'?'Add garage':(v&&S.view!=='list'?v.name:null);
+  document.getElementById('crumbs').innerHTML='Al Koot &nbsp;/&nbsp; <b>Garage Master</b>';
+  document.getElementById('tabs').innerHTML='<div class="tb">'+I(IC.doc,'width:15px;height:15px')+'Home</div><div class="tb'+(t?'':' on')+'" onclick="go(\'list\')">'+I(IC.doc,'width:15px;height:15px')+'Garage Master<span class="x">×</span></div>'+(t?'<div class="tb on">'+I(IC.doc,'width:15px;height:15px')+esc(t)+'<span class="x" onclick="event.stopPropagation();go(\'list\')">×</span></div>':'')+'<div class="sp">'+I(IC.plus,'width:16px;height:16px')+I(IC.chev,'width:16px;height:16px')+'</div>';
   var p=document.getElementById('page');
   p.innerHTML= S.view==='list'?vList(): S.view==='start'?vStart(): S.view==='wizard'?vWizard(v): vRecord(v);
 }
@@ -397,32 +398,32 @@ function go(view,id){ S.view=view; if(id!==undefined) S.id=id; S.showErr=false; 
 function vList(){
   var grp=function(v){ return v.status==='Active'?'act':v.status==='Rejected'?'rej':'onb'; };
   var exp=G.filter(function(v){ return v.status==='Active' && DOCS.some(function(x){ var e=docExp(v,x); return e && e<=addDays(today(),30); }); });
-  var rows=G.filter(function(v){ if(S.kpi==='act'&&grp(v)!=='act') return false; if(S.kpi==='onb'&&grp(v)!=='onb') return false; if(S.kpi==='mine'&&!mine(v)) return false; if(S.kpi==='exp'&&exp.indexOf(v)<0) return false; if(S.kpi==='chg'&&v.status!=='Returned for Correction') return false;
+  var rows=G.filter(function(v){ if(S.kpi==='act'&&grp(v)!=='act') return false; if(S.kpi==='onb'&&grp(v)!=='onb') return false; if(S.kpi==='mine'&&!mine(v)) return false; if(S.kpi==='exp'&&exp.indexOf(v)<0) return false; if(S.kpi==='chg'&&v.status!=='Returned for Correction'&&!v.cr) return false;
     if(S.fSt!=='all'&&v.status!==S.fSt) return false; var s=S.q.toLowerCase().trim(); return !s||[v.name,v.id,v.d.crNo,v.d.phones,v.garageCode].join(' ').toLowerCase().indexOf(s)>-1; })
     .sort(function(a,b){ return b.updatedAt.localeCompare(a.updatedAt); });
   var k=function(id,l,n,col){ return '<div class="kpi'+(S.kpi===id?' on':'')+'" onclick="S.kpi=S.kpi===\''+id+'\'?\'all\':\''+id+'\';render()"><span>'+l+'</span><b style="color:'+col+'">'+n+'</b></div>'; };
-  return '<div class="page"><div class="bc">Partner &amp; Vendor Ecosystem '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>Garage Onboarding</b></div>'
-    +'<div class="hd"><h1>Garage Onboarding</h1><button class="btn p" onclick="startGarage()">'+I(IC.plus)+'Onboard garage</button></div>'
-    +'<div class="kpis">'+k('all','Garages',G.length,'var(--ink)')+k('act','Active',G.filter(function(v){ return grp(v)==='act'; }).length,'var(--ok)')+k('onb','In onboarding',G.filter(function(v){ return grp(v)==='onb'; }).length,'var(--warn)')+k('chg','Changes requested',G.filter(function(v){ return v.status==='Returned for Correction'; }).length,'var(--amber)')+k('mine','Pending my action',G.filter(mine).length,'#1d4ed8')+k('exp','Licence / docs expiring ≤ 30 days',exp.length,'var(--ink)')+'</div>'
+  return '<div class="page"><div class="bc">Data Master '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>Garage Master</b></div>'
+    +'<div class="hd"><h1>Garage Master</h1><button class="btn p" onclick="startGarage()">'+I(IC.plus)+'Add garage</button></div>'
+    +'<div class="kpis">'+k('all','Garages',G.length,'var(--ink)')+k('act','Active',G.filter(function(v){ return grp(v)==='act'; }).length,'var(--ok)')+k('onb','In onboarding',G.filter(function(v){ return grp(v)==='onb'; }).length,'var(--warn)')+k('chg','Changes requested',G.filter(function(v){ return v.status==='Returned for Correction'||v.cr; }).length,'var(--amber)')+k('mine','Pending my action',G.filter(mine).length,'#1d4ed8')+k('exp','Licence / docs expiring ≤ 30 days',exp.length,'var(--ink)')+'</div>'
     +'<div class="tools"><input class="in" placeholder="Search garage name, Vendor code, CR number, phone, Garage code" value="'+esc(S.q)+'" oninput="S.q=this.value;var c=this.selectionStart;render();var e=document.querySelector(\'.tools .in\');e.focus();e.setSelectionRange(c,c)">'
     +'<select onchange="S.fSt=this.value;render()"><option value="all">All statuses</option>'+['Draft','Pending KYC Review','Returned for Correction','Pending HoC Approval','Active','Rejected'].map(function(x){ return '<option'+(S.fSt===x?' selected':'')+'>'+x+'</option>'; }).join('')+'</select></div>'
     +'<div class="tw"><table><thead><tr>'+['Vendor code','Garage name','Relationship','CR number','City','Status','Pending with','Last updated',''].map(function(h){ return '<th>'+h+'</th>'; }).join('')+'</tr></thead><tbody>'
     +(rows.length?rows.map(function(v){ var pw=pendingWith(v), m=mine(v);
       var b=(v.status==='Draft'||v.status==='Returned for Correction')&&S.role==='NE'?'Continue':m?'Review':'View';
-      return '<tr class="r" onclick="openG(\''+v.id+'\')"><td><a>'+v.id+'</a>'+(v.garageCode?'<span class="sub">'+v.garageCode+'</span>':'')+'</td><td>'+esc(v.name)+(v.migrated?' <span class="pill mig" title="Set up through the backend before onboarding went live">Migrated</span>':'')+'</td><td>'+esc(v.d.category||'—')+'</td><td>'+esc(v.d.crNo)+'</td><td>'+esc(v.d.city||'—')+'</td><td>'+pill(v.status)+'</td><td>'+esc(pw)+'</td><td>'+fmtT(v.updatedAt)+'</td><td><button class="btn sm">'+b+'</button></td></tr>'; }).join('')
+      return '<tr class="r" onclick="openG(\''+v.id+'\')"><td><a>'+v.id+'</a>'+(v.garageCode?'<span class="sub">'+v.garageCode+'</span>':'')+'</td><td>'+esc(v.name)+(v.migrated?' <span class="pill mig" title="Set up through the backend before onboarding went live">Migrated</span>':'')+'</td><td>'+esc(v.d.category||'—')+'</td><td>'+esc(v.d.crNo)+'</td><td>'+esc(v.d.city||'—')+'</td><td>'+pill(v.status)+(v.cr?' <span class="pill ret">Change requested</span>':'')+'</td><td>'+esc(pw)+'</td><td>'+fmtT(v.updatedAt)+'</td><td><button class="btn sm">'+b+'</button></td></tr>'; }).join('')
       :'<tr><td colspan="9" style="text-align:center;padding:36px;color:var(--mut)">No garages match.</td></tr>')
     +'</tbody></table><div class="tf"><span>Showing '+rows.length+' of '+G.length+' garages</span><div class="pg"><span>‹</span><span class="on">1</span><span>›</span></div></div></div></div>';
 }
 function openG(id){ var v=V(id); if((v.status==='Draft'||v.status==='Returned for Correction')&&S.role==='NE'){ S.step=v.step||0; go('wizard',id); } else go('record',id); }
 
 /* ═══ Duplicate check ═══ */
-function startGarage(){ if(S.role!=='NE'){ toast('A garage onboarding is started by the Network Executive'); return; } S.start={ crNo:'', tlNo:'', estNo:'', legalName:'', mobile:'', email:'', res:null, err:'' }; go('start'); }
+function startGarage(){ if(S.role!=='NE'){ toast('A garage is added by the Network Executive'); return; } S.start={ crNo:'', tlNo:'', estNo:'', legalName:'', mobile:'', email:'', res:null, err:'' }; go('start'); }
 function vStart(){ var s=S.start;
   var f=function(id,l,rq,h){ return '<div class="f"><label>'+l+(rq?'<span class="rq">*</span>':'')+'</label><input value="'+esc(s[id])+'" oninput="S.start.'+id+'=this.value;S.start.res=null;dupBtn()">'+(h?'<div class="h">'+h+'</div>':'')+'</div>'; };
   var full=s.crNo&&s.tlNo&&s.legalName&&s.mobile&&s.email;
   return '<div class="wz"><div class="stp"><div class="st on"><div class="c">1</div><div class="l">Duplicate check</div></div></div><div class="wm">'
-    +'<div class="bc">Partner &amp; Vendor Ecosystem '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <a onclick="go(\'list\')">Garage Onboarding</a> '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>Onboard garage</b></div>'
-    +'<h1>Onboard a garage</h1><p style="color:var(--mut);margin:26px 0 18px">A Panel or Agency workshop. The duplicate check runs first; then the 6-step application opens.</p>'
+    +'<div class="bc">Data Master '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <a onclick="go(\'list\')">Garage Master</a> '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>Add garage</b></div>'
+    +'<h1>Add a garage</h1><p style="color:var(--mut);margin:26px 0 18px">A Panel or Agency workshop. The duplicate check runs first; then the 6-step application opens.</p>'
     +'<div class="sec"><div class="sec-h"><span class="n">1</span><span class="t">Duplicate check</span><span class="rt">'+I(IC.up,'width:16px;height:16px')+'</span></div><div class="sec-b">'
     +'<div class="ban info">'+I(IC.info,'color:var(--blue);margin-top:1px')+'<div>The check runs before an application is created. Strong fields (CR, trade licence, establishment number) stop creation on an exact match. Name, mobile and e-mail are supporting fields.</div></div>'
     +'<div class="g3">'+f('crNo','CR number',1,'Spaces and hyphens are ignored')+f('tlNo','Trade licence number',1)+f('estNo','Establishment card number',0,'Where held')+f('legalName','Legal name (English)',1,'As on the CR')+f('mobile','Mobile',1)+f('email','E-mail',1)+'</div>'
@@ -455,7 +456,7 @@ function vWizard(v){
     return '<div class="st '+cls+'" onclick="gotoStep('+i+')"><div class="c">'+(cls==='done'?I(IC.check,'width:15px;height:15px'):cls==='err'?'!':i+1)+'</div><div class="l">'+s.label+'</div></div>'; }).join('')+'</div>';
   var body=st.id==='review'?vReview(v,errs):stepBody(st.id,v);
   return '<div class="wz">'+stp+'<div class="wm">'
-    +'<div class="bc">Partner &amp; Vendor Ecosystem '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <a onclick="go(\'list\')">Garage Onboarding</a> '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>'+esc(v.name)+'</b></div>'
+    +'<div class="bc">Data Master '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <a onclick="go(\'list\')">Garage Master</a> '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>'+esc(v.name)+'</b></div>'
     +'<div style="display:flex;justify-content:space-between;align-items:center"><h1>'+esc(v.name)+'</h1><span class="chip">'+v.id+' · '+esc(v.status)+' · Garage</span></div>'
     +'<div class="sth">Step '+(S.step+1)+' : '+st.label+'</div>'
     +(v.status==='Returned for Correction'?'<div class="ban warn">'+I(IC.warn,'color:var(--amber)')+'<div><b>Returned for correction</b>'+esc(v.returnNote||'')+'</div></div>':'')
@@ -510,6 +511,8 @@ function custom(c,v){ var d=v.d;
   if(c==='branches') return d.branches.length?d.branches.map(function(b,i){ var inp=function(k,l,rq,o){ return '<div class="f"><label>'+l+(rq?'<span class="rq">*</span>':'')+'</label>'+(o?'<select onchange="setL(\'branches\','+i+',\''+k+'\',this.value,1)"><option value="">Select…</option>'+o.map(function(x){ return '<option'+(b[k]===x?' selected':'')+'>'+x+'</option>'; }).join('')+'</select>':'<input value="'+esc(b[k])+'" oninput="setL(\'branches\','+i+',\''+k+'\',this.value)">')+'</div>'; };
       return '<div style="border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px"><div style="display:flex;justify-content:space-between;margin-bottom:14px"><b>Location '+(i+2)+'</b><a style="color:var(--bad)" onclick="delL(\'branches\','+i+')">Remove</a></div><div class="g3">'+inp('name','Location name',1)+inp('address','Address',1)+inp('city','City',1,CITIES)+inp('gps','GPS coordinates',1)+inp('phone','Phone')+inp('bays','Bays')+'</div>'+brHours(b,i)+'</div>'; }).join('')+'<button class="btn sm" onclick="addBranch()">'+I(IC.plus,'width:15px;height:15px')+'Add location</button>'
     :'<div class="empty"><div class="ic">'+I(IC.doc,'width:26px;height:26px')+'</div>No other locations — main location only.<div style="margin-top:14px"><button class="btn p sm" onclick="addBranch()">'+I(IC.plus,'width:15px;height:15px')+'Add location</button></div></div>';
+  if(c==='ho'){ var ho=String(d.ho||'main'), opts=[['main',(d.mainName||'Main location')+' — main location']].concat(d.branches.map(function(b,i){ return [String(i),b.name||'Location '+(i+2)]; })); if(!opts.some(function(o){ return o[0]===ho; })){ ho='main'; d.ho='main'; }
+    return '<div class="rad">'+opts.map(function(o){ return '<label><input type="radio" name="ho"'+(ho===o[0]?' checked':'')+' onchange="setD(\'ho\',\''+o[0]+'\',true)">'+esc(o[1])+'</label>'; }).join('')+'</div>'; }
   if(c==='services') return '<div class="cps">'+SERVICES.map(function(s){ return '<span class="cp'+(d.services.indexOf(s)>-1?' on':'')+'" onclick="tog(\'services\','+q(s)+')">'+esc(s)+'</span>'; }).join('')+'</div>';
   if(c==='vehicles'){ var ag=d.category==='Agency';
     return '<div class="f" style="margin-bottom:22px"><label>Vehicle classes<span class="rq">*</span></label><div class="cps">'+CLASSES.map(function(s){ return '<span class="cp'+(d.classes.indexOf(s)>-1?' on':'')+'" onclick="tog(\'classes\','+q(s)+')">'+esc(s)+'</span>'; }).join('')+'</div></div>'
@@ -553,7 +556,7 @@ function nextStep(){ var v=V(S.id), e=stepErr(STEPS[S.step].id,v); if(e.length){
 function saveDraft(){ log(V(S.id),'Draft saved ('+STEPS[S.step].label+')'); toast('Draft saved'); }
 /* review */
 function summary(st,v){ var d=v.d, r=function(a,b){ return '<div class="kv"><span>'+a+'</span><div>'+esc(b||'—')+'</div></div>'; };
-  if(st==='profile') return r('Garage name',d.legalName)+r('Trade name · type',d.tradeName+' · '+(d.garageType||'—'))+r('CR · expiry',(d.crNo||'—')+' · '+fmtD(d.crExpiry))+r('Relationship',(d.category||'—')+' · '+(d.garageCat||'—'))+r('Main location',(d.location||'—')+(d.city?', '+d.city:''))+r('Working hours',DAYS.filter(function(x){ return d.hours[x].open; }).length+' days open · break '+(d.hours.Saturday.bFrom||'—')+'–'+(d.hours.Saturday.bTo||'—'))+r('Other locations',d.branches.length?d.branches.map(function(b){ return b.name; }).join(', '):'Main location only')+r('Uses Garage Portal',d.usesPortal);
+  if(st==='profile') return r('Garage name',d.legalName)+r('Trade name · type',d.tradeName+' · '+(d.garageType||'—'))+r('CR · expiry',(d.crNo||'—')+' · '+fmtD(d.crExpiry))+r('Relationship',(d.category||'—')+' · '+(d.garageCat||'—'))+r('Main location',(d.location||'—')+(d.city?', '+d.city:''))+r('Working hours',DAYS.filter(function(x){ return d.hours[x].open; }).length+' days open · break '+(d.hours.Saturday.bFrom||'—')+'–'+(d.hours.Saturday.bTo||'—'))+r('Head office',String(d.ho||'main')==='main'?(d.mainName||'Main location'):((d.branches[+d.ho]||{}).name||'—'))+r('Other locations',d.branches.length?d.branches.map(function(b){ return b.name; }).join(', '):'Main location only')+r('Uses Garage Portal',d.usesPortal);
   if(st==='services') return r('Services',d.services.join(', '))+r('Vehicle classes',d.classes.join(', '))+r('Makes',d.allMakes?'All makes':d.makes.join(', '))+r('Capacity',(d.bays||'—')+' bays · '+(d.capDay||'—')+' vehicles per day');
   if(st==='contacts') return r('Primary contact',d.contacts.primary.name+' · '+d.contacts.primary.mobile)+r('Claims contact',d.contacts.claims.name+' · '+d.contacts.claims.mobile)+r('Finance contact',d.contacts.finance.name)+r('Garage Admin',d.usesPortal==='Yes'?(d.admin.name||'—')+' · '+(d.admin.email||'—'):'Not using the portal')+r('Owners',d.owners.filter(function(o){ return o.name; }).map(function(o){ return o.name+' '+o.pct+'%'; }).join(', '))+r('Signatories',d.signatories.filter(function(s){ return s.name; }).map(function(s){ return s.name; }).join(', '));
   if(st==='bank') return r('Bank',d.bankName)+r('IBAN',grpIban(d.iban||''))+r('Account holder',d.holder)+r('Payment terms',(d.terms||'—')+' days');
@@ -571,17 +574,29 @@ function vRecord(v){ var idx=trackIdx(v), rej=v.status==='Rejected', ra=rej?(v.r
   var trk='<div class="stp trk">'+TRACK.map(function(t,i){ var cls=rej?(i<ra?'done':i===ra?'err':''):(i<idx?'done':i===idx?'on':'');
     return '<div class="st '+cls+'"><div class="c">'+(cls==='done'?I(IC.check,'width:15px;height:15px'):cls==='err'?'✕':i+1)+'</div><div class="l">'+t[0]+'<span class="sub">'+t[1]+'</span></div></div>'; }).join('')+'</div>';
   return '<div class="wz">'+trk+'<div class="wm" style="padding-bottom:40px">'
-    +'<div class="bc">Partner &amp; Vendor Ecosystem '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <a onclick="go(\'list\')">Garage Onboarding</a> '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>'+esc(v.name)+'</b></div>'
+    +'<div class="bc">Data Master '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <a onclick="go(\'list\')">Garage Master</a> '+I('<path d="m9 6 6 6-6 6"/>','width:14px;height:14px')+' <b>'+esc(v.name)+'</b></div>'
     +'<div style="display:flex;justify-content:space-between;align-items:center"><h1>'+esc(v.name)+'</h1>'+pill(v.status)+'</div>'
     +'<div style="display:flex;gap:28px;flex-wrap:wrap;margin:18px 0 26px;font-size:13px;color:var(--mut)">'+[['Vendor code',v.id],['Garage code',v.garageCode||'Issued on approval'],['Supplier code',v.supplierCode||'Issued on approval'],['Created',v.createdBy+' · '+fmtD(v.createdAt)],['Pending with',pendingWith(v)]].map(function(x){ return '<div>'+x[0]+'<b style="display:block;color:var(--ink);font-weight:600;margin-top:3px">'+esc(x[1])+'</b></div>'; }).join('')+'</div>'
     +(v.status==='Returned for Correction'?'<div class="ban warn">'+I(IC.warn,'color:var(--amber)')+'<div><b>Returned for correction</b>'+esc(v.returnNote||'')+'</div></div>':'')
     +(rej?'<div class="ban bad">'+I(IC.x,'color:var(--bad)')+'<div><b>Rejected by the '+esc(v.rejection.by)+'</b>'+esc(v.rejection.note)+'</div></div>':'')
     +(v.status==='Active'?'<div class="ban ok">'+I(IC.ok,'color:var(--ok)')+'<div><b>Live</b>Published to the Garage Master; available for claim allocation'+(v.d.usesPortal==='Yes'?'; Garage Portal invite sent to the Garage Admin ('+esc(v.d.admin.email)+')':'')+'.</div></div>':'')
-    +actions(v)
+    +crCard(v)+actions(v)
     +'<div class="sth" style="margin-top:30px">Application</div><div class="rv">'+STEPS.filter(function(s){ return s.id!=='review'; }).map(function(s,i){ return secWrap(i+1,'rc'+s.id,s.label,null,summary(s.id,v)); }).join('')
     +secWrap(6,'rcdocs','Documents',null,DOCS.filter(function(x){ return docNeeded(x,v.d); }).map(function(x){ var u=v.docs[x.id]||{}; return '<div class="kv"><span>'+esc(x.label)+'</span><div>'+(u.file?esc(u.file)+(docExp(v,x)?' · valid until '+fmtD(docExp(v,x)):''):'<span style="color:var(--bad)">Not uploaded</span>')+'</div></div>'; }).join('')+v.d.extra.filter(function(x){ return x.file; }).map(function(x){ return '<div class="kv"><span>'+esc(x.name)+'</span><div>'+esc(x.file)+'</div></div>'; }).join(''))
     +'</div><div class="sth" style="margin-top:30px">Activity</div><div class="sec"><div class="sec-b"><div class="log">'+v.log.slice().reverse().map(function(e){ return '<div>'+esc(e.what)+'<small>'+esc(e.who)+' · '+new Date(e.t).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})+'</small></div>'; }).join('')+'</div></div></div>'
     +'</div></div>'; }
+function crCard(v){ var c=v.cr; if(!c) return ''; var r=S.role, id=q(v.id), b='';
+  if(c.stage==='KYC'&&r==='KYC') b='<button class="btn ok" onclick="crAct(\'kyc\','+id+')">Approve</button><button class="btn red" onclick="ask(\'crRej\','+id+')">Reject</button>';
+  if(c.stage==='HOC'&&r==='HOC') b='<button class="btn ok" onclick="crAct(\'hoc\','+id+')">Approve and apply</button><button class="btn red" onclick="ask(\'crRej\','+id+')">Reject</button>';
+  return '<div class="sec act"><div class="sec-h" style="cursor:default"><span class="n">!</span><span class="t">Change requested · '+esc(c.what)+'</span><span class="rt"><span class="pill ret">'+(c.stage==='KYC'?'With KYC team':'With Head of Claims')+'</span></span></div><div class="sec-b">'
+    +'<p class="lead" style="margin:0 0 14px">Raised by '+esc(c.by)+' in the Garage Portal on '+fmtD(c.at)+'. '+(c.kyc?'Needs KYC review, then Head of Claims approval.':'Needs Head of Claims approval.')+' The garage keeps its current details until the change is approved.</p>'
+    +'<table class="it"><thead><tr><th>Field</th><th>Current</th><th>Requested</th></tr></thead><tbody>'+c.changes.map(function(x){ return '<tr><td class="lb">'+esc(x[0])+'</td><td>'+esc(x[3])+'</td><td><b>'+esc(x[4])+'</b></td></tr>'; }).join('')+'</tbody></table>'
+    +(c.doc?'<p class="lead" style="margin:14px 0 0">Supporting document: '+esc(c.doc)+'</p>':'')
+    +(b?'<div class="row">'+b+'</div>':'<p class="lead" style="margin:14px 0 0">Pending with: <b style="color:var(--ink)">'+pendingWith(v)+'</b></p>')+'</div></div>'; }
+function crAct(k,id){ var v=V(id), c=v.cr;
+  if(k==='kyc'){ c.stage='HOC'; log(v,'KYC team approved the change request ('+c.what+'). With the Head of Claims'); toast('Approved — with the Head of Claims'); }
+  if(k==='hoc'){ c.changes.forEach(function(x){ v.d[x[1]]=x[2]; }); log(v,'Head of Claims approved the change request ('+c.what+'). Applied to the Garage Master; garage notified in the portal'); v.cr=null; toast('Change applied'); }
+  save(); render(); }
 function actions(v){ var r=S.role, b='', note='', id=q(v.id);
   if((v.status==='Draft'||v.status==='Returned for Correction')&&r==='NE'){ note='The application is with you.'; b='<button class="btn p" onclick="S.step='+(v.step||0)+';go(\'wizard\','+id+')">Continue editing</button><button class="btn red" onclick="ask(\'withdraw\','+id+')">Withdraw</button>'; }
   if(v.status==='Pending KYC Review'&&r==='KYC'){ note='Check the garage, its owners and signatories against the documents, and screen them for KYC / AML. Approving sends the garage to the Head of Claims.'; b='<button class="btn ok" onclick="act(\'kycOk\','+id+')">Approve</button><button class="btn" onclick="ask(\'kycBack\','+id+')">Return to maker</button><button class="btn red" onclick="ask(\'kycRej\','+id+')">Reject</button>'; }
@@ -593,12 +608,13 @@ function act(k,id){ var v=V(id);
   if(k==='kycOk'){ v.status='Pending HoC Approval'; v.partyId='PTY-'+rnd(100800,100999); log(v,'KYC review approved; party created '+v.partyId+'. With the Head of Claims'); toast('Approved — with the Head of Claims'); }
   if(k==='hocOk'){ v.status='Active'; var n=G.filter(function(x){ return x.garageCode; }).length+1; v.garageCode='GAR-QAT-'+String(n).padStart(3,'0'); v.supplierCode='SUP-GAR-'+v.id.slice(-4); log(v,'Approved by the Head of Claims. Garage code '+v.garageCode+', Supplier code '+v.supplierCode+'; published to the Garage Master'+(v.d.usesPortal==='Yes'?'; Garage Portal invite sent to the Garage Admin':'')); toast(v.name+' is Active'); }
   save(); render(); }
-function ask(k,id){ var c={ withdraw:['Withdraw request','The request closes as withdrawn.','Withdraw'], kycBack:['Return to maker','The Network Executive sees your comment, corrects and resubmits. It comes back to the KYC team.','Return'], kycRej:['Reject','The request is closed. The reason is recorded.','Reject'], hocBack:['Send back','The Network Executive sees your comment, corrects and resubmits. It goes through KYC review again.','Send back'], hocRej:['Decline','The request is closed as declined.','Decline'] }[k];
+function ask(k,id){ var c={ withdraw:['Withdraw request','The request closes as withdrawn.','Withdraw'], kycBack:['Return to maker','The Network Executive sees your comment, corrects and resubmits. It comes back to the KYC team.','Return'], kycRej:['Reject','The request is closed. The reason is recorded.','Reject'], hocBack:['Send back','The Network Executive sees your comment, corrects and resubmits. It goes through KYC review again.','Send back'], hocRej:['Decline','The request is closed as declined.','Decline'], crRej:['Reject change','The garage keeps its current details and is notified in the portal with your reason.','Reject'] }[k];
   document.getElementById('modal').innerHTML='<div class="mb" onclick="if(event.target===this)this.parentNode.innerHTML=\'\'"><div class="md"><h3>'+c[0]+'</h3><p>'+c[1]+'</p><div class="f"><label>Reason<span class="rq">*</span></label><textarea id="why"></textarea><div class="e" id="whye"></div></div><div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px"><button class="btn" onclick="document.getElementById(\'modal\').innerHTML=\'\'">Cancel</button><button class="btn '+(/Rej|withdraw/.test(k)?'red':'p')+'" onclick="doAsk(\''+k+'\','+q(id)+')">'+c[2]+'</button></div></div></div>'; }
 function doAsk(k,id){ var t=document.getElementById('why').value.trim(); if(!t){ document.getElementById('whye').textContent='A reason is required'; return; } var v=V(id); document.getElementById('modal').innerHTML='';
   if(k==='withdraw'){ v.status='Rejected'; v.rejection={by:'Network Executive',note:'Withdrawn: '+t}; log(v,'Withdrawn: '+t); }
   if(k==='kycBack'||k==='hocBack'){ v.status='Returned for Correction'; v.returnNote=t; log(v,(k==='kycBack'?'Returned by the KYC team: ':'Sent back by the Head of Claims: ')+t); }
   if(k==='kycRej'){ v.status='Rejected'; v.rejection={by:'KYC team',note:t}; log(v,'Rejected by the KYC team: '+t); }
+  if(k==='crRej'){ log(v,'Change request rejected ('+v.cr.what+'): '+t+'. Garage notified in the portal'); v.cr=null; }
   if(k==='hocRej'){ v.status='Rejected'; v.rejection={by:'Head of Claims',note:t}; log(v,'Declined by the Head of Claims: '+t); }
   save(); render(); toast('Saved'); }
 
@@ -639,6 +655,13 @@ function seed(){ var list=[
     if(r[3]==='Returned for Correction'){ v.returnNote='The trade licence copy is not readable — upload a clear copy.'; v.log.push({ t:t, who:'Noora Al-Sada · KYC team', what:'Returned by the KYC team: '+v.returnNote }); }
     if(i===7) v.d.tradeName=r[0];
     out.push(v); });
+  var sp=out[1], ar=out[2], nb=makeIban('CBQA');
+  sp.cr={ what:'Bank details', kyc:true, stage:'KYC', by:'Garage Admin '+sp.d.admin.name, at:addDays(today(),-1), doc:'Bank letter — Commercial Bank (bank-letter-cbq.pdf)', changes:[['Bank','bankName','Commercial Bank of Qatar',sp.d.bankName,'Commercial Bank of Qatar'],['IBAN','iban',nb,grpIban(sp.d.iban),grpIban(nb)]] };
+  sp.log.push({ t:new Date(Date.now()-864e5).toISOString(), who:'Garage Admin · Garage Portal', what:'Change requested: bank details (needs KYC)' });
+  var ns=ar.d.services.concat(['Hybrid and EV repair']);
+  ar.cr={ what:'Services and capacity', kyc:false, stage:'HOC', by:'Garage Admin '+ar.d.admin.name, at:today(), changes:[['Services offered','services',ns,ar.d.services.join(', '),ns.join(', ')]] };
+  ar.log.push({ t:new Date().toISOString(), who:'Garage Admin · Garage Portal', what:'Change requested: services and capacity' });
+  ar.log.push({ t:new Date(Date.now()-3*864e5).toISOString(), who:'Garage Admin · Garage Portal', what:'Holiday calendar updated (no approval needed) — applied directly' });
   return out; }
 G=load();
 render();
