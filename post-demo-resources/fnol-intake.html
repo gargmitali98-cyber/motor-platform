@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fleetmaster – Create FNOL</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;color:#111827;background:#fff;font-size:14px}
+button{font-family:inherit;cursor:pointer}
+.app{display:flex;height:100vh;overflow:hidden}
+/* icon rail */
+.rail{width:64px;border-right:1px solid #e5e7eb;display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px;background:#fff}
+.rail .logo{width:42px;height:42px;border-radius:8px;background:#111827;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.rail .ic{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#374151}
+.rail .ic:hover{background:#f3f4f6}
+.rail .me{margin-top:auto;width:34px;height:34px;border-radius:50%;background:#f3f4f6;display:flex;align-items:center;justify-content:center;font-size:12px;color:#374151;border:1px solid #e5e7eb}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.top{height:64px;display:flex;align-items:center;gap:16px;padding:0 22px;border-bottom:1px solid #eef0f3}
+.top .brand{font-weight:600;font-size:17px;padding-left:16px;border-left:1px solid #e5e7eb}
+.top .search{display:flex;align-items:center;gap:10px;background:#f6f7f9;border:1px solid #eceef1;border-radius:8px;height:46px;width:600px;padding:0 12px;color:#6b7280;font-size:15px}
+.top .search .k{margin-left:auto;font-size:11px;border:1px solid #e5e7eb;border-radius:4px;padding:2px 6px;background:#fff}
+.top .bell{margin-left:auto;color:#2563eb}
+.tabs{height:50px;background:#f6f7f9;display:flex;align-items:flex-end;padding-left:16px;border-bottom:1px solid #eceef1}
+.tab{height:48px;display:flex;align-items:center;gap:10px;padding:0 18px;color:#6b7280;font-size:15.5px;min-width:240px}
+.tab.on{background:#fff;color:#111827;border-bottom:2px solid #1677c9;font-weight:600}
+.tab .x{margin-left:auto;color:#1677c9;font-size:18px}
+.body{flex:1;display:flex;min-height:0}
+/* stepper */
+.steps{width:238px;padding:22px 0 22px 22px;overflow:auto;background:#fff}
+.step{display:flex;align-items:center;gap:16px;height:86px;position:relative;cursor:pointer}
+.step .n{width:44px;height:44px;border-radius:50%;border:1.5px solid #e5e7eb;background:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:16px;z-index:1}
+.step.on .n{background:#111827;color:#fff;border-color:#111827}
+.step.done .n{background:#e8f5ee;color:#15803d;border-color:#a7dbbd}
+.step .t{font-weight:600;font-size:14.5px}
+.step:not(:last-child)::after{content:"";position:absolute;left:21px;top:65px;height:42px;border-left:2px solid #e5e7eb}
+.content{flex:1;overflow:auto;background:#fafbfc;padding:28px 34px 120px}
+.crumb{color:#6b7280;font-size:17px;margin:6px 0 18px}.crumb b{color:#111827;font-weight:500}
+h1{font-size:27px;margin:0 0 22px;font-weight:700}
+.card{background:#fff;border:1px solid #e9ecef;border-radius:12px;padding:22px 22px;margin-bottom:22px}
+.cap{color:#1f7ac2;font-weight:600;font-size:14.5px;letter-spacing:.6px;text-transform:uppercase;padding-bottom:12px;border-bottom:1px solid #eef0f3;margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr 1.8fr 1fr 1fr;gap:28px;align-items:end}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 30px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 18px}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld.full{grid-column:1/-1}
+.fld>label{font-size:13px;font-weight:600;color:#3b4654;letter-spacing:.4px;text-transform:uppercase}
+.drawer .fld>label{text-transform:none;letter-spacing:0;font-size:13.5px;color:#111827}
+.fld>label i{color:#dc2626;font-style:normal}
+input[type=text],input[type=date],input[type=time],input[type=number],select,textarea{width:100%;height:46px;border:1px solid #dfe3e8;border-radius:7px;padding:0 13px;font-size:15px;font-family:inherit;color:#111827;background:#fff;outline:none}
+.drawer input[type=text],.drawer input[type=date],.drawer input[type=number],.drawer select{height:38px;font-size:14px}
+textarea{height:74px;padding:10px 13px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:#1677c9;box-shadow:0 0 0 3px #1677c91a}
+input[readonly]{background:#f3f4f6;color:#6b7280}
+.help{font-size:13px;color:#6b7280}.help.ocr{color:#1f7ac2}.help.man{color:#d97706}
+.fld.bad input,.fld.bad select,.fld.bad textarea,.fld.bad .radios,.fld.bad .chips{border-color:#dc2626!important;box-shadow:0 0 0 3px #dc262614}
+.errt{font-size:12px;color:#dc2626}
+.radios{display:flex;gap:22px;flex-wrap:wrap;min-height:38px;align-items:center;border:1px solid transparent;border-radius:7px}
+.radios label{display:flex;align-items:center;gap:7px;font-size:14px;cursor:pointer}
+.radios label.dis{opacity:.4;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:1px solid transparent;border-radius:8px}
+.chip{border:1px solid #d6dbe1;background:#fff;border-radius:18px;padding:7px 13px;font-size:13.5px;color:#374151}
+.chip.on{background:#e7f1fb;border-color:#1677c9;color:#0b5ea8;font-weight:600}
+.btn{white-space:nowrap;height:46px;border-radius:7px;border:1px solid #1677c9;background:#fff;color:#1677c9;font-size:16px;font-weight:600;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:#1677c9;color:#fff}
+.btn.ok{background:#7ccf9e;border-color:#7ccf9e;color:#fff}
+.btn.sm{height:36px;font-size:14px;padding:0 13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{border-color:transparent}
+.link{color:#1677c9;font-weight:600;background:none;border:0;font-size:15px;padding:0}
+.banner{border-radius:8px;padding:16px 20px;display:flex;gap:14px;margin-top:22px;font-size:15px}
+.banner.g{background:#ecf8f1;border:1px solid #b7e4c7}.banner.g svg{color:#16a34a}
+.banner.r{background:#fdecec;border:1px solid #f5b5b5}
+.banner.a{background:#fff6e5;border:1px solid #f4cf8a}
+.banner b{display:block;margin-bottom:4px;font-weight:600}
+.banner p{margin:0;color:#4b5563}
+.sec{display:flex;align-items:center;gap:12px;font-weight:600;font-size:17px;padding-bottom:16px;border-bottom:1px solid #eef0f3;margin-bottom:18px}
+.sec .no{width:32px;height:32px;border-radius:6px;background:#111827;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.sec .lk{margin-left:auto}
+.acc{border-radius:10px;margin-bottom:12px;border:1px solid #f0f2f4}
+.acc>.hd{display:flex;align-items:center;gap:12px;padding:14px 20px;background:#f3f5f7;border-radius:10px;cursor:pointer;font-weight:600;font-size:16px}
+.acc.closed>.hd{background:#fff}
+.acc>.hd .rg{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;color:#4b5563;font-weight:500}
+.acc>.bd{padding:18px 18px 22px}
+.acc.closed>.bd{display:none}
+.note{font-size:13px;color:#6b7280;margin-top:10px}
+.parties{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.pc{border:1px solid #e5e7eb;border-radius:9px;padding:14px 14px 14px;background:#fff}
+.pc.bad{border-color:#dc2626}
+.pc .h{font-size:12.5px;color:#6b7280}
+.tag{display:inline-block;background:#f3f4f6;border-radius:5px;padding:3px 9px;font-size:12px;font-weight:600;margin:8px 6px 6px 0}
+.tag.b{background:#e7f1fb;color:#0b5ea8}.tag.g{background:#e8f5ee;color:#15803d}.tag.r{background:#fdecec;color:#b91c1c}.tag.a{background:#fff3db;color:#a15c07}
+.pc select{height:38px;font-size:14px}
+.pc .s{font-size:13px;color:#374151;margin:4px 0 10px;line-height:1.5}
+.pc .act{display:flex;gap:16px;align-items:center}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:34px;height:34px;border:1px solid #1677c9;border-radius:6px;background:#fff;color:#1677c9;font-size:18px}
+.stepper .v{text-align:center;font-size:20px;font-weight:600;line-height:1}.stepper .v small{display:block;font-size:11px;color:#6b7280;font-weight:400}
+.upl{border:1px solid #e5e7eb;border-radius:9px;padding:14px 18px;display:flex;align-items:center;gap:14px;max-width:820px}
+.upl .t{font-weight:600}
+.file{display:inline-flex;align-items:center;gap:8px;background:#f3f4f6;border-radius:6px;padding:6px 10px;font-size:13px}
+.spin{width:16px;height:16px;border:2px solid #cfe0f3;border-top-color:#1677c9;border-radius:50%;animation:sp 0.8s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.actions{display:flex;justify-content:flex-end;gap:18px;align-items:center;margin-top:10px}
+.hist{width:100%;border-collapse:collapse;font-size:13.5px}
+.hist th{text-align:left;color:#6b7280;font-weight:600;font-size:12px;text-transform:uppercase;padding:8px;border-bottom:1px solid #eef0f3}
+.hist td{padding:9px 8px;border-bottom:1px solid #f3f4f6}
+.sub{font-weight:600;font-size:14px;margin:18px 0 10px;color:#111827}
+/* drawer */
+.ov{position:fixed;inset:0;background:rgba(17,24,39,.18);backdrop-filter:blur(3px);z-index:20}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:660px;background:#fff;z-index:21;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.08)}
+.drawer .dh{padding:22px 24px 10px;position:relative}
+.drawer .dh h3{margin:0;font-size:16px}.drawer .dh p{margin:6px 0 0;color:#1f7ac2;font-size:13px}
+.drawer .dh .x{position:absolute;right:20px;top:18px;border:0;background:none;color:#1677c9;font-size:22px}
+.drawer .db{flex:1;overflow:auto;padding:4px 24px 24px}
+.drawer .dsec{grid-column:1/-1;font-size:12px;font-weight:600;color:#4b5563;letter-spacing:.5px;text-transform:uppercase;border-top:1px solid #eef0f3;padding-top:16px;margin-top:8px}
+.drawer .dsec:first-child{border-top:0;margin-top:0;padding-top:8px}
+.drawer .df{padding:14px 24px;border-top:1px solid #eef0f3;display:flex;justify-content:flex-end;gap:12px}
+.rob{grid-column:1/-1;background:#f6f7f9;border-radius:8px;padding:12px 14px;font-size:13px;color:#374151;line-height:1.7}
+.rob b{color:#111827}
+/* modal & toast */
+.mov{position:fixed;inset:0;background:rgba(17,24,39,.35);z-index:30;display:flex;align-items:center;justify-content:center}
+.modal{background:#fff;border-radius:12px;width:780px;max-height:86vh;overflow:auto;padding:26px 28px}
+.modal h2{margin:0 0 6px;font-size:21px}.modal .m{color:#4b5563;margin-bottom:16px}
+#toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:11px 18px;border-radius:8px;font-size:14px;z-index:40;display:none;max-width:760px}
+.miss{margin:8px 0 0;padding-left:18px;color:#7f1d1d;font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="7" width="12" height="9" rx="1"/><path d="M15 10h4l2 3v3h-6"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg></div>
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></div>
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg></div>
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12l4-4 4 4 4-4 4 4-8 8z"/></svg></div>
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 8M22 21c0-3-1.5-5-4-6"/></svg></div>
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6"/></svg></div>
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2"/></svg></div>
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 17v-3M12 17v-5M15 17v-2"/></svg></div>
+    <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6M17 14v6M14 17h6"/></svg></div>
+    <div class="me">SD</div>
+  </aside>
+  <div class="main">
+    <header class="top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1677c9" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/></svg>
+      <div class="brand">Fleetmaster</div>
+      <div class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>Search...<span class="k">Ctrl K</span></div>
+      <svg class="bell" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 004 0"/></svg>
+    </header>
+    <div class="tabs">
+      <div class="tab"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>Risk and Segme...<span class="x">✕</span></div>
+      <div class="tab on"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>Create FNOL<span class="x">✕</span></div>
+    </div>
+    <div class="body">
+      <nav class="steps" id="steps"></nav>
+      <section class="content" id="content"></section>
+    </div>
+  </div>
+</div>
+<div id="drawer"></div>
+<div id="modal"></div>
+<div id="toast"></div>
+<input type="file" id="fileIn" style="display:none" accept=".pdf,image/*">
+
+<script>
+// ───────────────────────────── master lists (FNOL Fields by Incident Type – V4.0)
+const L = s => s.split(' · ');
+const OPT = {
+  searchBy: ['Policy No', 'Registration No (plate)', 'Chassis No'],
+  channel: ['WhatsApp Business', 'Phone call', 'E-mail', 'Walk-in', 'TPI letter', 'TP claimant'],
+  status: L('Final · Under investigation · Pending other party · Referred to court · Settled · Closed · Cancelled'),
+  city: L('Doha · Al Rayyan · Al Wakrah · Al Khor · Lusail · Al Daayen · Umm Salal · Al Shahaniya · Al Shamal · Mesaieed · Dukhan · Ras Laffan · Al Ruwais · Al Thakhira · Simaisma · Al Wukair · Al Kharrara · Umm Bab · Al Jemailiya · Abu Samra · Al Karaana · Sealine · Other'),
+  accType: L('Vehicle collision · Collision with fixed object · Collision with animal · Pedestrian hit · Rollover · Hit and run · Parking damage · Skid / run off the road · Glass damage · Unknown damage · General scratches · Fire · Natural disaster · Theft · Arson · Vandalism · Riot · Other'),
+  weather: L('Clear · Sunny · Cloudy · Rain · Heavy rain · Fog · Dust / sandstorm · Strong wind · Haze · Other'),
+  road: L('Highway · Main road · Residential road · Roundabout · Intersection / signal · Flyover · Tunnel · Bridge · Service road · Parking area · Petrol station · Construction zone · Desert road · Other'),
+  charge: L('Running a red light · Speeding · Not keeping a safe distance · Improper lane change · Failure to give way · Wrong-way driving · Illegal U-turn · Reversing without care · Using a mobile phone · Reckless driving · Overtaking from the wrong side · Driving on the hard shoulder · Entering a roundabout without priority · Ignoring a stop sign · Driving under the influence · Driving without a licence · Expired licence · Defective vehicle · Improper parking · Opening a door without care · Overloading · Other'),
+  types: ['Vehicle damage', 'Bodily injury', 'Property damage', 'Catastrophe', 'Criminal activity'],
+  role: ['Own vehicle', 'Third-party vehicle'],
+  fault: ['At fault', 'Not at fault', 'Shared fault'],
+  rec: ['Yes', 'No', 'Not known yet'],
+  cover: L('Comprehensive – agency · Comprehensive – non-agency · Third-party liability · TPL + fire and theft · Orange Card · Other'),
+  nat: L('Qatari · Indian · Nepali · Bangladeshi · Egyptian · Filipino · Pakistani · Sri Lankan · Sudanese · Jordanian · Syrian · Lebanese · Palestinian · Yemeni · Kenyan · Ugandan · Saudi · Emirati · Kuwaiti · Bahraini · Omani · British · American · Other'),
+  gender: ['Male', 'Female'],
+  licClass: L('Private · Motorcycle · Light transport · Heavy transport · Heavy equipment · Taxi / limousine · Bus · GCC licence · International driving permit · Learner permit · Other'),
+  rel: L('Self · Spouse · Son · Daughter · Father · Mother · Brother · Sister · Other relative · Company driver · Household driver · Friend · Rental customer · Valet / garage staff · Other'),
+  plateType: L('Private · Transport · Taxi · Limousine · Motorcycle · Heavy equipment · Trailer · Bus · Government · Diplomatic · Temporary · Export · Trade · Other'),
+  make: L('Toyota · Nissan · Lexus · Mitsubishi · Hyundai · Kia · Honda · Mazda · Suzuki · Isuzu · Ford · Chevrolet · GMC · Cadillac · Dodge · Jeep · Chrysler · Lincoln · Mercedes-Benz · BMW · Audi · Volkswagen · Porsche · Land Rover · Jaguar · Bentley · Rolls-Royce · Lamborghini · Ferrari · Maserati · Aston Martin · Infiniti · Genesis · Peugeot · Renault · Volvo · MG · Chery · Geely · Haval · Changan · GAC · Jetour · BYD · Tesla · Mini · Subaru · Other'),
+  year: Array.from({ length: 2027 - 1980 + 1 }, (_, i) => String(2027 - i)),
+  garage: ['Al Majed Auto Workshop – Industrial Area', 'Doha Motors Body Shop – Salwa Road', 'Al Muftah Garage – Al Wakrah', 'Gulf Car Care – Lusail', 'Toyota Agency – Abdullah Abdulghani & Bros'],
+  sev: L('Minor · Moderate · Serious · Critical · Permanent disability · Death'),
+  injRole: L('Insured driver · Own passenger · TP driver · TP passenger · Pedestrian · Cyclist · Motorcyclist · E-scooter rider · Bystander · Other'),
+  ownerType: L('Individual · Company · Government · Embassy · Other'),
+  propType: L('Wall · Building · Gate · Shop front · Light pole · Traffic signal · Road sign · Road barrier · Fence · Kerb / footpath · Bus shelter · Parking barrier · Petrol station equipment · Electricity box · Drainage fittings · Tree / landscaping · Advertising board · Parked equipment · Other'),
+  pdSev: ['Minor', 'Moderate', 'Major'],
+  fireCause: L('Battery failure · Electrical short circuit · Engine overheating · Fuel leak · Exhaust heat · Aftermarket wiring · Spread from another vehicle · Spread from a building · Cigarette / open flame · Extreme heat · Not known yet · Other'),
+  totalLoss: ['Yes', 'No', 'Not sure'],
+  catCond: L('Submerged · Water in engine · Hail dents · Glass broken · Crushed by falling object · Sand / dust damage · Interior damage · Not drivable · Other'),
+  parts: L('Tyres · Rims · Battery · Catalytic converter · Side mirrors · Lights · Number plates · Infotainment screen · Airbags · Steering wheel · Spare tyre / tools · Other'),
+  recovered: ['Yes', 'No', 'Not known yet'],
+  keys: ['Both keys', 'One key', 'No keys'],
+  offId: ['Yes', 'No', 'Not yet'],
+  crimeCond: L('Glass broken · Scratched / keyed · Dents · Tyres slashed · Locks / ignition damaged · Interior damage · Parts missing · Partly burnt · Fully burnt · Not drivable · Other'),
+  yn: ['Yes', 'No'],
+};
+const NATURE = {
+  'Vehicle collision': 'Rear-end · Head-on · Side impact · Sideswipe · Lane change · Reversing · U-turn · Roundabout · Intersection / signal · Chain collision · Door opening · Other',
+  'Collision with fixed object': 'Loss of control · Reversing · Vehicle rolled away · Avoiding another vehicle · Other',
+  'Collision with animal': 'Animal crossed the road · Hit a parked or tied animal · Other',
+  'Pedestrian hit': 'At a pedestrian crossing · Crossing elsewhere · While turning · While reversing · Other',
+  'Rollover': 'Loss of control · Sharp turn · Hit kerb or object · Tyre burst · Other',
+  'Hit and run': 'Hit while driving · Hit while parked · Other',
+  'Parking damage': 'Hit while parked · Reversing · Door opening · Vehicle rolled away · Other',
+  'Skid / run off the road': 'Loss of control · Wet or sandy road · Tyre burst · Avoiding another vehicle · Avoiding an animal · Other',
+  'Glass damage': 'Stone or debris hit · Object fell on the vehicle · Heat crack · Other',
+  'Unknown damage': 'Found damaged while parked · Found damaged after a trip · Other',
+  'General scratches': 'Scratched while parked · Scratched by a passing vehicle · Scratched by an object · Other',
+  'Fire': 'Started in the insured vehicle · Spread from another vehicle · Spread from a building · Not known yet · Other',
+  'Natural disaster': 'Flood · Heavy rain · Storm · Sandstorm · Hail · Lightning · Falling tree or object · Earthquake · Other',
+  'Theft': 'Theft of vehicle · Theft of parts · Theft of contents · Break-in · Attempted theft · Other',
+  'Arson': 'Set on fire while parked · Set on fire during a dispute · Not known yet · Other',
+  'Vandalism': 'Scratched / keyed · Glass broken · Tyres slashed · Dents · Interior damaged · Other',
+  'Riot': 'Damaged during a riot · Damaged during a protest · Other',
+  'Other': 'Other',
+};
+const natureFor = t => (NATURE[t] ? L(NATURE[t]) : []);
+const MODELS = { Toyota: 'Camry · Corolla · Land Cruiser · Prado · Hilux · Yaris · RAV4 · Fortuner', Nissan: 'Patrol · Sunny · Altima · X-Trail · Pathfinder · Navara', Lexus: 'LX · ES · RX · GX', Hyundai: 'Elantra · Sonata · Tucson · Santa Fe · Accent', Kia: 'Sportage · Cerato · Sorento · Pegas', Mitsubishi: 'Pajero · Lancer · Outlander · L200', Honda: 'Accord · Civic · CR-V', Ford: 'Explorer · F-150 · Expedition', Chevrolet: 'Tahoe · Silverado · Malibu', GMC: 'Yukon · Sierra', 'Mercedes-Benz': 'C-Class · E-Class · S-Class · G-Class · GLE', BMW: '3 Series · 5 Series · X5 · X7' };
+const models = make => (MODELS[make] ? L(MODELS[make]) : []).concat(['Other']);
+const POLICY = {
+  number: 'AK-POL-2026-01-01-02-000802', type: 'Comprehensive', start: '30/09/2026', expiry: '29/09/2027', expiryIso: '2027-09-29',
+  name: 'Abdulrahman Nasser Al Sulaiti', qid: '28512634003', mobile: '+97455949403', email: 'abdulrahman.nasser.al.sulaiti@example.com', address: 'Building 12, Street 305, Al Sadd, Doha, Qatar',
+  plate: '728450', plateType: 'Private', make: 'Toyota', model: 'Camry', year: '2022', chassis: 'JTNB11HK6N3027181', engine: 'A25A-FXS-3027181', usage: 'Private Transportation',
+  sumInsured: 'QAR 95,000', excess: 'QAR 500', cover: 'Comprehensive – agency', insurer: 'Al Koot Insurance & Reinsurance',
+  history: [['AK-CLM-2026-00000211', '14/03/2026', 'Own damage', 'Closed', 'QAR 3,200'], ['AK-CLM-2025-00001874', '02/11/2025', 'TP vehicle damage', 'Closed', 'QAR 6,750']],
+};
+const USED = { '2026/41120': 'AK-FNL-2026-00000412' };
+// catastrophe master — events already created by Claims Handlers
+const CAT_EVENTS = ['CAT-2026-001 · Doha flash floods · 08 Mar 2026', 'CAT-2026-002 · Gulf storm · 14 Feb 2026', 'CAT-2026-003 · Al Rayyan sandstorm · 01 Jul 2026'];
+const ADD_NEW = '+ Add new catastrophe';
+
+// ───────────────────────────── state
+const S = {
+  search: { by: 'Policy No', value: '', channel: 'WhatsApp Business' }, verified: false, notCovered: false,
+  rep: { file: '', reading: false, number: '' }, sum: {}, inc: {}, acc: {}, tag: { event: '', adding: false, nw: {} }, parties: [{}, {}],
+  docs: [], ocr: new Set(), err: false, drawer: null,
+  open: { pol: true, veh: false, cov: false, sum: true, inc: true, acc: true, tag: true, par: true },
+};
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const filled = v => Array.isArray(v) ? v.length > 0 : (v != null && String(v).trim() !== '');
+const isOther = v => Array.isArray(v) ? v.includes('Other') : v === 'Other';
+function get(p) { return p.split('.').reduce((o, k) => (o == null ? undefined : o[k]), S); }
+function set(p, v) { const ks = p.split('.'); let o = S; ks.slice(0, -1).forEach(k => { if (o[k] == null) o[k] = {}; o = o[k]; }); o[ks[ks.length - 1]] = v; }
+const D = (k, l, t, x = {}) => Object.assign({ k, l, t, show: true, req: false }, x);
+const SEC = (l, show = true) => ({ sec: l, show });
+const VD = 'Vehicle damage', BI = 'Bodily injury', PD = 'Property damage', CAT = 'Catastrophe', CRM = 'Criminal activity';
+const CAUSE = [VD, CAT, CRM];
+const hasT = t => S.parties.some(p => p.ptype === t);
+const self = o => (S.drawer ? S.drawer.orig : o);
+const hasDetails = p => Object.keys(p).some(k => !['ptype', '_src', '_ocr'].includes(k) && filled(p[k]));
+// Accident Type decides the vehicle party type
+const causeFor = t => (!t ? null : t === 'Natural disaster' ? CAT : ['Theft', 'Arson', 'Vandalism', 'Riot'].includes(t) ? CRM : VD);
+const isCat = () => S.acc.accType === 'Natural disaster';
+const eventText = () => [S.acc.accType, S.acc.nature].filter(Boolean).join(' — ') || '—';
+const odV = p => p.role === 'Own vehicle';
+
+// ───────────────────────────── field definitions
+const summaryDefs = o => [
+  D('regDate', 'Report registration date', 'date', { req: true }),
+  D('status', 'Report status', 'select', { o: OPT.status }),
+  D('station', 'Police station / issuing authority', 'text'),
+];
+const incDefs = o => [
+  D('date', 'Date of incident', 'date', { req: true }),
+  D('time', 'Time of incident', 'time', { req: true }),
+  D('city', 'City', 'select', { req: true, o: OPT.city }),
+  D('zone', 'Zone no.', 'text'),
+  D('street', 'Street name', 'text', { req: true }),
+  D('gps', 'GPS coordinates', 'text'),
+  D('desc', 'Description of incident', 'textarea', { req: true, full: true }),
+];
+const accDefs = o => [
+  D('accType', 'Accident type', 'select', { req: true, o: OPT.accType, rr: true }),
+  D('nature', 'Accident nature', 'select', { req: true, o: natureFor(o.accType), help: o.accType ? '' : 'Choose the accident type first' }),
+  D('weather', 'Weather conditions', 'select', { o: OPT.weather }),
+  D('road', 'Road type', 'select', { o: OPT.road }),
+  D('atFaultPlate', 'At-fault (causing) vehicle plate', 'text'),
+  D('charge', 'Charge / violation', 'select', { o: OPT.charge }),
+];
+const tagDefs = o => [D('event', 'Catastrophe event', 'select', { o: CAT_EVENTS.concat([ADD_NEW]), rr: true, full: true })];
+const newCatDefs = o => [
+  D('name', 'Catastrophe name', 'text', { req: true, ph: 'e.g. Doha floods – Dec 2026' }),
+  D('date', 'Catastrophe date', 'date', { req: true }),
+  D('time', 'Catastrophe time', 'time'),
+  D('desc', 'Catastrophe description', 'textarea', { full: true }),
+];
+const partyDefs = o => {
+  const od = odV(o), drv = o.driven === 'Yes', fireAuto = S.acc.accType === 'Fire', fire = fireAuto || o.fire === 'Yes';
+  const odTaken = S.parties.some(p => p !== self(o) && p.ptype === VD && odV(p));
+  return [
+    SEC('Role & fault'),
+    D('role', 'Role', 'radio', { req: true, o: OPT.role, rr: true, dis: odTaken ? ['Own vehicle'] : [] }),
+    D('fault', 'At fault', 'select', { req: true, o: OPT.fault }),
+    D('rec', 'Recoverable', 'radio', { req: true, o: OPT.rec, full: true }),
+    D('damages', 'Damages (as per police report)', 'textarea', { req: true, full: true }),
+    SEC('Policy'),
+    D('policyNo', 'Policy number', 'text', { req: od }),
+    D('polExp', 'Policy expiry date', 'date', { req: od }),
+    D('cover', 'Cover type', 'select', { req: od, o: OPT.cover }),
+    SEC('Driver'),
+    D('driven', 'Was the vehicle being driven?', 'radio', { req: true, o: OPT.yn, rr: true }),
+    D('dName', 'Name', 'text', { req: true, show: drv }),
+    D('dQid', 'QID', 'text', { req: true, show: drv }),
+    D('dNat', 'Nationality', 'select', { req: true, show: drv, o: OPT.nat }),
+    D('dGender', 'Gender', 'radio', { req: true, show: drv, o: OPT.gender }),
+    D('dAge', 'Age', 'number', { req: true, show: drv }),
+    D('dMobile', 'Mobile', 'text', { show: drv, ph: '+974 XXXX XXXX' }),
+    D('dLic', 'Licence no', 'text', { req: od, show: drv }),
+    D('dClass', 'Licence class', 'select', { req: true, show: drv, o: OPT.licClass }),
+    D('dExp', 'Licence expiry date', 'date', { req: true, show: drv }),
+    D('dRel', 'Relation to insured', 'select', { show: drv && od, o: OPT.rel }),
+    D('dAddr', 'Driver address', 'text', { show: drv, full: true }),
+    SEC('Vehicle'),
+    D('plate', 'Vehicle plate', 'text', { req: true }),
+    D('plateType', 'Plate type', 'select', { req: true, o: OPT.plateType }),
+    D('make', 'Vehicle make', 'select', { req: true, o: OPT.make, rr: true }),
+    D('model', 'Vehicle model', 'select', { req: true, o: models(o.make) }),
+    D('year', 'Manufacturing year', 'select', { req: true, o: OPT.year }),
+    D('chassis', 'Chassis no. (VIN)', 'text', { req: true }),
+    D('owner', 'Owner name', 'text', { req: true }),
+    D('insurer', 'Insurance company', 'text', { req: true }),
+    SEC('Fire'),
+    fireAuto ? D('fireRO', 'Fire involved?', 'calc', { calc: 'Yes', help: 'Accident type is Fire' }) : D('fire', 'Fire involved?', 'radio', { req: true, o: OPT.yn, rr: true }),
+    D('cause', 'Cause of fire', 'select', { req: true, show: fire, o: OPT.fireCause }),
+    D('cdReport', 'Civil Defence report', 'file', { show: fire }),
+    SEC('Total loss'),
+    D('totalLoss', 'Total loss suspected?', 'radio', { o: OPT.totalLoss }),
+    SEC('Photos and garage'),
+    D('photos', 'Damaged area photos', 'file', { multi: true }),
+    D('garage', 'Preferred garage', 'select', { show: od, o: OPT.garage }),
+  ];
+};
+const injDefs = o => [
+  SEC('Injured person — always third party'),
+  D('name', 'Name', 'text', { req: true }),
+  D('qid', 'QID / passport no.', 'text', { req: true }),
+  D('sev', 'Injury severity', 'select', { req: true, o: OPT.sev }),
+  D('role', 'Role of the injured person', 'select', { req: true, o: OPT.injRole }),
+  D('nat', 'Nationality', 'select', { o: OPT.nat }),
+  D('gender', 'Gender', 'radio', { o: OPT.gender }),
+  D('age', 'Age', 'number'),
+  D('mobile', 'Mobile', 'text', { ph: '+974 XXXX XXXX' }),
+  D('hospital', 'Hospital', 'text', { full: true }),
+  D('rec', 'Recoverable', 'radio', { req: true, o: OPT.rec, full: true }),
+  D('medical', 'Medical report', 'file'),
+  D('death', 'Death certificate', 'file', { show: o.sev === 'Death' }),
+];
+const propDefs = o => [
+  SEC('Property — always third party'),
+  D('ownerType', 'Owner type', 'radio', { req: true, o: OPT.ownerType, full: true }),
+  D('ownerName', 'Owner name', 'text', { req: true }),
+  D('propType', 'Property type', 'select', { req: true, o: OPT.propType }),
+  D('pdSev', 'Damage severity', 'select', { req: true, o: OPT.pdSev }),
+  D('location', 'Property location', 'text', { req: true, full: true, help: 'Pre-filled with the incident location; can be changed' }),
+  D('ownerQid', 'Owner QID / CR no.', 'text'),
+  D('ownerMobile', 'Owner mobile', 'text', { ph: '+974 XXXX XXXX' }),
+  D('desc', 'Damage description', 'textarea', { full: true }),
+  D('rec', 'Recoverable', 'radio', { req: true, o: OPT.rec, full: true }),
+];
+const catVehDefs = o => {
+  const drv = o.driven === 'Yes';
+  return [
+    SEC('Event'),
+    D('event', 'Event and disaster type', 'calc', { calc: eventText(), help: 'From accident type and accident nature', full: true }),
+    SEC('Vehicle — always own damage'),
+    { ro: true, show: true },
+    SEC('Driver'),
+    D('driven', 'Was the vehicle being driven?', 'radio', { req: true, o: OPT.yn, rr: true }),
+    D('dName', 'Driver name', 'text', { req: true, show: drv }),
+    D('dQid', 'Driver QID', 'text', { req: true, show: drv }),
+    D('dMobile', 'Driver mobile', 'text', { show: drv, ph: '+974 XXXX XXXX' }),
+    D('dRel', 'Driver relation to insured', 'select', { show: drv, o: OPT.rel }),
+    SEC('Recovery'),
+    D('rec', 'Recoverable', 'radio', { req: true, o: OPT.rec, full: true }),
+    SEC('Damage'),
+    D('totalLoss', 'Total loss suspected?', 'radio', { req: true, o: OPT.totalLoss }),
+    D('towing', 'Towing needed?', 'radio', { o: OPT.yn }),
+    D('cond', 'Vehicle condition', 'multi', { o: OPT.catCond, full: true }),
+    D('damages', 'Damages (as per police report)', 'textarea', { full: true }),
+    D('photos', 'Damaged area photos', 'file', { multi: true }),
+  ];
+};
+const crimeDefs = o => {
+  const nat = S.acc.nature, theftVeh = nat === 'Theft of vehicle', theftParts = nat === 'Theft of parts', theft = S.acc.accType === 'Theft', drv = o.driven === 'Yes';
+  return [
+    SEC('What happened'),
+    D('crimeType', 'Crime type', 'calc', { calc: eventText(), help: 'From accident type and accident nature', full: true }),
+    D('partsYN', 'Parts stolen?', 'radio', { req: true, show: theftParts, o: OPT.yn, rr: true }),
+    D('parts', 'Parts stolen', 'multi', { req: true, show: theftParts && o.partsYN === 'Yes', o: OPT.parts, full: true }),
+    D('recovered', 'Vehicle recovered?', 'radio', { req: true, show: theftVeh, o: OPT.recovered, rr: true }),
+    D('keys', 'Keys available?', 'radio', { req: true, show: theftVeh, o: OPT.keys }),
+    D('cdReport', 'Civil Defence report', 'file', { show: !theft }),
+    SEC('Vehicle — always own damage'),
+    { ro: true, show: true },
+    SEC('Driver', !theftVeh),
+    D('driven', 'Was the vehicle being driven?', 'radio', { req: !theftVeh, show: !theftVeh, o: OPT.yn, rr: true }),
+    D('dName', 'Driver name', 'text', { req: true, show: drv && !theftVeh }),
+    D('dQid', 'Driver QID', 'text', { req: true, show: drv && !theftVeh }),
+    D('dMobile', 'Driver mobile', 'text', { show: drv && !theftVeh, ph: '+974 XXXX XXXX' }),
+    D('dRel', 'Driver relation to insured', 'select', { show: drv && !theftVeh, o: OPT.rel }),
+    SEC('Offender (third party) and recovery'),
+    D('offId', 'Offender identified by police?', 'radio', { req: true, o: OPT.offId, rr: true }),
+    D('offName', 'Offender name', 'text', { req: true, show: o.offId === 'Yes' }),
+    D('offQid', 'Offender QID / ID number', 'text', { show: o.offId === 'Yes' }),
+    D('offNat', 'Offender nationality', 'select', { show: o.offId === 'Yes', o: OPT.nat }),
+    D('offMobile', 'Offender mobile', 'text', { show: o.offId === 'Yes', ph: '+974 XXXX XXXX' }),
+    D('rec', 'Recoverable', 'radio', { req: true, o: OPT.rec, full: true, help: 'Pre-set from "Offender identified?"; can be changed' }),
+    SEC('Damage'),
+    D('totalLoss', 'Total loss suspected?', 'radio', { req: true, o: OPT.totalLoss }),
+    D('towing', 'Towing needed?', 'radio', { show: !theftVeh, o: OPT.yn }),
+    D('cond', 'Vehicle condition', 'multi', { show: !theftVeh || o.recovered === 'Yes', o: OPT.crimeCond, full: true }),
+    D('damages', 'Damages (as per police report)', 'textarea', { full: true }),
+    D('photos', 'Damaged area photos', 'file', { multi: true }),
+  ];
+};
+function ownDefs(p) {
+  switch (p.ptype) {
+    case VD: return partyDefs(p); case BI: return injDefs(p); case PD: return propDefs(p);
+    case CAT: return catVehDefs(p); case CRM: return crimeDefs(p);
+  }
+  return [];
+}
+
+// ───────────────────────────── field renderer
+function roVehicle() {
+  const P = POLICY;
+  return `<div class="rob"><b>Pre-filled from the policy (read-only)</b><br>Plate ${P.plate} · ${P.plateType} · ${P.make} ${P.model} ${P.year} · Chassis ${P.chassis}<br>Owner ${esc(P.name)} · Policy ${P.number}</div>`;
+}
+function isOcr(p, k) {
+  if (S.ocr.has(p)) return true;
+  const dr = S.drawer; if (!dr) return false;
+  if (p.startsWith('drawer.draft.')) return (dr.draft._ocr || []).includes(k);
+  return false;
+}
+function F(d, base) {
+  if (d.sec) return `<div class="dsec">${esc(d.sec)}</div>`;
+  if (d.ro) return roVehicle();
+  const p = base + '.' + d.k, v = get(p), miss = S.err && d.req && (!filled(v) || (isOther(v) && !filled(get(p + '_other'))));
+  const attrs = `data-p="${p}"${d.rr ? ' data-rr="1"' : ''}`;
+  let c = '';
+  switch (d.t) {
+    case 'select':
+      c = `<select ${attrs}><option value="">Select...</option>${d.o.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`; break;
+    case 'textarea': c = `<textarea ${attrs}>${esc(v)}</textarea>`; break;
+    case 'radio':
+      c = `<div class="radios">${d.o.map(o => { const dis = (d.dis || []).includes(o); return `<label class="${dis ? 'dis' : ''}"><input type="radio" name="${p}" value="${esc(o)}" ${attrs}${o === v ? ' checked' : ''}${dis ? ' disabled' : ''}>${esc(o)}</label>`; }).join('')}</div>`; break;
+    case 'multi':
+      c = `<div class="chips">${d.o.map(o => `<button type="button" class="chip${(v || []).includes(o) ? ' on' : ''}" data-multi="${p}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`; break;
+    case 'file':
+      c = `<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn sm" data-file="${p}" data-multi-file="${d.multi ? 1 : ''}">⇪ Upload</button>${(Array.isArray(v) ? v : v ? [v] : []).map(n => `<span class="file">📄 ${esc(n)}</span>`).join('')}</div>`; break;
+    case 'calc': c = `<input type="text" readonly value="${esc(d.calc)}">`; break;
+    default:
+      c = `<input type="${d.t === 'date' ? 'date' : d.t === 'time' ? 'time' : d.t === 'number' ? 'number' : 'text'}" ${attrs} value="${esc(v)}" placeholder="${esc(d.ph || '')}">`;
+  }
+  if (d.t !== 'calc' && isOther(v)) c += `<input type="text" data-p="${p}_other" value="${esc(get(p + '_other'))}" placeholder="Please specify" style="margin-top:6px">`;
+  const help = isOcr(p, d.k) ? '<div class="help ocr">From police report</div>' : d.help ? `<div class="help">${esc(d.help)}</div>` : '';
+  return `<div class="fld${d.full ? ' full' : ''}${miss ? ' bad' : ''}"><label>${esc(d.l)}${d.req ? ' <i>*</i>' : ''}</label>${c}${help}${miss ? '<div class="errt">Required</div>' : ''}</div>`;
+}
+const fields = (defs, base, cls = 'grid3') => `<div class="${cls}">${defs.filter(d => d.show !== false).map(d => F(d, base)).join('')}</div>`;
+const okReq = (d, o) => filled(o[d.k]) && (!isOther(o[d.k]) || filled(o[d.k + '_other']));
+function missing(defs, o) { return defs.filter(d => d.k && d.show !== false && d.req && !okReq(d, o)); }
+function reqStat(defs, o) { const r = defs.filter(d => d.k && d.show !== false && d.req); return [r.filter(d => okReq(d, o)).length, r.length]; }
+function pct(defs, o) { const [a, b] = reqStat(defs, o); return b ? Math.round(a * 100 / b) : 100; }
+const typeMismatch = p => { const c = causeFor(S.acc.accType); return c && CAUSE.includes(p.ptype) && p.ptype !== c; };
+function partyStat(p) { if (!p.ptype) return [0, 1]; const [a, b] = reqStat(ownDefs(p), p); return typeMismatch(p) ? [a, b + 1] : [a, b]; }
+const partyMissing = p => partyStat(p)[1] - partyStat(p)[0];
+function ring(p) {
+  const c = p >= 100 ? '#16a34a' : p > 0 ? '#f59e0b' : '#f87171', r = 13, L2 = 2 * Math.PI * r;
+  return `<span class="rg"><svg width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="${r}" fill="none" stroke="#eef0f3" stroke-width="3.5"/><circle cx="17" cy="17" r="${r}" fill="none" stroke="${c}" stroke-width="3.5" stroke-dasharray="${L2 * p / 100} ${L2}" transform="rotate(-90 17 17)" stroke-linecap="round"/></svg>${p}%</span>`;
+}
+function acc(key, title, p, inner) {
+  const open = S.open[key];
+  return `<div class="acc${open ? '' : ' closed'}" id="acc-${key}"><div class="hd" data-acc="${key}"><span>${open ? '⌄' : '›'}</span>${title}${p == null ? '' : ring(p)}</div><div class="bd">${inner}</div></div>`;
+}
+
+// ───────────────────────────── rendering
+const STEPS = ['Policy & police report', 'New claim', 'Reserve', 'Garage', 'Transfer letter', 'Inspection', 'Estimate', 'Survey', 'LPO', 'Approval', 'Payment'];
+function renderSteps() {
+  document.getElementById('steps').innerHTML = STEPS.map((s, i) => `<div class="step${i === 0 ? ' on' : ''}" data-step="${i}"><div class="n">${i + 1}</div><div class="t">${s}</div></div>`).join('');
+}
+const roF = (l, v, req, help = 'Pre-populated from policy') => `<div class="fld"><label>${l}${req ? ' <i>*</i>' : ''}</label><input type="text" readonly value="${esc(v)}"><div class="help">${help}</div></div>`;
+function policyContext() {
+  const P = POLICY;
+  const pol = `<div class="grid3">${roF('Policy number', P.number, 1)}${roF('Policy type', P.type)}${roF('Policy effective start date', P.start)}${roF('Policy expiry date', P.expiry)}${roF('Insured name (as per policy)', P.name, 1)}${roF('QID / CR number', P.qid)}${roF('Mobile', P.mobile)}${roF('Email', P.email)}<div class="fld full"><label>National address / P.O. box</label><input type="text" readonly value="${esc(P.address)}"></div></div>`;
+  const veh = `<div class="grid3">${roF('Plate number', P.plate)}${roF('Plate type', 'Private Vehicle')}${roF('Make', P.make)}${roF('Model', P.model)}${roF('Year of manufacture', P.year)}${roF('Chassis number', P.chassis)}${roF('Engine number', P.engine)}${roF('Vehicle usage', P.usage)}</div>`;
+  const cov = `<div class="grid3">${roF('Cover', P.cover)}${roF('Sum insured', P.sumInsured)}${roF('Policy excess / deductible', P.excess)}</div>
+    <div class="sub">Claims history of this vehicle / policy</div>
+    <table class="hist"><tr><th>Claim no.</th><th>Loss date</th><th>Type</th><th>Status</th><th>Paid</th></tr>${P.history.map(h => `<tr>${h.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  return `<div class="card"><div class="sec"><span class="no">1</span>Verified policy context<button class="link lk" data-toast="Opens the policyholder profile (Party Management).">View policy holder details</button></div>
+    ${acc('pol', 'Policy &amp; policyholder', 100, pol)}${acc('veh', 'Insured vehicle', 100, veh)}${acc('cov', 'Cover, excess and claims history', 100, cov)}</div>`;
+}
+function policeCard() {
+  const r = S.rep, nbad = S.err && !filled(r.number), fbad = S.err && !r.file;
+  const used = USED[(r.number || '').trim()];
+  return `<div class="card"><div class="cap">Police report / traffic accident report</div>
+    <div class="upl" style="${fbad ? 'border-color:#dc2626' : ''}"><div><div class="t">Upload the police report <i style="color:#dc2626;font-style:normal">*</i></div>
+      <div class="help">${r.reading ? '<span class="spin"></span> Reading the police report…' : r.file ? `<span class="file">📄 ${esc(r.file)}</span> &nbsp;Read by OCR — check and correct.` : 'PDF or image. The details are read and filled; every field stays editable.'}</div></div>
+      <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+        <select id="sample" style="height:36px;width:240px;font-size:13px"><option value="">Prototype: try a sample report</option><option value="collision">Two-car collision (insured not at fault)</option><option value="pedestrian">Vehicle hits a pedestrian</option><option value="wall">Insured hits a pole, driver hurt</option><option value="fire">Vehicle fire spreads to a TP car</option><option value="flood">Flood — catastrophe</option><option value="theft">Theft of parts, offender identified</option><option value="dup">Police report already used</option></select>
+        <button class="btn sm" id="uplBtn">⇪ ${r.file ? 'Replace' : 'Upload'}</button></div></div>
+    <div class="fld${nbad ? ' bad' : ''}" style="max-width:820px;margin-top:18px"><label>Report number <i>*</i></label><input type="text" data-p="rep.number" id="repNo" value="${esc(r.number)}" placeholder="e.g. 2026/45873">${S.ocr.has('rep.number') ? '<div class="help ocr">From police report</div>' : '<div class="help">One police report = one FNOL. Checked against every FNOL and claim, open or closed.</div>'}${nbad ? '<div class="errt">Required</div>' : ''}</div>
+    <div id="dupBox">${used ? dupBanner(used) : ''}</div></div>`;
+}
+const dupBanner = fnol => `<div class="banner a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17v.5"/></svg><div><b>Police report already used — ${fnol}</b><p>A second FNOL cannot be created. The existing FNOL reopens and the new parties are added to the same parent claim.</p><div style="margin-top:10px"><button class="btn sm pri" data-toast="Opens ${fnol} with a reopen entry in its history (date, channel, user, reason).">Open existing FNOL</button></div></div></div>`;
+function tagBlock() {
+  const t = S.tag;
+  let h = fields(tagDefs(t), 'tag');
+  if (t.adding) {
+    const prev = S.err; S.err = prev || t.err; h += `<div class="sub">New catastrophe</div>${fields(newCatDefs(t.nw), 'tag.nw')}
+      <div class="actions" style="justify-content:flex-start;margin-top:14px"><button class="btn sm pri" id="catSave">Save catastrophe</button><button class="btn sm ghost" id="catCancel">Cancel</button></div>`; S.err = prev;
+  }
+  return h;
+}
+
+// which party types party i may take
+function typeBlocked(i) {
+  const others = S.parties.filter((p, j) => j !== i && p.ptype), dis = [];
+  const cause = causeFor(S.acc.accType) || (others.find(p => CAUSE.includes(p.ptype)) || {}).ptype;
+  if (cause) CAUSE.forEach(t => { if (t !== cause) dis.push(t); });
+  if (others.some(p => p.ptype === CRM)) dis.push(CRM);
+  if (others.some(p => p.ptype === CAT)) dis.push(CAT);
+  return dis;
+}
+const faultTag = f => [f, f === 'At fault' ? 'r' : f === 'Not at fault' ? 'g' : 'a'];
+function cardInfo(p) {
+  const t = [], s = [];
+  switch (p.ptype) {
+    case VD:
+      if (p.role) t.push([odV(p) ? 'OD' : 'TP', 'b']); if (p.fault) t.push(faultTag(p.fault));
+      if (S.acc.accType === 'Fire' || p.fire === 'Yes') t.push(['Fire', 'r']);
+      if (p.driven === 'Yes' && p.dName) s.push('Driver: ' + esc(p.dName)); else if (p.driven === 'No') s.push('Parked — no driver');
+      if (p.plate) s.push(esc([p.plate, [p.make, p.model].filter(Boolean).join(' ')].filter(Boolean).join(' · ')));
+      if (p.insurer) s.push(esc(p.insurer)); break;
+    case BI:
+      t.push(['TP', 'b']); if (p.role) t.push([p.role, '']); if (p.sev) t.push([p.sev, /Serious|Critical|Death|Permanent/.test(p.sev) ? 'r' : 'a']);
+      if (p.name) s.push(esc(p.name)); if (p.hospital) s.push(esc(p.hospital)); break;
+    case PD:
+      t.push(['TP', 'b']); if (p.propType) t.push([p.propType, '']); if (p.pdSev) t.push([p.pdSev, p.pdSev === 'Major' ? 'r' : 'a']);
+      if (p.ownerName) s.push(esc(p.ownerName)); if (p.location) s.push(esc(p.location)); break;
+    case CAT:
+      t.push(['OD', 'b']);
+      s.push(`${POLICY.plate} · ${POLICY.make} ${POLICY.model}`); s.push(esc(eventText()));
+      if (p.driven === 'Yes' && p.dName) s.push('Driver: ' + esc(p.dName)); break;
+    case CRM:
+      t.push(['OD', 'b']); if (p.offId === 'Yes') t.push(['Offender identified (TP)', 'a']);
+      s.push(`${POLICY.plate} · ${POLICY.make} ${POLICY.model}`); s.push(esc(eventText()));
+      if (p.offId === 'Yes' && p.offName) s.push('Offender: ' + esc(p.offName)); break;
+  }
+  if (p.rec) t.push(['Recoverable: ' + p.rec, p.rec === 'Yes' ? 'g' : '']);
+  return { tags: t.filter(x => x[0]), sum: s.join('<br>') };
+}
+function partyCard(p, i) {
+  const t = p.ptype, dis = typeBlocked(i), m = t ? partyMissing(p) : 0, det = hasDetails(p), mis = t && typeMismatch(p);
+  const tbad = S.err && (!t || mis), info = t ? cardInfo(p) : { tags: [], sum: '' };
+  const src = p._src === 'police' ? '<span class="tag b">From police report</span>' : t ? '<span class="tag">Not in police report</span>' : '';
+  return `<div class="pc${S.err && (tbad || m) ? ' bad' : ''}"><div class="h">Party ${i + 1}</div>
+    <div class="fld${tbad ? ' bad' : ''}" style="margin:8px 0 4px"><label style="text-transform:none;letter-spacing:0;font-size:13px">Party type <i>*</i></label>
+      <select data-ptype="${i}"><option value="">Select party type...</option>${OPT.types.map(o => `<option${o === t ? ' selected' : ''}${dis.includes(o) && o !== t ? ' disabled' : ''}>${o}</option>`).join('')}</select>${S.err && !t ? '<div class="errt">Required</div>' : ''}${mis ? `<div class="errt">Does not match accident type ${esc(S.acc.accType)} — choose ${causeFor(S.acc.accType)}</div>` : ''}</div>
+    ${t ? `${src}${info.tags.map(([x, c]) => `<span class="tag ${c}">${esc(x)}</span>`).join('')}<div class="s">${info.sum}</div>` : '<div class="s" style="color:#6b7280">Choose the party type to add the details.</div>'}
+    ${S.err && t && m && !mis ? `<div class="errt" style="margin-bottom:8px">${m} mandatory field${m > 1 ? 's' : ''} missing</div>` : ''}
+    <div class="act"><button class="btn sm" data-open="${i}"${t ? '' : ' disabled'}>${det ? 'Edit details' : 'Add party details'}</button>${S.parties.length > 1 ? `<button class="link" style="font-size:14px" data-rm="${i}">Remove this party</button>` : ''}</div></div>`;
+}
+function render() {
+  const sc = document.getElementById('content'), top = sc.scrollTop;
+  let h = `<div class="crumb">FNOL &nbsp;›&nbsp; <b>Create FNOL</b></div><h1>Policy &amp; Police report</h1>`;
+  h += `<div class="card"><div class="cap">Enter policy / registration / chassis no</div><div class="row">
+    <div class="fld"><label>Search by <i>*</i></label><select data-p="search.by" ${S.verified ? 'disabled' : ''}>${OPT.searchBy.map(o => `<option${o === S.search.by ? ' selected' : ''}>${o}</option>`).join('')}</select></div>
+    <div class="fld"><label>Policy no / registration no / chassis no <i>*</i></label><input type="text" id="searchVal" data-p="search.value" value="${esc(S.search.value)}" placeholder="Enter policy, registration or chassis number" ${S.verified ? 'readonly' : ''}></div>
+    <div class="fld"><label>Intimation channel <i>*</i></label><select data-p="search.channel">${OPT.channel.map(o => `<option${o === S.search.channel ? ' selected' : ''}>${o}</option>`).join('')}</select></div>
+    ${S.verified ? `<button class="btn ok" id="reset" title="Change policy">✓ Verified</button>` : `<button class="btn pri" id="verify">⌕ Verify</button>`}</div>
+    ${S.verified && !S.notCovered ? `<div class="banner g"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><div><b>Claim eligible — QCB validation passed</b><p>Policy is in force until ${POLICY.expiry}. The duplicate check runs once the police report number is entered.</p></div></div>` : ''}
+    ${S.notCovered ? `<div class="banner r"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b91c1c" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg><div><b>Not covered — the policy expired on 14/10/2026</b><p>The FNOL cannot continue. Close it with a reason and tell the notifier.</p><div style="margin-top:10px"><button class="btn sm" data-toast="FNOL closed as Not covered; reason recorded and the notifier told.">Close as Not covered</button></div></div></div>` : ''}
+  </div>`;
+  if (S.verified && !S.notCovered) {
+    h += policyContext() + policeCard();
+    let inc = acc('sum', 'Police report summary', pct(summaryDefs(S.sum), S.sum), fields(summaryDefs(S.sum), 'sum'));
+    inc += acc('inc', 'Incident details', pct(incDefs(S.inc), S.inc), fields(incDefs(S.inc), 'inc'));
+    inc += acc('acc', 'Accident details', pct(accDefs(S.acc), S.acc), fields(accDefs(S.acc), 'acc'));
+    if (isCat()) inc += acc('tag', 'Catastrophe tagging', S.tag.event ? 100 : null, tagBlock());
+    const st = S.parties.reduce((a, p) => { const [x, y] = partyStat(p); return [a[0] + x, a[1] + y]; }, [0, 0]);
+    const cause = causeFor(S.acc.accType);
+    inc += acc('par', 'Parties involved', st[1] ? Math.round(st[0] * 100 / st[1]) : 0,
+      `<div class="fld"><label>Number of parties involved <i>*</i></label><div class="stepper"><button data-np="-1">−</button><div class="v">${S.parties.length}<small>Parties</small></div><button data-np="1">+</button><span class="help">1–10 parties · Default: 2</span></div></div>
+       <div class="parties">${S.parties.map(partyCard).join('')}</div>
+       <div class="note">${cause ? `Accident type ${esc(S.acc.accType)} → vehicle party type ${cause}. ` : 'Accident type decides the vehicle party type: Natural disaster → Catastrophe · Theft, Arson, Vandalism, Riot → Criminal activity · all others → Vehicle damage. '}Bodily injury and Property damage go with any of them.</div>`);
+    h += `<div class="card"><div class="sec"><span class="no">2</span>Incident capture</div>${inc}</div>`;
+    const cd = S.parties.some(p => (p.ptype === VD && (S.acc.accType === 'Fire' || p.fire === 'Yes')) || (p.ptype === CRM && S.acc.accType !== 'Theft'));
+    h += `<div class="card"><div class="cap">Documents</div><table class="hist"><tr><th>Document</th><th>Mandatory</th><th>Status</th></tr>
+      <tr><td>Police report</td><td>Yes</td><td>${S.rep.file ? '✓ ' + esc(S.rep.file) : '<span style="color:#d97706">Not uploaded</span>'}</td></tr>
+      ${cd ? `<tr><td>Civil Defence report</td><td>No</td><td>${S.parties.some(p => p.cdReport) ? '✓ uploaded' : '—'}</td></tr>` : ''}
+      ${hasT(BI) ? `<tr><td>Medical report · death certificate</td><td>No</td><td>Per injured person</td></tr>` : ''}
+      <tr><td>Other documents</td><td>No</td><td>${S.docs.length ? S.docs.map(esc).join(', ') : '—'} &nbsp;<button class="link" style="font-size:13px" data-file="docs" data-multi-file="1">Upload</button></td></tr></table></div>`;
+  }
+  h += `<div class="actions"><button class="link" id="cancel">Cancel</button><button class="btn" id="draft" ${S.verified ? '' : 'disabled'}>Save draft</button><button class="btn pri" id="submit" ${S.verified && !S.notCovered ? '' : 'disabled'}>Submit FNOL</button></div>`;
+  sc.innerHTML = h; sc.scrollTop = top;
+  const smp = document.getElementById('sample'); if (smp) smp.onchange = e => { if (e.target.value) readReport('police_report_' + e.target.value + '.pdf', e.target.value); };
+}
+function renderDrawer() {
+  const el = document.getElementById('drawer'), dr = S.drawer;
+  if (!dr) { el.innerHTML = ''; return; }
+  const p = dr.draft, own = ownDefs(p).filter(d => d.show !== false);
+  el.innerHTML = `<div class="ov" data-close="1"></div><div class="drawer"><div class="dh"><h3>Party ${dr.idx + 1} details — ${esc(p.ptype)}</h3><p>${p._src === 'police' ? 'From the police report — check and correct.' : 'Not in the police report — enter what the handler has captured directly.'}</p><button class="x" data-close="1">✕</button></div>
+    <div class="db"><div class="grid2">${own.map(d => F(d, 'drawer.draft')).join('')}</div></div>
+    <div class="df"><button class="btn sm ghost" data-close="1">Cancel</button><button class="btn sm pri" id="dsave">Save details</button></div></div>`;
+}
+function toast(t, ms = 3600) { const e = document.getElementById('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(toast.t); toast.t = setTimeout(() => (e.style.display = 'none'), ms); }
+
+// ───────────────────────────── prefill helpers
+function odPrefill(o) {
+  const P = POLICY, f = { policyNo: P.number, polExp: P.expiryIso, cover: P.cover, plate: P.plate, plateType: P.plateType, make: P.make, model: P.model, year: P.year, chassis: P.chassis, owner: P.name, insurer: P.insurer };
+  Object.entries(f).forEach(([k, v]) => { if (!filled(o[k])) o[k] = v; });
+}
+function newParty(t) {
+  const o = { ptype: t };
+  if (t === PD) o.location = [S.inc.street, S.inc.city].filter(Boolean).join(', ');
+  return o;
+}
+const insuredDriver = { driven: 'Yes', dName: POLICY.name, dQid: POLICY.qid, dNat: 'Qatari', dGender: 'Male', dAge: '34', dMobile: POLICY.mobile, dLic: POLICY.qid, dClass: 'Private', dExp: '2029-05-11', dRel: 'Self' };
+const ODV = x => Object.assign({ ptype: VD, role: 'Own vehicle' }, insuredDriver, x);
+const SAMPLES = {
+  collision: {
+    number: '2026/45873', sum: { regDate: '2026-12-27', status: 'Final', station: 'Al Sadd Police Station – Traffic Department' },
+    inc: { date: '2026-12-27', time: '20:40', city: 'Doha', zone: '38', street: 'Al Sadd Street', gps: '25.2854, 51.5068', desc: 'Vehicle 728450 stopped at the Al Sadd signal was hit from behind by vehicle 551203. Rear of 728450 and front of 551203 damaged. No injuries.' },
+    acc: { accType: 'Vehicle collision', nature: 'Rear-end', weather: 'Clear', road: 'Intersection / signal', atFaultPlate: '551203', charge: 'Not keeping a safe distance' },
+    parties: [ODV({ fault: 'Not at fault', rec: 'Yes', damages: 'Rear bumper, boot lid, both tail lights', fire: 'No' }),
+      { ptype: VD, role: 'Third-party vehicle', fault: 'At fault', rec: 'No', damages: 'Front bumper, bonnet, headlights', policyNo: 'QIC-MOT-2026-118734', cover: 'Third-party liability', driven: 'Yes', dName: 'Rajesh Kumar', dQid: '28935612345', dNat: 'Indian', dGender: 'Male', dAge: '41', dMobile: '+97433120987', dLic: '28935612345', dClass: 'Private', dExp: '2027-02-18', plate: '551203', plateType: 'Private', make: 'Nissan', model: 'Patrol', year: '2019', chassis: 'JN8AY2NY9K9012345', owner: 'Rajesh Kumar', insurer: 'Qatar Insurance Company (QIC)', fire: 'No' }],
+  },
+  pedestrian: {
+    number: '2026/45911', sum: { regDate: '2026-12-27', status: 'Under investigation', station: 'Al Rayyan Police Station' },
+    inc: { date: '2026-12-27', time: '18:05', city: 'Al Rayyan', zone: '53', street: 'Al Rayyan Road', desc: 'Vehicle 728450 turning at the signal hit a pedestrian crossing the road. The pedestrian was taken to Hamad General Hospital.' },
+    acc: { accType: 'Pedestrian hit', nature: 'While turning', weather: 'Clear', road: 'Intersection / signal', atFaultPlate: '728450', charge: 'Failure to give way' },
+    parties: [ODV({ fault: 'At fault', rec: 'No', damages: 'Bonnet dent, windscreen cracked', fire: 'No' }),
+      { ptype: BI, name: 'Mohammed Salim Hossain', qid: '29105098765', sev: 'Serious', role: 'Pedestrian', nat: 'Bangladeshi', gender: 'Male', age: '29', hospital: 'Hamad General Hospital', rec: 'No' }],
+  },
+  wall: {
+    number: '2026/45902', sum: { regDate: '2026-12-26', status: 'Final', station: 'Lusail Police Station' },
+    inc: { date: '2026-12-26', time: '23:15', city: 'Lusail', zone: '69', street: 'Lusail Expressway', desc: 'Vehicle 728450 lost control and hit a street light pole. The driver had minor injuries and was treated at Hamad General Hospital.' },
+    acc: { accType: 'Collision with fixed object', nature: 'Loss of control', weather: 'Clear', road: 'Highway', atFaultPlate: '728450', charge: 'Reckless driving' },
+    parties: [ODV({ fault: 'At fault', rec: 'No', damages: 'Front bumper, bonnet, radiator, right headlight', fire: 'No' }),
+      { ptype: BI, name: POLICY.name, qid: POLICY.qid, sev: 'Minor', role: 'Insured driver', nat: 'Qatari', gender: 'Male', age: '34', mobile: POLICY.mobile, hospital: 'Hamad General Hospital', rec: 'No' },
+      { ptype: PD, ownerType: 'Government', ownerName: 'Ashghal (Public Works Authority)', propType: 'Light pole', pdSev: 'Moderate', location: 'Lusail Expressway, Lusail', desc: 'Light pole bent at the base', rec: 'No' }],
+  },
+  fire: {
+    number: '2026/45930', sum: { regDate: '2026-12-27', status: 'Under investigation', station: 'Al Wakrah Police Station / Civil Defence' },
+    inc: { date: '2026-12-27', time: '13:20', city: 'Al Wakrah', zone: '90', street: 'Al Wakrah Main Road', desc: 'Vehicle 728450 caught fire in a parking area from a battery fault; the fire spread to the parked vehicle 662019. Civil Defence attended.' },
+    acc: { accType: 'Fire', nature: 'Started in the insured vehicle', weather: 'Sunny', road: 'Parking area' },
+    parties: [ODV({ driven: 'No', fault: 'At fault', rec: 'No', damages: 'Engine bay and bonnet burnt', cause: 'Battery failure', cdReport: 'civil_defence_report.pdf', totalLoss: 'Not sure' }),
+      { ptype: VD, role: 'Third-party vehicle', fault: 'Not at fault', rec: 'No', damages: 'Left side paint blistered, left mirror melted', driven: 'No', plate: '662019', plateType: 'Private', make: 'Hyundai', model: 'Tucson', year: '2021', chassis: 'KM8J33A49MU123456', owner: 'Fatima Ali Al Kuwari', insurer: 'Doha Insurance Group', cause: 'Spread from another vehicle', totalLoss: 'No' }],
+  },
+  flood: {
+    number: '2026/45951', sum: { regDate: '2026-12-28', status: 'Final', station: 'Al Duhail Police Station' },
+    inc: { date: '2026-12-27', time: '22:10', city: 'Doha', zone: '33', street: 'Al Duhail Street', desc: 'Heavy rain flooded the underpass; vehicle 728450 was caught in the water and the engine stopped.' },
+    acc: { accType: 'Natural disaster', nature: 'Flood', weather: 'Heavy rain', road: 'Residential road' },
+    parties: [{ ptype: CAT, driven: 'Yes', dName: POLICY.name, dQid: POLICY.qid, dMobile: POLICY.mobile, dRel: 'Self', rec: 'No', totalLoss: 'Not sure', towing: 'Yes', cond: ['Submerged', 'Water in engine', 'Not drivable'], damages: 'Water up to the seats; engine stalled' }],
+  },
+  theft: {
+    number: '2026/45944', sum: { regDate: '2026-12-28', status: 'Final', station: 'Al Sadd Police Station' },
+    inc: { date: '2026-12-28', time: '06:30', city: 'Doha', zone: '38', street: 'Street 305, Al Sadd', desc: 'All four wheels of vehicle 728450 were stolen while parked outside the owner\'s building overnight. Police identified the offender from CCTV.' },
+    acc: { accType: 'Theft', nature: 'Theft of parts' },
+    parties: [{ ptype: CRM, partsYN: 'Yes', parts: ['Rims', 'Tyres'], driven: 'No', offId: 'Yes', offName: 'Khalid Omar Saeed', offQid: '29011876543', offNat: 'Egyptian', rec: 'Yes', totalLoss: 'No', towing: 'Yes', cond: ['Parts missing', 'Not drivable'], damages: 'Four rims and tyres missing; brake discs scraped' }],
+  },
+};
+SAMPLES.dup = Object.assign({}, SAMPLES.collision, { number: '2026/41120' });
+function markOcr(base, obj) { Object.entries(obj || {}).forEach(([k, v]) => { if (filled(v)) S.ocr.add(base + '.' + k); }); }
+function readReport(fileName, key) {
+  S.rep.file = fileName; S.rep.reading = true; render();
+  setTimeout(() => {
+    const s = JSON.parse(JSON.stringify(SAMPLES[key] || SAMPLES.collision));
+    S.ocr = new Set(); S.rep.reading = false; S.rep.number = s.number; S.ocr.add('rep.number');
+    S.sum = s.sum; markOcr('sum', s.sum); S.inc = s.inc; markOcr('inc', s.inc); S.acc = s.acc || {}; markOcr('acc', S.acc);
+    S.tag = { event: '', adding: false, nw: {} };
+    S.parties = s.parties.map(p => {
+      const o = Object.assign({ _src: 'police', _ocr: Object.keys(p).filter(k => k !== 'ptype') }, p);
+      if (o.ptype === VD && odV(o)) odPrefill(o);
+      return o;
+    });
+    S.err = false; render();
+    toast(USED[s.number] ? 'Police report read — this report number is already used.' : `Police report read — ${S.acc.accType || 'accident type not found'} · ${S.parties.length} part${S.parties.length > 1 ? 'ies' : 'y'}: ${S.parties.map((p, i) => `Party ${i + 1} ${p.ptype}`).join(' · ')}.`);
+  }, 1300);
+}
+
+// ───────────────────────────── submit
+function collect() {
+  const m = [], chk = (sec, defs, o) => missing(defs, o).forEach(d => m.push(sec + ' › ' + d.l));
+  if (!S.rep.file) m.push('Police report › Upload the police report');
+  if (!filled(S.rep.number)) m.push('Police report › Report number');
+  chk('Police report summary', summaryDefs(S.sum), S.sum); chk('Incident details', incDefs(S.inc), S.inc); chk('Accident details', accDefs(S.acc), S.acc);
+  if (isCat() && S.tag.adding) m.push('Catastrophe tagging › Save or cancel the new catastrophe');
+  S.parties.forEach((p, i) => {
+    if (!p.ptype) { m.push(`Party ${i + 1} › Party type`); return; }
+    if (typeMismatch(p)) m.push(`Party ${i + 1} › Party type must be ${causeFor(S.acc.accType)} for accident type ${S.acc.accType}`);
+    chk(`Party ${i + 1} (${p.ptype})`, ownDefs(p), p);
+  });
+  return m;
+}
+function childClaims() {
+  const c = [], P = S.parties, lbl = p => 'Party ' + (P.indexOf(p) + 1);
+  const veh = P.filter(p => p.ptype === VD), od = veh.find(odV), tps = veh.filter(p => p.role === 'Third-party vehicle');
+  const fireTxt = S.acc.accType === 'Fire' ? ' — fire' : '';
+  if (od) {
+    let sc = 'A — Al Koot repairs';
+    if (od.fault === 'Not at fault' && tps.length) sc = tps.some(t => filled(t.insurer)) ? 'B1 — TPI-approved repair' : 'B2 — TP uninsured';
+    if (od.fault === 'Shared fault') sc = 'D — Shared fault';
+    c.push([lbl(od), 'Own damage' + fireTxt, od.plate || POLICY.plate, sc, od.rec || '—']);
+  }
+  if (!od || od.fault !== 'Not at fault') tps.forEach(t => c.push([lbl(t), 'TP vehicle damage' + fireTxt, t.plate || '—', od && od.fault === 'Shared fault' ? 'D — Direct claim at 50%' : 'C — TP claim on Al Koot', t.rec || '—']));
+  P.filter(p => p.ptype === CAT).forEach(v => c.push([lbl(v), 'Own damage — ' + (S.acc.nature || 'natural disaster').toLowerCase(), POLICY.plate, v.totalLoss === 'Yes' ? 'Total-loss candidate' : 'Survey decides repair / total loss', v.rec || '—']));
+  P.filter(p => p.ptype === CRM).forEach(v => c.push([lbl(v), 'Own damage — ' + (S.acc.nature || S.acc.accType || 'criminal activity').toLowerCase(), POLICY.plate, v.totalLoss === 'Yes' ? 'Total-loss candidate' : 'Survey decides', v.rec || '—']));
+  P.filter(p => p.ptype === BI).forEach(p => c.push([lbl(p), p.role === 'Insured driver' ? 'Personal Accident (insured driver)' : 'TP bodily injury', p.name || '—', p.sev || '', p.rec || '—']));
+  P.filter(p => p.ptype === PD).forEach(p => c.push([lbl(p), 'TP property damage', p.ownerName || '—', [p.propType, p.pdSev].filter(Boolean).join(' · '), p.rec || '—']));
+  return c;
+}
+function submit() {
+  if (USED[(S.rep.number || '').trim()]) { toast('This police report is already used — open the existing FNOL instead.'); document.getElementById('dupBox').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const m = collect();
+  if (m.length) {
+    S.err = true; render();
+    document.getElementById('modal').innerHTML = `<div class="mov" data-mclose="1"><div class="modal"><h2>${m.length} mandatory field${m.length > 1 ? 's' : ''} missing</h2><div class="m">Fill these to submit. They are marked in red on the form.</div><ul class="miss">${m.slice(0, 14).map(x => `<li>${esc(x)}</li>`).join('')}${m.length > 14 ? `<li>… and ${m.length - 14} more</li>` : ''}</ul><div class="actions"><button class="btn pri" data-mclose="1">Back to the form</button></div></div></div>`;
+    return;
+  }
+  const n = String(Math.floor(Math.random() * 900) + 100).padStart(8, '0'), cc = childClaims();
+  const mob = (S.parties.find(p => p.dMobile) || {}).dMobile || POLICY.mobile;
+  document.getElementById('modal').innerHTML = `<div class="mov"><div class="modal"><h2>✓ FNOL submitted — AK-FNL-2026-${n}</h2><div class="m">Parent claim <b>AK-CLM-2026-${n}</b> created for police report ${esc(S.rep.number)} with ${cc.length} child claim${cc.length === 1 ? '' : 's'}. ${isCat() && S.tag.event ? `Tagged to catastrophe <b>${esc(S.tag.event)}</b>. ` : ''}Next: Step 2 New claim, then Step 3 Reserve.</div>
+    <table class="hist"><tr><th>Party</th><th>Child claim</th><th>Who / plate</th><th>Journey</th><th>Recoverable</th></tr>${cc.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>
+    <div class="note">Notifier messaged on ${esc(mob)}. Channel: ${esc(S.search.channel)}.</div>
+    <div class="actions"><button class="btn" data-mclose="1">Back to the FNOL</button><button class="btn pri" data-new="1">Create another FNOL</button></div></div></div>`;
+}
+
+// ───────────────────────────── events
+document.addEventListener('input', e => {
+  const p = e.target.dataset.p; if (!p || e.target.type === 'radio') return;
+  set(p, e.target.value);
+  const f = e.target.closest('.fld'); if (f && filled(e.target.value)) { f.classList.remove('bad'); const t = f.querySelector('.errt'); if (t) t.remove(); }
+  if (p === 'rep.number') { const u = USED[e.target.value.trim()]; document.getElementById('dupBox').innerHTML = u ? dupBanner(u) : ''; }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.dataset.ptype != null) {
+    const i = +t.dataset.ptype, p = S.parties[i];
+    if (p.ptype && hasDetails(p) && !confirm('Change the party type? The details entered for this party will be cleared.')) { render(); return; }
+    S.parties[i] = t.value ? newParty(t.value) : {}; render(); return;
+  }
+  const p = t.dataset.p; if (!p) return;
+  set(p, t.value);
+  if (p === 'acc.accType') {
+    if (!natureFor(t.value).includes(S.acc.nature)) S.acc.nature = '';
+    if (t.value === 'Natural disaster') S.open.tag = true;
+    const c = causeFor(t.value); if (c && S.parties.some(x => CAUSE.includes(x.ptype) && x.ptype !== c)) toast(`Accident type ${t.value} → vehicle party type must be ${c}. Change the marked party.`);
+  }
+  if (p === 'tag.event' && t.value === ADD_NEW) { S.tag.event = ''; S.tag.adding = true; S.tag.nw = { date: S.inc.date || '' }; }
+  if (S.drawer && p === 'drawer.draft.role' && t.value === 'Own vehicle') odPrefill(S.drawer.draft);
+  if (p === 'drawer.draft.recovered' && t.value === 'No') S.drawer.draft.totalLoss = 'Yes';
+  if (p === 'drawer.draft.offId' && S.drawer.draft.ptype === CRM) S.drawer.draft.rec = { Yes: 'Yes', 'Not yet': 'Not known yet', No: 'No' }[t.value];
+  if (t.dataset.rr || t.tagName === 'SELECT' || t.type === 'radio') { if (p.startsWith('drawer.')) renderDrawer(); else if (!p.startsWith('search.')) render(); }
+});
+const fmtD = iso => { const [y, m, d] = iso.split('-'); return `${d} ${'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[+m - 1]} ${y}`; };
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,[data-acc],[data-step],[data-close],[data-mclose]'); if (!t || t.disabled) return;
+  const d = t.dataset;
+  if (t.id === 'verify') {
+    const v = document.getElementById('searchVal').value.trim(); if (!v) { toast('Enter a policy, registration or chassis number.'); return; }
+    S.search.value = v; S.verified = true; S.notCovered = /exp/i.test(v); render(); return;
+  }
+  if (t.id === 'reset') { if (confirm('Change the policy? Everything captured will be cleared.')) location.reload(); return; }
+  if (t.id === 'uplBtn') { const f = document.getElementById('fileIn'); f.dataset.target = 'report'; f.multiple = false; f.click(); return; }
+  if (t.id === 'catSave') {
+    const nw = S.tag.nw; if (!filled(nw.name) || !filled(nw.date)) { S.tag.err = true; render(); toast('Enter the catastrophe name and date.'); return; }
+    const id = 'CAT-2026-' + String(CAT_EVENTS.length + 1).padStart(3, '0'), label = `${id} · ${nw.name.trim()} · ${fmtD(nw.date)}`;
+    CAT_EVENTS.push(label); S.tag = { event: label, adding: false, nw: {} }; render(); toast(`Catastrophe ${id} created and tagged. Later claims of this event can pick it from the list.`); return;
+  }
+  if (t.id === 'catCancel') { S.tag.adding = false; S.tag.nw = {}; render(); return; }
+  if (d.file) { const f = document.getElementById('fileIn'); f.dataset.target = d.file; f.multiple = !!d.multiFile; f.click(); return; }
+  if (d.acc) { S.open[d.acc] = !S.open[d.acc]; render(); return; }
+  if (d.step) { if (d.step !== '0') toast('Opens after the FNOL is submitted.'); return; }
+  if (d.toast) { toast(d.toast); return; }
+  if (d.np) {
+    const n = S.parties.length + Number(d.np); if (n < 1 || n > 10) return;
+    if (Number(d.np) > 0) S.parties.push({});
+    else { const last = S.parties[S.parties.length - 1]; if (hasDetails(last) && !confirm(`Remove Party ${S.parties.length}? Its details will be lost.`)) return; S.parties.pop(); }
+    render(); return;
+  }
+  if (d.multi) { const arr = (get(d.multi) || []).slice(), i = arr.indexOf(d.v); if (i >= 0) arr.splice(i, 1); else arr.push(d.v); set(d.multi, arr); d.multi.startsWith('drawer.') ? renderDrawer() : render(); return; }
+  if (d.open != null) {
+    const i = +d.open, orig = S.parties[i], draft = JSON.parse(JSON.stringify(orig));
+    if (orig.ptype === VD && odV(draft)) odPrefill(draft);
+    S.drawer = { idx: i, orig, draft }; renderDrawer(); return;
+  }
+  if (d.rm != null) { const i = +d.rm; if (hasDetails(S.parties[i]) && !confirm(`Remove Party ${i + 1}? Its details will be lost.`)) return; S.parties.splice(i, 1); render(); return; }
+  if (d.close) { S.drawer = null; renderDrawer(); return; }
+  if (t.id === 'dsave') {
+    const dr = S.drawer;
+    Object.keys(dr.orig).forEach(k => delete dr.orig[k]); Object.assign(dr.orig, dr.draft);
+    S.drawer = null; renderDrawer(); render(); toast('Details saved.'); return;
+  }
+  if (t.id === 'submit') { submit(); return; }
+  if (t.id === 'draft') { toast('Draft saved — FNOL Draft. It stays in the FNOL list until submitted.'); return; }
+  if (t.id === 'cancel') { if (confirm('Discard this FNOL?')) location.reload(); return; }
+  if (d.mclose) { if (e.target === t || t.tagName === 'BUTTON') document.getElementById('modal').innerHTML = ''; return; }
+  if (d.new) { location.reload(); return; }
+});
+document.getElementById('fileIn').addEventListener('change', e => {
+  const f = e.target, names = [...f.files].map(x => x.name); if (!names.length) return;
+  const tgt = f.dataset.target;
+  if (tgt === 'report') readReport(names[0], 'collision');
+  else if (tgt === 'docs') { S.docs = S.docs.concat(names); render(); }
+  else { const cur = get(tgt); set(tgt, f.multiple ? (Array.isArray(cur) ? cur : []).concat(names) : names[0]); tgt.startsWith('drawer.') ? renderDrawer() : render(); }
+  f.value = '';
+});
+renderSteps(); render();
+</script>
+</body>
+</html>
