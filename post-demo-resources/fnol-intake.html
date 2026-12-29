@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fleetmaster – FNOL &amp; Claims</title>
+<title>Fleetmaster – Create FNOL</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;color:#111827;background:#fff;font-size:14px}
@@ -193,16 +193,29 @@ input[readonly]{background:#f3f4f6;color:#6b7280}
 .cw .banner{font-size:13px;padding:12px 14px;margin-top:14px}
 .cw .act2{gap:10px 16px;margin-top:12px;padding-top:12px}
 .cw .role{font-size:10px}
-/* hero */
-.hero{position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(100deg,#0f172a 0%,#1e293b 55%,#334155 100%);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:18px;margin-bottom:12px;min-height:92px}
-.hero .car{position:absolute;right:250px;bottom:-8px;width:300px;opacity:.16}
-.hero .hn{font-size:20px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
-.hero .hn .tag{font-size:11px}
-.hero .hm{font-size:12.5px;color:#cbd5e1;margin-top:5px}
-.hero .hs{margin-left:auto;display:flex;gap:10px;position:relative;z-index:1}
-.hero .hs div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 14px;min-width:112px}
-.hero .hs span{display:block;font-size:10.5px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.5px}
-.hero .hs b{display:block;font-size:15px;margin-top:3px}
+/* hero — slim, crumb and actions inside */
+.hero{position:relative;border-radius:12px;background:linear-gradient(100deg,#0f172a 0%,#1e293b 60%,#334155 100%);color:#fff;padding:12px 16px 12px 20px;display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.hero .hbg{position:absolute;inset:0;overflow:hidden;border-radius:12px;pointer-events:none}
+.hero .car{position:absolute;right:330px;bottom:-14px;width:230px;opacity:.10}
+.hero .hl{position:relative;min-width:0}
+.hero .hc{font-size:11.5px;color:#94a3b8;margin-bottom:3px}
+.hero .hc .link{color:#cbd5e1!important;font-size:11.5px!important}
+.hero .hn{font-size:17px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.hero .hn .tag{font-size:10.5px}
+.hero .hm{font-size:12px;color:#cbd5e1;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero .hs{margin-left:auto;display:flex;gap:0;position:relative}
+.hero .hs div{padding:2px 16px;border-left:1px solid rgba(255,255,255,.14);white-space:nowrap}
+.hero .hs span{display:block;font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:.5px}
+.hero .hs b{display:block;font-size:14px;margin-top:2px}
+.hero .ha{display:flex;gap:6px;align-items:center;position:relative;padding-left:6px}
+.hb{height:30px;border-radius:6px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:inherit;font-size:12.5px;padding:0 12px;cursor:pointer;display:inline-flex;align-items:center;list-style:none;white-space:nowrap}
+.hb:hover{background:rgba(255,255,255,.16)}
+summary.hb::-webkit-details-marker{display:none}
+.more{position:relative}
+.more .menu{position:absolute;right:0;top:36px;z-index:20;background:#fff;border:1px solid #e5e7eb;border-radius:8px;box-shadow:0 10px 28px rgba(15,23,42,.16);padding:6px;min-width:170px;display:flex;flex-direction:column}
+.more .menu button{border:0;background:none;text-align:left;font:inherit;font-size:13px;color:#111827;padding:8px 10px;border-radius:6px;cursor:pointer}
+.more .menu button:hover{background:#f3f4f6}
+.more .menu button.dng{color:#d93025}
 /* child claim switcher */
 .kchips{display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;padding-bottom:2px}
 .kc{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:7px 12px;font:inherit;font-size:12.5px;color:#111827;cursor:pointer}
@@ -246,11 +259,14 @@ input[readonly]{background:#f3f4f6;color:#6b7280}
 /* approval tracker (replaces the flat approvals list) */
 .trk{border:1px solid #eef0f3;border-radius:8px;padding:10px 14px;margin-top:14px;background:#fcfcfd}
 .trk .th{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#4b5563;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
-.ti{display:flex;gap:10px;position:relative;padding:6px 0 6px}
-.ti i{width:10px;height:10px;border-radius:50%;background:#d1d5db;margin-top:4px;flex:0 0 10px;z-index:1}
-.ti:not(:last-child)::after{content:"";position:absolute;left:4px;top:18px;bottom:-6px;border-left:2px solid #e5e7eb}
+.trk{display:flex;flex-wrap:wrap}
+.trk .th{flex:0 0 100%;margin-bottom:10px}
+.ti{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:6px;position:relative;padding:0 10px 2px 0}
+.ti i{width:10px;height:10px;border-radius:50%;background:#d1d5db;flex:0 0 10px;z-index:1}
+.ti:not(:last-child)::after{content:"";position:absolute;left:14px;right:4px;top:4px;border-top:2px solid #e5e7eb}
 .ti.done i{background:#16a34a}
 .ti.done:not(:last-child)::after{border-color:#86d3a5}
+.ti b{line-height:1.35}
 .ti.now i{background:#f59e0b;box-shadow:0 0 0 3px #fde9c4}
 .ti b{display:block;font-size:12.5px;font-weight:600}
 .ti span{font-size:11.5px;color:#6b7280}
@@ -291,6 +307,225 @@ details.card[open]>summary{padding-bottom:10px;margin-bottom:12px;border-bottom:
 .covers li{margin:2px 0}
 .dv2 .hist{font-size:12.5px;background:#fff}
 .dv2 .df{padding:12px 22px}
+/* portal simulation — prototype control, distinct from the product UI */
+.simbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;background:#f7f5ff;border:1px dashed #c4b5fd;border-radius:10px;padding:7px 12px;margin-bottom:10px}
+.simbar .sl{font-size:10.5px;font-weight:700;color:#6d28d9;text-transform:uppercase;letter-spacing:.6px}
+.simbar .sk{font-size:12px;color:#6b7280;padding-right:4px;border-right:1px solid #ddd6fe;margin-right:2px;padding-right:12px}
+.simbar .sg{display:flex;align-items:center;gap:8px;margin-left:auto}
+.simbar .sg+.sg{margin-left:12px}
+.simbar .sp{font-size:11.5px;color:#5b21b6;font-weight:600}
+.simbar .btn.sm{height:28px;font-size:12.5px;background:#fff;border-color:#c4b5fd;color:#6d28d9}
+.simbar .btn.sm.pri{background:#7c3aed;border-color:#7c3aed;color:#fff}
+/* waiting state */
+.pulse{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f59e0b;box-shadow:0 0 0 3px #fdecc8;margin-right:8px;vertical-align:1px}
+.abar.wt{display:flex;align-items:center;gap:8px;justify-content:flex-start;background:#fffdf7}
+.abar.wt b{font-size:13px;font-weight:600}
+.abar.wt span:last-child{margin-left:auto;font-size:12px;color:#6b7280}
+.abar .al .pulse{margin-right:6px}
+.abar .al{text-transform:none;letter-spacing:0;font-size:12.5px;color:#374151}
+/* right column */
+.rt{font-size:13.5px;font-weight:600;margin:4px 0 10px}
+/* photos and videos */
+.evg{margin-bottom:14px}
+.evh{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.evh b{font-size:12.5px}
+.evh span{font-size:11.5px;color:#6b7280}
+.evt{display:grid;grid-template-columns:1.6fr repeat(6,1fr);gap:8px}
+.ev{position:relative;height:84px;border:0;border-radius:8px;overflow:hidden;cursor:pointer;padding:0;background:linear-gradient(160deg,#9aa9bb,#5d6b7e);display:flex;align-items:center;justify-content:center}
+.ev:nth-child(3){background:linear-gradient(160deg,#a7b4c2,#66788c)}.ev:nth-child(4){background:linear-gradient(160deg,#8e9db0,#4f5d70)}.ev:nth-child(5){background:linear-gradient(160deg,#b3bcc7,#707f91)}.ev:nth-child(6){background:linear-gradient(160deg,#a08f86,#6a5a52)}.ev:nth-child(7){background:linear-gradient(160deg,#2b3440,#11161d)}
+.ev .car{width:78%;opacity:.85}
+.ev.vid{background:linear-gradient(160deg,#334155,#0f172a)}
+.vplay{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);color:#0f172a;display:flex;align-items:center;justify-content:center;font-size:12px;padding-left:2px}
+.odo{font:600 13px/1 ui-monospace,Consolas,monospace;color:#7dd3fc;background:#000;padding:6px 8px;border-radius:4px}
+.evl{position:absolute;left:0;right:0;bottom:0;padding:14px 7px 5px;font-size:10.5px;color:#fff;text-align:left;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+.ev:hover{outline:2px solid #1677c9;outline-offset:1px}
+.evg.sm .ev{height:58px}.evg.sm .evl{font-size:10px;padding:10px 6px 4px}
+.evempty{border:1px dashed #d1d5db;border-radius:8px;padding:14px 16px;margin-bottom:14px;background:#fafbfc;display:flex;flex-direction:column;gap:2px}
+.evempty b{font-size:12.5px}.evempty span{font-size:12px;color:#6b7280}
+.evov{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.72);display:flex;align-items:center;justify-content:center}
+.evbig{width:min(760px,90vw);background:#fff;border-radius:12px;overflow:hidden}
+.evimg{height:420px;background:linear-gradient(160deg,#9aa9bb,#4f5d70);display:flex;align-items:center;justify-content:center}
+.evimg.vid{background:linear-gradient(160deg,#334155,#0f172a)}
+.evimg .car{width:70%;opacity:.9}.evimg .vplay{width:64px;height:64px;font-size:24px}.evimg .odo{font-size:28px;padding:12px 16px}
+.evcap{display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:13px}
+.evcap span{color:#6b7280;font-size:12px}
+.evnav{margin-left:auto;display:flex;gap:6px}
+/* queues — one line per field where possible */
+.qt{font-size:13px}
+.qt td{padding:10px 8px}
+.qt .nw{white-space:nowrap}
+.qt .help{font-size:12px}
+.qst{margin-top:4px;display:flex;gap:4px;flex-wrap:wrap}.qst .tag{margin:0;font-size:11px}
+.qt .kq .help{font-size:12px}
+details.fold{margin-top:12px;border:1px solid #eef0f3;border-radius:8px;padding:8px 12px}
+details.fold>summary{cursor:pointer;font-size:12.5px;font-weight:600;color:#374151}
+details.fold[open]>summary{margin-bottom:8px}
+.qt th{white-space:nowrap}
+.abar .al b{font-weight:600}
+/* FNOL step — FNOL-only content */
+.fv .g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.fv .cap{display:flex;align-items:center}
+.fv .kv>span:nth-child(even){text-align:right}
+.sec{font-size:13px;font-weight:600;color:#111827;margin:6px 0 10px}
+.ftl{list-style:none;margin:0;padding:0}
+.ftl li{display:flex;gap:12px;padding:8px 0}
+.ftl .fi{width:30px;height:30px;border-radius:50%;background:#eef5fd;color:#1677c9;display:flex;align-items:center;justify-content:center;flex:0 0 30px}
+.ftl .fi svg{width:15px;height:15px}
+.ftl .fi.g{background:#ecf8f1;color:#16a34a}
+.ftl .fb{flex:1;min-width:0}
+.ftl .fr{display:flex;gap:10px;align-items:baseline}
+.ftl .fr b{font-size:13px}
+.ftl .w{margin-left:auto;font-size:12px;color:#6b7280;white-space:nowrap}
+.ftl .fx{margin-top:6px;background:#f6f8fb;border-radius:6px;padding:6px 10px;font-size:12px;color:#4b5563}
+.ftl .fs{margin-top:2px;font-size:12px;color:#6b7280}
+.drow{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f1f3f5}
+.drow:last-child{border-bottom:0}
+.drow .di{color:#6b7280;display:flex}
+.drow b{display:block;font-size:13px;font-weight:600}
+.drow span{font-size:12px;color:#6b7280}
+.drow .ib{border:0;background:none;color:#1677c9;cursor:pointer;padding:4px;display:flex}
+.drow .ib:first-of-type{margin-left:auto}
+.fdesc{margin:12px 0 0;padding-top:10px;border-top:1px solid #f1f3f5;font-size:12.5px;color:#374151;line-height:1.5}
+/* child strip (replaces the right column and the inner tabs) */
+.kstrip{display:flex;align-items:center;flex-wrap:wrap;gap:8px 22px;background:#fff;border:1px solid #e6e9ee;border-radius:10px;padding:10px 16px;margin-bottom:12px}
+.ks span{display:block;font-size:10.5px;color:#6b7280;text-transform:uppercase;letter-spacing:.5px}
+.ks b{font-size:13px;font-weight:600;white-space:nowrap}
+.ks.jn b{white-space:normal}
+.kf{display:flex;gap:4px}.kf .tag{margin:0}
+.kstrip .lnks{margin:0 0 0 auto;padding:0;border:0}
+.shead{background:#fff;border:1px solid #e6e9ee;border-radius:10px;padding:14px 18px 2px;margin-bottom:12px}
+.shead .sch{border:0;margin:0}
+.recc .act2{flex-direction:row;justify-content:flex-end}
+/* numbered section cards */
+.nsec{padding:16px 18px}
+.nh{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.nn{width:26px;height:26px;border-radius:6px;background:#111827;color:#fff;font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex:0 0 26px}
+.nh>b{font-size:14px}
+.nr{margin-left:auto;display:flex;gap:6px;font-size:12px;color:#6b7280;align-items:center}
+.nr .tag{margin:0}
+.nsub{font-size:12px;color:#6b7280;margin:-8px 0 12px 36px}
+.cells{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #e6e9ee;border-radius:8px;overflow:hidden}
+.cells>div{padding:11px 14px;border-right:1px solid #eef0f3;border-bottom:1px solid #eef0f3;min-width:0}
+.cells>div:nth-child(4n){border-right:0}
+.cells>div:nth-last-child(-n+4){border-bottom:0}
+.cells span{display:block;font-size:12px;color:#6b7280}
+.cells b{display:block;font-size:13px;font-weight:600;margin-top:3px;overflow-wrap:anywhere}
+.cells i{display:block;font-style:normal;font-size:11px;color:#d97706;margin-top:3px}
+.brow{display:flex;gap:8px;margin-top:14px}
+.nsec .kv4{font-size:13px}
+.inote{margin-top:14px}.inote b{font-size:12.5px}.inote p{margin:4px 0 2px;font-size:13px}.inote span{font-size:11.5px;color:#6b7280}
+/* evidence */
+details.fold2{border:1px solid #e6e9ee;border-radius:8px;padding:10px 14px;margin-bottom:10px}
+details.fold2>summary{cursor:pointer;font-size:13px;font-weight:600;list-style:none}
+details.fold2>summary::before{content:'▸ ';color:#6b7280}details.fold2[open]>summary::before{content:'▾ '}
+details.fold2>summary span{font-weight:400;color:#6b7280;font-size:12px;margin-left:4px}
+details.fold2[open]>summary{margin-bottom:10px}
+.vrow{display:flex;align-items:center;gap:14px}
+.vrow b{display:block;font-size:13px}.vrow span{font-size:12px;color:#6b7280}
+.ev.big{width:220px;height:124px;flex:0 0 220px}
+.pg{margin-bottom:12px}
+.pgh{font-size:12.5px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:8px}.pgh .tag{margin:0;font-size:10.5px}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ph{border:1px solid #e6e9ee;border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:3px}
+.ph .ev{height:96px;width:100%}
+.pm{font-size:10.5px;color:#9ca3af;margin-top:2px}
+.pl{font-size:12px;font-weight:600}
+.pok{font-size:11px;color:#15803d}
+.ph .xp{width:100%;height:26px;font-size:12px;margin-top:3px}
+.ev.plate,.evimg.plate{background:linear-gradient(160deg,#cbd5e1,#94a3b8)}
+.plt{background:#fff;border:2px solid #111;border-left:10px solid #8a1538;border-radius:4px;padding:4px 8px;font:700 14px/1 Arial,sans-serif;color:#111}
+.evimg .plt{font-size:34px;padding:10px 18px}
+.ev.vin,.ev.odo,.evimg.vin,.evimg.odo{background:linear-gradient(160deg,#1f2937,#0b0f14)}
+.ev.dmg{background:linear-gradient(160deg,#a08f86,#6a5a52)}
+.dline{margin-bottom:10px}.dline label{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px}
+.dline>div{display:flex;gap:8px}.dline>div span{flex:1;border:1px solid #e5e7eb;border-radius:6px;padding:7px 10px;font-size:12.5px;background:#fafbfc}
+/* estimate */
+.estg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.ehd{display:flex;align-items:center;gap:12px}
+.ehd span{display:block;font-size:11.5px;color:#6b7280}.ehd b{font-size:13.5px}
+.ecn{margin-left:auto;display:flex}
+.ecn>div{text-align:center;padding:0 14px;border-left:1px solid #eef0f3}
+.ecn b{display:block;font-size:16px}.ecn b.o{color:#d97706}.ecn b.r{color:#d93025}.ecn span{font-size:11px;color:#6b7280}
+details.esec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+details.esec>summary b{font-size:13.5px}
+details.esec>summary .ic{font-size:11.5px;color:#6b7280}
+details.esec>summary::after{content:'▾';margin-left:auto;color:#9ca3af}
+details.esec:not([open])>summary::after{content:'▸'}
+details.esec[open]>summary{margin-bottom:12px}
+.itm{border:1px solid #eef0f3;border-radius:8px;padding:12px 14px;margin-bottom:10px}
+.ih{display:flex;gap:10px;align-items:center}.ih b{display:block;font-size:13px}.ih span{font-size:11.5px;color:#6b7280}
+.iic{width:32px;height:32px;border-radius:6px;background:#f3f4f6;color:#9ca3af;display:flex;align-items:center;justify-content:center}
+.ik{display:flex;gap:18px;font-size:12px;color:#6b7280;margin:10px 0 8px}.ik b{color:#111827;font-weight:500}
+.netp{display:flex;justify-content:space-between;border-top:1px solid #eef0f3;margin-top:10px;padding-top:10px;font-size:13.5px}
+.btn.wide{width:100%;margin-top:12px}
+.rev{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}.rev .help{flex:0 0 100%}
+/* transfer letter preview */
+.tlpv{width:min(680px,92vw)}
+.tlsheet{padding:26px 30px;font-size:13px;line-height:1.55}
+.tlh{display:flex;justify-content:space-between;border-bottom:2px solid #111827;padding-bottom:10px;margin-bottom:12px}
+.tlh span{color:#6b7280}
+.tln{color:#6b7280;font-size:12px}
+details.esec>summary{text-transform:none;letter-spacing:0;font-size:13px;color:#111827;font-weight:400}
+details.esec>summary::after{float:none}
+details.esec[open]>summary{padding-bottom:0;border-bottom:0}
+/* survey → closure live layout */
+.cap2{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;margin-bottom:10px}.cap2 .r{margin-left:auto;font-weight:400;font-size:12px;color:#64748b}
+.stc .stx{margin:0;font-size:13.5px;color:#0f172a}.stc .sts,.sts{margin:6px 0 0;font-size:12.5px;color:#64748b}
+.slist{padding:0!important;overflow:hidden}
+.srow,details.srow2>summary{display:flex;align-items:center;gap:10px;width:100%;padding:12px 16px;border:0;border-bottom:1px solid #eef2f6;background:#fff;text-align:left;font:inherit;cursor:default}
+button.srow,details.srow2>summary{cursor:pointer}button.srow:hover,details.srow2>summary:hover{background:#f8fafc}
+.srow>div,details.srow2>summary>div{flex:1;display:flex;flex-direction:column}.srow b,details.srow2 b{font-size:13.5px;font-weight:600}.srow span,details.srow2 summary span{font-size:12px;color:#64748b}
+.srow i,details.srow2 i{font-style:normal;color:#94a3b8;font-size:18px}
+details.srow2>summary{list-style:none;text-transform:none;letter-spacing:0}details.srow2>summary::-webkit-details-marker{display:none}
+details.srow2[open]>summary i{transform:rotate(90deg)}details.srow2>.kv,details.srow2>div:not(summary){padding:4px 16px 12px}
+.chl{list-style:none;margin:0;padding:0}.chl li{display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed #eef2f6}.chl li:last-child{border:0}
+.chl li i{flex:none;width:20px;height:20px;border-radius:50%;border:1.5px solid #cbd5e1;display:grid;place-items:center;font-style:normal;font-size:11px;color:#fff}
+.chl li.ok i{background:#16a34a;border-color:#16a34a}.chl li div{display:flex;flex-direction:column}.chl li b{font-size:13px;font-weight:500}.chl li span{font-size:11.5px;color:#64748b}
+.card.bnr{display:flex;align-items:center;gap:24px;flex-wrap:wrap;background:linear-gradient(90deg,#f0fdf4,#fff);border-color:#bbf7d0}
+.bnr .bl{font-size:12.5px;color:#475569;display:flex;gap:8px;align-items:center}.bnr .ba{font-size:26px;font-weight:700;color:#0f172a;margin:4px 0}.bnr .bs{font-size:12px;color:#64748b}
+.bnr .bm{margin-left:auto;display:flex;gap:28px}.bnr .bm div{display:flex;flex-direction:column}.bnr .bm span{font-size:11.5px;color:#64748b}.bnr .bm b{font-size:13px}
+.card.bigbox{background:#eff6ff;border-color:#bfdbfe;text-align:center;padding:18px}.bigbox span{display:block;font-size:12px;color:#475569}.bigbox b{font-size:24px;color:#1d4ed8}
+.card.auth{background:#f0fdf4;border-color:#bbf7d0}.auth .aa{font-size:22px;font-weight:700;display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.auth.aa2{background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:12px 14px;margin-bottom:10px}.aa2 span{display:block;font-size:12px;color:#475569}.aa2 b{font-size:20px}
+.terms{margin:0;padding-left:18px;font-size:12.5px;color:#334155}.terms li{margin:4px 0}
+.docl{display:flex;align-items:center;gap:10px;width:100%;padding:10px 0;border:0;border-bottom:1px solid #eef2f6;background:none;font:inherit;text-align:left;cursor:pointer}
+.docl:last-child{border:0}.docl div{flex:1;display:flex;flex-direction:column}.docl b{font-size:13px;font-weight:500}.docl span{font-size:11.5px;color:#64748b}.docl i{font-style:normal;color:#94a3b8;font-size:18px}
+.card.info{background:#f5f9ff;border-color:#dbeafe}
+details.fold3>summary{cursor:pointer;font-weight:600;font-size:14px;text-transform:none;letter-spacing:0;margin-bottom:8px}
+.quote{margin:10px 0 0;padding:10px 12px;background:#f8fafc;border-left:3px solid #cbd5e1;font-size:12.5px;color:#475569;font-style:italic}
+.pgrid.g2{grid-template-columns:1fr 1fr}
+.linkb{background:none;border:0;color:#2563eb;font:inherit;font-size:12.5px;padding:6px 0 0;cursor:pointer}
+.estg>div>.btn.sm{width:100%}
+.evbig.docv{width:min(780px,94vw);max-width:none;background:#f1f5f9;padding:0;border-radius:12px;overflow:hidden}
+.docv .dvh{display:flex;align-items:center;gap:8px;padding:10px 14px;background:#fff;border-bottom:1px solid #e2e8f0}.docv .dvh b{flex:1;font-size:13px}
+.docv .dvb{max-height:72vh;overflow:auto;padding:18px}
+.dsheet{background:#fff;padding:28px 32px;box-shadow:0 1px 4px rgba(15,23,42,.12);font-size:12.5px;color:#0f172a}
+.dhd{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid #1e3a8a;padding-bottom:10px;margin-bottom:14px}
+.dhd>div:first-child{display:flex;flex-direction:column;font-size:10.5px;color:#475569}.dhd .lg{font-size:22px;font-weight:800;color:#1e3a8a;text-align:center;line-height:1}.dhd .lg small{display:block;font-size:8px;letter-spacing:.12em;font-weight:600}
+.dhd .ar{font-size:10.5px;color:#475569;text-align:right}
+.dsheet h4{text-align:center;margin:0;font-size:15px;letter-spacing:.04em}.dsheet .dc{text-align:center;color:#64748b;margin:4px 0 14px;font-size:11.5px}
+.dsheet .hist{width:100%;margin-top:14px}.dsheet .dn2{margin-top:12px;font-size:11.5px;color:#475569}
+.dsheet .sig{display:flex;gap:24px;margin-top:22px}.dsheet .sig>div{flex:1;border:1px solid #bbf7d0;background:#f0fdf4;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;color:#15803d;font-size:11.5px}.dsheet .sig b{color:#0f172a;font-size:13px}.dsheet .sig span{color:#64748b}
+.estg>div:last-child .kv{grid-template-columns:minmax(100px,1fr) auto}
+.estg>div:last-child .trk{flex-direction:column;flex-wrap:nowrap;margin-top:0}
+.estg>div:last-child .ti{flex:none;display:grid;grid-template-columns:10px 1fr;column-gap:12px;row-gap:2px;padding:0 0 14px}
+.estg>div:last-child .ti i{grid-row:1/3;margin-top:4px}
+.estg>div:last-child .ti:not(:last-child)::after{left:4px;right:auto;top:16px;bottom:0;border-top:0;border-left:2px solid #e5e7eb}
+.estg>div:last-child .ti.done:not(:last-child)::after{border-color:#86d3a5}
+.rcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rc{display:flex;gap:10px;align-items:flex-start;border:1px solid #e2e8f0;border-radius:10px;padding:12px 14px;cursor:pointer;background:#fff}
+.rc:has(input:checked){border-color:#2563eb;background:#eff6ff;box-shadow:0 0 0 1px #2563eb}
+.rc.dis{opacity:.55;cursor:not-allowed}.rc input{margin-top:3px}.rc div{display:flex;flex-direction:column;gap:3px}.rc b{font-size:13.5px}.rc span{font-size:12px;color:#64748b}
+.aitg{display:inline-block;margin:2px 0 4px;font-size:10.5px;font-weight:600;color:#6d28d9;background:#f3e8ff;border-radius:4px;padding:1px 6px}
+.aitg.w{color:#b45309;background:#fef3c7}
+.geo{display:flex;gap:10px;align-items:flex-start;margin-top:12px;padding:10px 12px;border-radius:8px;border:1px solid #bbf7d0;background:#f0fdf4}
+.geo i{flex:none;width:20px;height:20px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;font-style:normal;font-size:11px}
+.geo div{display:flex;flex-direction:column}.geo b{font-size:13px;font-weight:600}.geo span{font-size:11.5px;color:#64748b}
+.geo.fl{border-color:#fde68a;background:#fffbeb}.geo.fl i{background:#d97706}
+.esrc{display:flex;align-items:center;gap:10px;margin:-2px 0 12px;padding:10px 14px;border:1px solid #e9d5ff;background:#faf5ff;border-radius:10px;font-size:12.5px}
+.esrc span{color:#64748b}.esrc b{font-weight:600;flex:1}
+.chipd{margin-left:auto;font-size:11.5px;color:#334155;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:2px 8px;white-space:nowrap}
+.ik{flex-wrap:wrap;row-gap:6px}
 </style>
 </head>
 <body>
@@ -1078,16 +1313,16 @@ const DOCS6 = ['Final recovery letter', 'Repair invoice', 'Al Koot LPO as issued
 const SVCHAIN = [['Surveyor', 'Survey report and LPO 1 submitted'], ['CC', 'LPO 1 checked by the Claims Controller'], ['HoC', 'LPO 1 approved by the Head of Claims']];
 const DCCHAIN = [['Surveyor', 'Inspection, estimate, survey report and LPO to the TPI submitted'], ['CC', 'Checked by the Claims Controller'], ['HoC', 'Approved by the Head of Claims'], ['CH', 'LPO e-mailed to the TPI']];
 const CASHCHAIN = [['Surveyor', 'Cash amount set with the reason'], ['CC', 'Checked by the Claims Controller'], ['HoC', 'Approved by the Head of Claims'], ['CH', 'Offer sent to the claimant'], ['Claimant', 'Offer accepted']];
-const DSPCHAIN = [['Surveyor', 'Supplementary reviewed by the surveyor'], ['CC', 'Revised LPO checked by the Claims Controller'], ['HoC', 'Revised LPO approved by the Head of Claims'], ['CH', 'Revised LPO e-mailed to the TPI']];
+const DSPCHAIN = [['Surveyor', 'Documents and revised estimate uploaded — revised survey report'], ['CC', 'Revised LPO checked by the Claims Controller'], ['HoC', 'Revised LPO approved by the Head of Claims'], ['CH', 'Revised LPO e-mailed to the TPI']];
 const DOCSF = ['Final invoice', 'TPI credit note and final recovery letter', 'Al Koot LPO as issued, with any revised LPO', 'Approved estimate', 'TP discharge / satisfaction note'];
-const ROUTES2 = { C1: 'Payment to the TPI — the TPI repairs', C3: 'Repair required — Al Koot repairs', E: 'Cash settlement' };
+const ROUTES2 = { C1: 'Recovery claim from the TPI — the TPI repairs', C3: 'Repair required — Al Koot repairs', E: 'Cash settlement' };
 const SPCHAIN = [['Surveyor', 'Supplementary approved by the surveyor'], ['CC', 'Revised LPO checked by the Claims Controller'], ['HoC', 'Revised LPO approved by the Head of Claims']];
 const KYCCHAIN = [['CH', 'KYC form, IBAN and discharge voucher sent to KYC & AML'], ['KYC', 'Payee created']];
 const legalYes = k => !!(k.legal && k.legal.v !== 'No');
 const openRec = r => !/^Closed|^Recovered/.test(r.st);
 const activeRec = k => k.recs.filter(x => x.dn && openRec(x)).pop();
 const intakeDocs = k => k.p.insurer
-  ? [['rnl', 'Recovery notification letter from the TPI', 1], ['pol', 'Policy schedule of the TP vehicle', 1], ['oth', 'Other documents — estimate, photos', 0]]
+  ? [['rnl', 'Recovery notification letter from the TPI', 1], ['pol', 'Policy schedule of the TP vehicle', 1], ['pr', 'Police report copy', 1], ['reg', 'Vehicle registration and driving licence', 0], ['oth', 'Other documents', 0]]
   : [['clm', 'Claim letter from the TP owner', 1], ['qid', 'QID and vehicle registration of the TP owner', 1], ['oth', 'Other documents — estimate, photos', 0]];
 const dcRow = k => ({ no: k.dc.no, tl: 'Direct claim — payment to the TPI', from: k.dc.from, dn: k.dc.cn || '', amt: k.dc.cn ? k.dc.amt : k.amt, recvd: 0, st: k.dc.st });
 const mkKid = o => Object.assign({ done: [], data: {}, log: [], tl: [], recs: [], path: 'repair', paid: 0, amt: 0, reserve: 0, sc: '', recFrom: '', recIns: false, tpN: '', collCash: 0 }, o);
@@ -1127,10 +1362,10 @@ function stepsOf(k) {
     const so = svOnly(k);
     if (!noGar) s.push(...(so ? ['alloc'] : [...G, ...(k.kind === 'OD' && ['B1', 'D'].includes(k.sc) && k.recIns ? ['tpi'] : [])]));
     if (!noGar) s.push('survey');
-    s.push(...({ tl: ['tlAppr', 'tlYard', 'pay'], cash: ['cash', 'kyc', 'pay'] }[so ? 'tl' : k.path] || ['repair', 'delivery', 'pay']));
+    s.push(...({ tl: ['tlAppr', 'tlYard', 'pay'], cash: ['cash', 'kyc', 'pay'] }[so ? 'tl' : k.path] || ['lpo', 'repair', 'delivery', 'invoice', 'flpo', 'pay']));
   } else if (k.kind === 'TPV') {
     s.push('dcIntake'); if (!k.route) return s;
-    s.push(...{ C1: ['survAlloc', 'dcSurvey', 'dcFinal', 'pay'], C3: [...G, 'survey', 'repair', 'delivery', 'pay'], E: [...G, 'survey', 'cash', 'kyc', 'pay'] }[k.route]);
+    s.push(...{ C1: ['survAlloc', 'insp', 'est', 'survey', 'lpo', 'rpay'], C3: [...G, 'survey', 'lpo', 'repair', 'delivery', 'invoice', 'flpo', 'pay'], E: [...G, 'survey', 'cash', 'kyc', 'pay'] }[k.route]);
   } else s.push('docs', 'assess', 'kyc', 'pay');
   if (hasRec(k)) s.push('rec');
   if (needsRI(k)) s.push('ri');
@@ -1142,7 +1377,7 @@ const needsRI = k => k.kind === 'CAT' || Math.max(k.reserve, k.amt, k.paid) > RE
 const curStep = k => stepsOf(k).find(s => !k.done.includes(s));
 const repairPath = k => stepsOf(k).includes('repair');
 const estOf = k => (k.kind === 'CRM' && k.p.partsYN === 'Yes') ? 9800 : k.sev === 'Total loss candidate' ? r10(CF().pol.si * 0.86) : (EST[k.sev] || 7800);
-const lines = t => { const a = r10(t * .55), b = r10(t * .25); return [['Spare parts', a], ['Labour', b], ['Consumables and paint', t - a - b]]; };
+const lines = t => { const a = r10(t * .55), b = r10(t * .25); return [['Spare parts', a], ['Labour (incl. paint)', b], ['Consumables', t - a - b]]; };
 const excess = k => (['A', 'D'].includes(k.sc) || k.kind === 'CAT' || k.kind === 'CRM') ? 500 : 0;
 const partsOf = k => lines(k.data.appr || 0)[0][1] + (k.data.suppParts || 0);
 const parts20 = k => ownVeh(k) && k.path === 'repair' ? r10(partsOf(k) * 0.2) : 0;
@@ -1171,13 +1406,13 @@ const defPayee = k => (k.kind === 'BI' || k.kind === 'PA') && k.injSev === 'Deat
 function journey(k) {
   if (k.path === 'norep') return ownVeh(k) ? 'Policy breach — own vehicle not repaired' : 'Policy breach — not paid';
   if (k.kind === 'OD') return k.path === 'tl' ? 'Total loss' + (k.sc !== 'A' ? ' · ' + SCN[k.sc] : '') : k.path === 'cash' ? 'E — Cash settlement · own vehicle' : SCN[k.sc];
-  if (k.kind === 'TPV') return k.route ? (k.sc === 'D' ? SCN.D + ' · ' + ROUTES2[k.route] : { C1: 'C1 — Direct claim: payment to the TPI', C3: SCN.C3, E: 'E — Cash settlement · TP vehicle' }[k.route]) : 'Direct claim intake';
+  if (k.kind === 'TPV') return k.route ? (k.sc === 'D' ? SCN.D + ' · ' + ROUTES2[k.route] : { C1: 'C1 — Recovery claim from the TPI', C3: SCN.C3, E: 'E — Cash settlement · TP vehicle' }[k.route]) : 'Direct claim intake';
   if (k.kind === 'CAT') return 'Catastrophe — ' + (k.path === 'tl' ? 'total loss' : k.path === 'cash' ? 'cash settlement' : 'repair');
   if (k.kind === 'CRM') return k.theftVeh ? (k.path === 'police' ? 'Theft of vehicle — waiting for the police' : k.path === 'tl' ? 'Theft of vehicle — total loss' : 'Vehicle found — repair') : 'Criminal damage — repair';
   return { BI: 'Bodily injury — payment to the third party', PA: 'Personal accident — payment to the insured driver', PD: 'Property damage — payment to the owner' }[k.kind];
 }
 const PAYCHAIN = k => repairPath(k)
-  ? [['Surveyor', 'Invoice approved line by line — Final LPO generated'], ['CH', 'Credit note created — invoice, Final LPO and credit note sent as one package'], ['CC', 'Package checked by the Claims Controller'], ['HoC', 'Approved for payment by the Head of Claims'], ['Finance', 'Payment made']]
+  ? [['Surveyor', 'Invoice approved line by line — Final LPO generated'], ['CH', 'Credit note created — invoice, Final LPO and credit note as one package'], ['CC', 'Package checked by the Claims Controller'], ['HoC', 'Package approved by the Head of Claims'], ['Finance', 'Payment made']]
   : [['CH', k.route === 'C1' ? 'Credit note to the TPI created' : 'Credit note created'], ['CC', 'Checked by the Claims Controller'], ['HoC', 'Approved by the Head of Claims'], ['Finance', k.route === 'C1' ? 'Paid as per the agreement with the TPI' : 'Payment made']];
 function docRows(k) {
   if (k.kind === 'PD') return [['own', 'Ownership proof — QID or CR', 1], ['quote', 'Repair quotation or invoice', 1], ['photo', 'Photos of the damage', 1]];
@@ -1251,7 +1486,7 @@ const STEP = {
     acts: () => RA('CH', 'No reply — go ahead with the Al Koot survey', 'tpi_late', { sec: 1 }) + RA('TPI', 'Simulate: approval letter received', 'tpi_ok'),
   },
   survey: {
-    t: k => svOnly(k) ? 'Total loss survey' : 'Survey report & LPO', d: k => ({ 'Total loss': 'Total Loss Recommended', 'Cash settlement': 'Cash Settlement Recommended' }[k.data.decision] || 'LPO 1 Issued'),
+    t: k => svOnly(k) ? 'Total loss survey' : 'Survey report', d: k => ({ 'Total loss': 'Total Loss Recommended', 'Cash settlement': 'Cash Settlement Recommended' }[k.data.decision] || 'Survey Report Approved'),
     body: (k, dn) => {
       const d = k.data, est = d.est || estOf(k), ap = d.appr || apprOf(k);
       let h = svOnly(k) ? KV([['Inspection', 'By the surveyor — garage skipped'], ['Repair cost estimated by the surveyor', Q(ap)]]) : lineTable(est, ap);
@@ -1316,7 +1551,7 @@ const STEP = {
   dcSurvey: {
     t: 'Survey report & LPO to the TPI', d: 'LPO Shared with the TPI',
     body: (k, dn) => { const d = k.data, ap = d.appr || r10(estOf(k) * 0.9);
-      return KV([['Inspection', '3 live images'], ['Estimate', 'By AI, PDF or lump sum'], ['Claimed by the TPI', Q(estOf(k))], ['Surveyor approved', Q(ap)], k.sc === 'D' ? ['Al Koot share — 50%', Q(r10(ap / 2))] : null, ['LPO addressed to', esc(k.p.insurer || 'TP insurer') + ' · labour ' + Q(r10(ap * 0.45)) + ' · parts as per the approved estimate'], d.lpoNo ? ['LPO number', esc(d.lpoNo)] : null])
+      return KV([['Estimate', 'By AI, PDF or lump sum'], ['Claimed by the TPI', Q(estOf(k))], ['Surveyor approved', Q(ap)], k.sc === 'D' ? ['Al Koot share — 50%', Q(r10(ap / 2))] : null, ['LPO addressed to', esc(k.p.insurer || 'TP insurer') + ' · labour ' + Q(r10(ap * 0.45)) + ' · parts as per the approved estimate'], d.lpoNo ? ['LPO number', esc(d.lpoNo)] : null])
         + CHAIN(DCCHAIN, dn ? 4 : d.dst || 0) + (d.lpoCan ? `<div class="banner r"><div><b>LPO cancelled</b><p>${esc(d.lpoCanWhy || '')}</p></div></div>` : ''); },
     acts: k => { const st = k.data.dst || 0, r = DCCHAIN[st][0];
       return (st === 1 ? RA('CC', 'Reject — LPO cancelled', 'dcs_rej', { sec: 1 }) : '') + (['CC', 'HoC'].includes(r) ? RA(r, 'Return for revision', 'dcs_ret', { sec: 1 }) : '') + RA(r, { Surveyor: 'Submit survey report and LPO', CC: 'Approve', HoC: 'Approve', CH: 'E-mail the LPO to the TPI' }[r], 'dcs_next'); },
@@ -1450,7 +1685,7 @@ function applyLegal(k, v, type, caseNo, reason, evid, from) {
 }
 function resetGarage(k, garage, why, by = 'CH') {
   const d = k.data, keep = {}; ['lpoCan', 'lpoCanWhy', 'tpiAmt', 'estW', 'legal', 'breach', 'up', 'lcase', 'surveyor', 'stype', 'rej', 'route'].forEach(x => { if (d[x] != null) keep[x] = d[x]; });
-  k.data = Object.assign(keep, { garage }); k.done = k.done.filter(x => !['alloc', 'insp', 'est', 'survey'].includes(x)); k.amt = 0;
+  k.data = Object.assign(keep, { garage }); k.done = k.done.filter(x => !['alloc', 'insp', 'est', 'survey', 'lpo'].includes(x)); k.amt = 0;
   T(k, 'Garage reallocated', (garage ? 'To ' + garage + ' · ' : '') + why, by);
 }
 function reopenKid(k, how, extra, reason) {
@@ -1464,7 +1699,7 @@ function reopenKid(k, how, extra, reason) {
     T(nk, 'Child claim created on reopen', 'From ' + k.id + ' · ' + reason, 'HoC');
     C.sel = nk.id; return;
   }
-  const rp = repairPath(k), back = rp ? ['repair', 'delivery', 'pay', 'ri', 'close'] : ['pay', 'ri', 'close'];
+  const rp = repairPath(k), back = rp ? ['repair', 'delivery', 'invoice', 'flpo', 'pay', 'ri', 'close'] : ['pay', 'ri', 'close'];
   k.closed = 0; k.reopened = (k.reopened || 0) + 1; k.done = k.done.filter(x => !back.includes(x));
   Object.assign(k.data, { ps: 0, cn: '', payref: '', payrefIn: undefined }); if (rp) Object.assign(k.data, { del: 0, inv: 0, ms: MS.length - 2 });
   k.amt += ex; setRes(k, k.amt, 'Reopened by the Head of Claims' + (ex ? ' — additional ' + Q(ex) : ''), 'HoC');
@@ -1506,7 +1741,7 @@ const ACT = {
   sv_ret: k => { const r = k.data.lst === 1 ? 'CC' : 'HoC'; k.data.lst = 0; T(k, 'Returned for revision', 'Remarks: revise the labour hours', r); },
   sv_rej: k => { const d = k.data; d.lst = 0; d.lpoCan = (d.lpoCan || 0) + 1; d.lpoCanWhy = 'Rejected by the Claims Controller — parts priced above the agency list. The surveyor raises a new LPO.'; T(k, 'LPO cancelled by the Claims Controller', 'Parts priced above the agency list · Head of Claims notified', 'CC'); },
   sv_ok: k => { const d = k.data; d.lpoNo = 'AK-LPO-2026-' + rn(); k.amt = d.appr; setRes(k, d.appr, 'LPO 1 issued — reserve set to the approved estimate'); T(k, 'LPO 1 approved and issued', d.lpoNo + ' · LPO 1 and the approved estimate sent to the garage', 'HoC'); fin(k, 'survey'); },
-  lpo_acc: k => { k.data.lpoAcc = 1; T(k, 'LPO 1 accepted', k.data.lpoNo, 'Garage'); },
+  lpo_acc: k => { k.data.lpoAcc = 1; T(k, 'LPO 1 accepted', k.data.lpoNo, 'Garage'); fin(k, 'lpo'); },
   lpo_rej: k => { const d = k.data, g = d.garage; d.lpoCan = (d.lpoCan || 0) + 1; d.lpoCanWhy = 'Rejected by ' + g + ' — labour rate below the garage rate. The garage is reallocated and the surveyor raises a new LPO.'; T(k, 'Garage rejected LPO 1 — LPO cancelled', 'Labour rate below the garage rate · Head of Claims notified', 'Garage'); resetGarage(k, OPT.garage.find(x => x !== g), 'After the LPO was rejected'); },
   rp_start: k => { if (!k.data.ecd) return toast('Enter the estimated completion date.'); k.data.ecdSet = 1; k.data.ms = 0; T(k, 'Repair started', 'Estimated completion ' + fmtD(k.data.ecd), 'Garage'); },
   rp_ms: k => { const d = k.data; T(k, MS[d.ms], '', 'Garage'); d.ms++; if (d.ms >= MS.length) fin(k, 'repair'); },
@@ -1522,7 +1757,8 @@ const ACT = {
     if (role === 'CH') d.cn = 'AK-CN-2026-' + rn();
     if (role === 'Finance') { if (!d.payrefIn) return toast('Enter the payment reference.'); d.payref = d.payrefIn; d.lastPaid = payable(k); k.paid += d.lastPaid; }
     T(k, ch[st][1], role === 'CH' ? d.cn + ' · ' + Q(payable(k)) : role === 'Finance' ? d.payref + ' · ' + Q(d.lastPaid) + ' to ' + payee(k) : '', role);
-    d.ps = st + 1;
+    if (role === 'Surveyor') d.flpo = 'AK-FLPO-2026-' + rn();
+    d.ps = st + 1; if (repairPath(k)) { if (d.ps === 1) fin(k, 'invoice'); if (d.ps === ch.length - 1) fin(k, 'flpo'); }
     if (d.ps >= ch.length) { fin(k, 'pay'); raiseDNs(k); if (k.dc) { Object.assign(k.dc, { cn: d.cn, amt: k.paid, st: 'Closed – settled' }); T(k, 'Direct claim closed — settled', k.dc.no + ' · ' + d.cn, 'System'); } } },
   pay_ret: k => { const d = k.data, ch = PAYCHAIN(k); T(k, 'Returned to the Claims Handler', 'Remarks: attach the signed subrogation letter', ch[d.ps][0]); d.ps = ch.findIndex(c => c[0] === 'CH'); d.cn = ''; },
   rec_no: k => { k.data.recDec = 'No'; T(k, 'Marked not recoverable'); fin(k, 'rec'); },
@@ -1651,7 +1887,7 @@ const SMP = [
   { n: 203, pol: 0, ch: 'WhatsApp Business', rep: '2026/44620', d: '2026-12-08', t: '23:15', city: 'Lusail', street: 'Lusail Expressway', st: 'Lusail Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Highway', '728450', 'Reckless driving'],
     desc: 'Vehicle 728450 lost control and hit a street light pole. The driver had minor injuries.', parties: [ODP('At fault', 'No'), INJ('@ins', 'Minor', 'Insured driver'), PROP('Government', 'Ashghal (Public Works Authority)', 'Light pole', 'Moderate', 'Lusail Expressway, Lusail')], ops: { 0: [['to', 'survey'], ['n', 1], ['act', 'sv_rej'], ['n', 1]], 1: [['to', 'kyc']], 2: [['to', 'assess'], ['n', 1]] } },
   { n: 204, pol: 3, ch: 'Walk-in', rep: '2026/44705', d: '2026-12-10', t: '13:20', city: 'Al Wakrah', street: 'Al Wakrah Main Road', st: 'Al Wakrah Police Station / Civil Defence', acc: ['Fire', 'Started in the insured vehicle', 'Sunny', 'Parking area', '', ''],
-    desc: 'Vehicle 662310 caught fire in a parking area from a battery fault; the fire spread to the parked vehicle 662019.', parties: [ODP('At fault', 'No', { driven: 'No', cause: 'Battery failure', totalLoss: 'Yes', damages: 'Engine bay, bonnet and cabin burnt' }), TPP('Not at fault', 'Fatima Ali Al Kuwari', '662019', 'Hyundai', 'Tucson', 'Doha Insurance Group', { driven: 'No', cause: 'Spread from another vehicle' })], ops: { 0: [['to', 'tlAppr'], ['n', 2]], 1: [['to', 'dcSurvey']] } },
+    desc: 'Vehicle 662310 caught fire in a parking area from a battery fault; the fire spread to the parked vehicle 662019.', parties: [ODP('At fault', 'No', { driven: 'No', cause: 'Battery failure', totalLoss: 'Yes', damages: 'Engine bay, bonnet and cabin burnt' }), TPP('Not at fault', 'Fatima Ali Al Kuwari', '662019', 'Hyundai', 'Tucson', 'Doha Insurance Group', { driven: 'No', cause: 'Spread from another vehicle' })], ops: { 0: [['to', 'tlAppr'], ['n', 2]], 1: [['to', 'survey']] } },
   { n: 205, pol: 4, ch: 'WhatsApp Business', rep: '2026/44788', d: '2026-12-14', t: '21:30', city: 'Doha', street: 'Al Shamal Road underpass', st: 'Al Duhail Police Station', acc: ['Natural disaster', 'Flood', 'Heavy rain', 'Highway', '', ''], tag: CAT_EVENTS[0],
     desc: 'Heavy rain flooded the underpass; vehicle 118822 was submerged to the roof.', parties: [{ ptype: CAT, driven: 'Yes', dName: '@ins', dQid: '@qid', rec: 'No', totalLoss: 'Yes', towing: 'Yes', cond: ['Submerged', 'Water in engine', 'Not drivable'], damages: 'Submerged to the roof' }], ops: { 0: [['to', 'tlYard'], ['n', 2]] } },
   { n: 206, pol: 5, ch: 'E-mail', rep: '2026/44791', d: '2026-12-14', t: '22:05', city: 'Doha', street: 'Salwa Road', st: 'Al Duhail Police Station', acc: ['Natural disaster', 'Flood', 'Heavy rain', 'Main road', '', ''], tag: CAT_EVENTS[0],
@@ -1683,13 +1919,13 @@ const SMP = [
     desc: 'Vehicle 520144 ran a red light and hit vehicle 734100 on the side.', parties: [ODP('Not at fault', 'Yes', { damages: 'Right doors and B-pillar' }), TPP('At fault', 'Khalid Nasser', '520144', 'Toyota', 'Prado', 'Al Khaleej Takaful')],
     ops: { 0: [['to', 'tpi'], ['act', 'tpi_late'], ['end'], ['mod', 'decline', { reason: 'No reply after final reminder' }], ['act', 'rec_sent'], ['act', 'rec_part']] } },
   { n: 221, pol: 20, ch: 'E-mail', rep: '2026/44870', d: '2026-12-21', t: '14:15', city: 'Al Khor', street: 'Al Khor Coastal Road', st: 'Al Khor Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Main road', '458812', ''],
-    desc: 'Vehicle 458812 lost control and hit a road barrier.', parties: [ODP('At fault', 'No', { damages: 'Front bumper, radiator, right headlight' })], ops: { 0: [['to', 'repair'], ['act', 'lpo_rej'], ['to', 'est']] } },
+    desc: 'Vehicle 458812 lost control and hit a road barrier.', parties: [ODP('At fault', 'No', { damages: 'Front bumper, radiator, right headlight' })], ops: { 0: [['to', 'lpo'], ['act', 'lpo_rej'], ['to', 'est']] } },
   { n: 222, pol: 21, ch: 'WhatsApp Business', rep: '2026/44415', d: '2026-11-20', t: '19:30', city: 'Al Rayyan', street: 'Mall of Qatar car park', st: 'Al Rayyan Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Parking area', '902233', ''],
     desc: 'Vehicle 902233 hit a parking barrier while leaving the car park.', parties: [ODP('At fault', 'No', { damages: 'Front bumper and bonnet' })],
     ops: { 0: [['end'], ['mod', 'reopen', { how: 'Another garage — new child claim', extra: 4000, reason: 'Paint defect found after delivery; the customer refuses the same garage' }]], 1: [['to', 'insp']] } },
   { n: 223, pol: 22, ch: 'Phone call', rep: '2026/44880', d: '2026-12-22', t: '07:50', city: 'Doha', street: 'Al Shamal Road', st: 'Al Duhail Police Station', acc: ['Vehicle collision', 'Lane change', 'Clear', 'Highway', '612900', 'Improper lane change'],
-    desc: 'Vehicle 612900 changed lane into vehicle 733019. A passenger in vehicle 733019 was hurt.', parties: [ODP('At fault', 'No'), TPP('Not at fault', 'Saeed Al Hajri', '733019', 'Nissan', 'Patrol', 'Qatar Insurance Company (QIC)')],
-    ops: { 0: [['to', 'repair'], ['n', 2]], 1: [['to', 'dcFinal'], ['act', 'dc_sup']] }, cops: [['add', { ptype: 'Bodily injury', name: 'Ramesh Kumar', role: 'TP passenger', isev: 'Moderate', src: 'Police report reused on another channel' }]] },
+    desc: 'Vehicle 612900 changed lane into vehicle 733019, which was pushed into vehicle 655210. A passenger in vehicle 733019 was hurt.', parties: [ODP('At fault', 'No'), TPP('Not at fault', 'Saeed Al Hajri', '733019', 'Nissan', 'Patrol', 'Qatar Insurance Company (QIC)'), TPP('Not at fault', 'Fahad Al Mannai', '655210', 'Toyota', 'Land Cruiser', 'Doha Insurance Group')],
+    ops: { 0: [['to', 'repair'], ['n', 2]], 1: [['to', 'lpo'], ['act', 'lpo_mail'], ['act', 'dc_sup']], 2: [['set', 'route', 'C3'], ['to', 'repair'], ['n', 1]] }, cops: [['add', { ptype: 'Bodily injury', name: 'Ramesh Kumar', role: 'TP passenger', isev: 'Moderate', src: 'Police report reused on another channel' }]] },
   { n: 224, pol: 23, ch: 'Walk-in', rep: '2026/44890', d: '2026-12-23', t: '16:20', city: 'Al Wakrah', street: 'Al Wakrah Main Road', st: 'Al Wakrah Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Rain', 'Main road', '377410', ''],
     desc: 'Vehicle 377410 skidded in the rain and hit a kerb and a sign post.', parties: [ODP('At fault', 'No', { damages: 'Front left wheel, bumper and wing' })], ops: { 0: [['to', 'survey'], ['set', 'decision', 'Cash settlement'], ['n', 1], ['n', 2]] } },
   { n: 225, pol: 24, ch: 'E-mail', rep: '2026/44900', d: '2026-11-24', t: '11:05', city: 'Umm Salal', street: 'Umm Salal Main Road', st: 'Umm Salal Police Station', acc: ['Skid / run off the road', 'Wet or sandy road', 'Rain', 'Main road', '556677', ''],
@@ -1821,9 +2057,143 @@ function stepPill(k, v) {
 }
 function heroHtml(C) {
   const f = C.f, st = parentStatus(C), tot = C.posted ? sumK(C, k => k.reserve) : C.kids.reduce((a, k) => a + bandOf(k.sev)[1], 0);
-  return `<div class="hero">${CAR_SVG}<div><div class="hn">${C.no} ${tagH(st)}</div><div class="hm">${esc(f.pol.name)} · ${esc(f.pol.make + ' ' + f.pol.model + ' ' + f.pol.year)} · ${esc(f.pol.plate)} · ${esc(f.pol.number)}</div><div class="hm">${C.fnol} · Police report ${esc(f.rep.number)} · Loss ${f.inc.date ? fmtD(f.inc.date) : '—'}</div></div>
-    <div class="hs"><div><span>Reserve</span><b>${Q(tot)}</b></div><div><span>Paid</span><b>${Q(sumK(C, k => k.paid))}</b></div><div><span>Recovered</span><b>${Q(recGot(C))}</b></div></div></div>`;
+  const menu = `<details class="more"><summary class="hb" title="More actions">•••</summary><div class="menu">${C.posted ? '<button data-cmod="add">Add party</button>' : ''}<button class="dng" data-toast="Exception close is not part of this prototype.">Exception close</button></div></details>`;
+  return `<div class="hero"><div class="hl"><div class="hc"><span class="link" data-nav="claimq">Claims</span> › Claim</div><div class="hn">${C.no} ${tagH(st)}</div><div class="hm">${esc(f.pol.name)} · ${esc(f.pol.make + ' ' + f.pol.model + ' ' + f.pol.year)} · ${esc(f.pol.plate)} · Loss ${f.inc.date ? fmtD(f.inc.date) : '—'}</div></div>
+    <div class="hs"><div><span>Reserve</span><b>${Q(tot)}</b></div><div><span>Paid</span><b>${Q(sumK(C, k => k.paid))}</b></div><div><span>Recovered</span><b>${Q(recGot(C))}</b></div></div><div class="ha"><button class="hb" data-cmod="details">Claim details</button>${menu}</div></div>`;
 }
+// ───────────────────────────── portal updates: external parties act on their own portal; the prototype simulates them at the top
+const INTERNAL = [ROLE.CH, ROLE.CC, ROLE.HoC, ROLE.Committee, 'Claims Manager'];
+const PORTAL = { Garage: 'Garage portal', Surveyor: 'Surveyor portal', 'Surveyor Manager': 'Surveyor portal', 'TP insurer': 'TPI e-mail', Customer: 'Customer payment link', Claimant: 'Claimant', 'KYC & AML team': 'KYC & AML', Finance: 'Finance' };
+function splitActs(h) {
+  const ext = [], int = [];
+  (h.match(/<span class="ra">[\s\S]*?<\/button><\/span>/g) || []).forEach(p => { const r = (p.match(/<span class="role">([^<]+)<\/span>/) || [])[1] || ''; (INTERNAL.includes(r) ? int : ext).push([r, p]); });
+  return { ext, int };
+}
+const portals = ext => [...new Set(ext.map(([r]) => PORTAL[r] || r))];
+function simBar(C, k) {
+  if (!C.posted || !k || k.closed || !curStep(k)) return '';
+  const { ext } = splitActs(STEP[curStep(k)].acts(k)); if (!ext.length) return '';
+  const g = portals(ext).map(p => `<span class="sg"><span class="sp">${esc(p)}</span>${ext.filter(([r]) => (PORTAL[r] || r) === p).map(([, h]) => h.replace(/<span class="role">[^<]*<\/span>/, '').replace(/^<span class="ra">|<\/span>$/g, '').replace(/>Simulate: (.)/, (m, c) => '>' + c.toUpperCase())).join('')}</span>`).join('');
+  return `<div class="simbar"><span class="sl">Portal simulation</span><span class="sk">-${k.id.slice(-2)} · ${esc(stT(curStep(k), k))}</span>${g}</div>`;
+}
+// ───────────────────────────── allocation / inspection / estimate — live journey layout (numbered section cards)
+const NSEC = (n, title, body, right = '') => `<div class="card nsec"><div class="nh"><span class="nn">${n}</span><b>${title}</b>${right ? `<span class="nr">${right}</span>` : ''}</div>${body}</div>`;
+const CELLS = rows => `<div class="cells">${rows.filter(Boolean).map(([a, b, note]) => `<div><span>${esc(a)}</span><b>${b}</b>${note ? `<i>${esc(note)}</i>` : ''}</div>`).join('')}</div>`;
+const kvz = rows => kv4(rows.filter(Boolean).map(([a, b]) => [a, b == null || b === '' ? '—' : b]));
+const capF = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : s;
+const tlE = (k, t) => k.tl.filter(e => e.t === t).pop();
+const vehOf = k => { const f = CF(); return k.kind === 'TPV' ? { name: [k.p.make, k.p.model, k.p.year].filter(Boolean).join(' '), plate: k.p.plate || '—', chassis: 'JN1' + (k.p.make || 'TP').slice(0, 2).toUpperCase() + (k.p.plate || '000000') + 'QA4', engine: 'ENG-' + (k.p.plate || '000000'), owner: k.party, qid: k.p.qid || k.p.ownerQid || '' } : { name: [f.pol.make, f.pol.model, f.pol.year].join(' '), plate: f.pol.plate, chassis: f.pol.chassis, engine: f.pol.engine, owner: f.pol.name, qid: f.pol.qid }; };
+// photo tiles — data-ev = label|style|text|by|time ; a lightbox walks the tiles of the same .evset
+const CARX = { f: '', r: 'transform:scaleX(-1)', l: 'transform:translateX(-6%)', rs: 'transform:scaleX(-1) translateX(-6%)', fl: 'transform:scale(1.5) translate(12%,4%)', fr: 'transform:scaleX(-1) scale(1.5) translate(12%,4%)', rl: 'transform:scale(1.5) translate(-14%,4%)', rr: 'transform:scaleX(-1) scale(1.5) translate(-14%,4%)', dmg: 'transform:scale(2.3) translate(-10%,6%)' };
+const evThumb = (st, tx) => st === 'vid' ? '<span class="vplay">▶</span>' : st === 'odo' ? `<span class="odo">${esc(tx || '58,452 km')}</span>` : st === 'plate' ? `<span class="plt">قطر ${esc(tx)}</span>` : st === 'vin' ? `<span class="odo">${esc(tx)}</span>` : CAR_SVG.replace('class="car"', `class="car" style="${CARX[st] || ''}"`);
+const evData = (l, st, tx, by, w) => [l, st, tx || '', by, w].map(x => String(x).replace(/\|/g, '/')).join('|');
+function shot(id, l, st, tx, by, w, flag) {
+  const dv = esc(evData(l, st, tx, by, w));
+  return `<div class="ph"><button class="ev ${st}" data-ev="${dv}">${evThumb(st, tx)}</button><div class="pm">${id} · ${esc(w)}</div><div class="pl">${esc(l)}</div>${flag || ''}<button class="btn sm xp" data-ev="${dv}">Expand</button></div>`;
+}
+function evidenceSec(k, n, by, w, pre) {
+  const v = vehOf(k), dm = (k.p.damages || 'Damage area').split(/,\s*|\s+and\s+/).filter(Boolean).slice(0, 4).map(capF);
+  const G = [['Full vehicle views', [['Front view', 'f'], ['Rear view', 'r'], ['Left side', 'l'], ['Right side', 'rs']]], ['Corner angles', [['Front-left', 'fl'], ['Front-right', 'fr'], ['Rear-left', 'rl'], ['Rear-right', 'rr']]], ['Identity checks', [['Number plate', 'plate', v.plate], ['Chassis number', 'vin', v.chassis], ['Odometer', 'odo', '58,452 km']]], ['Declared damage areas', dm.map(x => [x, 'dmg'])]];
+  let i = 0; const ok = '<div class="pok">✓ Matches the policy</div>';
+  const photos = G.map(([h, arr]) => `<div class="pg"><div class="pgh">${h}<span class="tag n">Mandatory</span></div><div class="pgrid">${arr.map(([l, st, tx]) => shot(pre + '-' + String(++i).padStart(3, '0'), l, st, tx, by, w, st === 'plate' || st === 'vin' ? ok : '')).join('')}</div></div>`).join('');
+  const vid = `<div class="vrow"><button class="ev vid big" data-ev="${esc(evData('Walk-around video · 0:48', 'vid', '', by, w))}">${evThumb('vid')}<span class="evl">Walk-around · 0:48</span></button><div><b>Walk-around video</b><span>${esc(w)}</span></div></div>`;
+  return NSEC(n, 'Evidence', `<div class="evset"><details class="fold2" open><summary>Videos <span>1</span></summary>${vid}</details><details class="fold2" open><summary>Photos <span>${i}</span></summary>${photos}</details></div>`, 'Submitted by ' + esc(by));
+}
+function evGallery(k, by, w) { // compact strip for later steps
+  const tiles = [['Walk-around video', 'vid'], ['Front view', 'f'], ['Rear view', 'r'], ['Left side', 'l'], ['Right side', 'rs'], ['Damage close-up', 'dmg']];
+  return `<div class="evg sm evset"><div class="evh"><b>Inspection evidence</b><span>photos and video · ${esc(by)}${w ? ' · ' + esc(w) : ''}</span></div><div class="evt">${tiles.map(([l, st]) => `<button class="ev ${st}" data-ev="${esc(evData(l, st, '', by, w))}">${evThumb(st)}<span class="evl">${esc(l)}</span></button>`).join('')}</div></div>`;
+}
+document.addEventListener('click', e => {
+  document.querySelectorAll('details.more[open]').forEach(d => { if (!d.contains(e.target) || e.target.closest('.menu button')) d.open = false; });
+  const t = e.target.closest('[data-ev],[data-evx],[data-evn],[data-evk],[data-tlp]'); if (!t || t.dataset.evk != null) return;
+  const box = document.getElementById('evbox') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'evbox' }));
+  if (t.dataset.evx != null) { box.innerHTML = ''; return; }
+  if (t.dataset.tlp != null) { box.innerHTML = `<div class="evov" data-evx="1"><div class="evbig tlpv" data-evk="1">${tlPreview(curKid())}<div class="evcap"><span class="evnav"><button class="btn sm" data-toast="Printed.">Print</button><button class="btn sm pri" data-evx="1">Close</button></span></div></div></div>`; return; }
+  if (t.dataset.ev) { const set = t.closest('.evset'); box._list = set ? [...new Set([...set.querySelectorAll('[data-ev]')].map(b => b.dataset.ev))] : [t.dataset.ev]; box._i = box._list.indexOf(t.dataset.ev); }
+  if (t.dataset.evn) box._i = (box._i + +t.dataset.evn + box._list.length) % box._list.length;
+  const [l, st, tx, by, w] = box._list[box._i].split('|');
+  box.innerHTML = `<div class="evov" data-evx="1"><div class="evbig" data-evk="1"><div class="evimg ${st}">${evThumb(st, tx)}</div><div class="evcap"><b>${esc(l)}</b><span>${esc(by)} · geo-tagged, Doha${w ? ' · ' + esc(w) : ''} · ${box._i + 1} of ${box._list.length}</span><span class="evnav"><button class="btn sm" data-evn="-1">‹</button><button class="btn sm" data-evn="1">›</button><button class="btn sm" data-evx="1">Close</button></span></div></div></div>`;
+});
+// ── allocation
+function letterNote(k) { const tp = k.kind === 'TPV', eo = k.route === 'E' || k.path === 'cash'; return eo ? 'Images and estimate only — no repair' : tp ? 'TP owner — no excess, no 20% of parts' : ['B1', 'B2'].includes(k.sc) ? 'Recovery claim — no excess' : 'Excess ' + Q(excess(k)) + ' collected at delivery'; }
+function tlPreview(k) {
+  const d = k.data, f = CF(), v = vehOf(k);
+  return `<div class="tlsheet"><div class="tlh"><b>Al Koot Insurance &amp; Reinsurance</b><span>Transfer letter ${esc(d.tlNo || '(draft)')}</span></div><p>To: <b>${esc(d.garage || '—')}</b>${d.spoc ? ' · ' + esc(d.spoc) : ''}</p><p>Please receive the vehicle below and carry out the inspection and estimate for claim <b>${S.claim.no}</b>. Do not start repairs until the LPO is issued.</p>${kv4([['Policy no.', f.pol.number], ['Vehicle / reg', esc(v.name + ' · ' + v.plate)], ['Chassis', esc(v.chassis)], ['Authorised date', d.authDate ? fmtD(d.authDate) : '—'], ['Issue date', fmtD(d.tlIssue || isoPlus(0))], ['Valid until', fmtD(d.tlValid || isoPlus(30))]])}<p class="tln">${esc(letterNote(k))}${d.instr ? ' · ' + esc(d.instr) : ''}</p><p class="tln">Garage copy — the insured's name is masked.</p></div>`;
+}
+function survSec(k, dn, entry, n) {
+  const d = k.data, e = tlE(k, entry), so = svOnly(k) || k.kind === 'TPV' && k.route === 'C1';
+  if (d.scat == null) d.scat = k.kind === 'TPV' ? 'Third-party vehicle' : 'Own damage';
+  if (!dn) return NSEC(n, 'Surveyor', `<div class="grid3">${cSel(k, 'surveyor', 'Surveyor', SURVEYORS, { req: 1, def: SURVEYORS[0] })}${cSel(k, 'sassign', 'Survey assignment', ['Manual', 'Auto — next available'], { def: 'Manual' })}${cSel(k, 'stype', 'Survey type', so ? ['Physical', 'Virtual'] : ['Physical', 'Virtual', 'Self-assessment'], { def: 'Physical' })}</div><div class="grid3" style="margin-top:12px">${cSel(k, 'scat', 'Survey category', ['Own damage', 'Third-party vehicle'], {})}${cIn(k, 'snotes', 'Allocation notes', 'text', { full: 1 })}</div>`);
+  return NSEC(n, 'Surveyor', kvz([['Surveyor', esc(d.surveyor)], ['Survey assignment', esc(d.sassign || 'Manual')], ['Survey category', esc(d.scat)], ['Survey type', esc(d.stype)], ['Assigned on', e ? e.w : ''], ['Allocation notes', esc(d.snotes || '')]]));
+}
+STEP.alloc.body = (k, dn) => {
+  const d = k.data, f = CF(), v = vehOf(k), tl = tlCand(k);
+  if (tl && d.tlGar == null) d.tlGar = 'garage';
+  const skip = tl && d.tlGar === 'skip' || (d.sent && !d.garage);
+  const e = tlE(k, 'Request and transfer letter sent') || tlE(k, 'Surveyor allocated for the total loss report'), acc = tlE(k, 'Garage accepted the job');
+  if (d.tlIssue == null) { d.tlIssue = isoPlus(0); d.tlValid = isoPlus(30); }
+  let s1 = tl ? `<div class="banner a" style="margin:0 0 12px"><div><b>Total loss reported at FNOL</b><p>${esc(k.p.damages || '')}</p></div></div>` : '';
+  if (!d.sent) s1 += (tl ? `<div class="fld"><label>Garage confirmation <i>*</i></label>${radios(k, 'tlGar', [['garage', 'Send to a garage for final confirmation'], ['skip', 'Skip the garage — surveyor only']])}</div>` : '')
+    + (skip ? '' : `<div class="grid3"${tl ? ' style="margin-top:12px"' : ''}>${cSel(k, 'garage', 'Garage', OPT.garage, { req: 1, def: k.p.garage || OPT.garage[0] })}</div>`) + (d.rej ? `<div class="note">${esc(d.rej)}</div>` : '');
+  else s1 += skip ? kvz([['Garage', 'Skipped — total loss'], ['Decided by', 'Claims Handler'], ['Decided on', e ? e.w : '']]) : kvz([['Garage', esc(d.garage)], ['Allocated on', e ? e.w : ''], ['Allocated by', 'Claims Handler'], ['Garage response', acc ? 'Accepted · ' + acc.w : 'Awaiting acceptance']]);
+  if (skip) return NSEC(1, 'Select garage', s1) + survSec(k, d.sent, 'Surveyor allocated for the total loss report', 2);
+  const cells = CELLS([['Claim reference', S.claim.no], [k.kind === 'TPV' ? 'At-fault policy no.' : 'Policy no.', esc(f.pol.number)], ['Authorised garage', esc(d.garage || '—')], ['Issue date', fmtD(d.tlIssue)], [k.kind === 'TPV' ? 'TP owner' : 'Insured name', esc(v.owner), 'Customer copy only — masked on the garage copy'], ['Vehicle / reg', esc(v.name + ' ' + v.plate)], ['Chassis (read-only)', esc(v.chassis)], ['Valid until', fmtD(d.tlValid)]]);
+  const form = !d.sent ? `<div class="grid3" style="margin-top:14px">${cIn(k, 'authDate', 'Authorised date', 'date', { req: 1, def: isoPlus(0) })}${cIn(k, 'spoc', 'Garage SPOC', 'text', { def: 'Service desk (e-mail)' })}</div><div class="grid3" style="margin-top:12px">${cIn(k, 'instr', 'Special instructions to garage', 'text', { full: 1, def: '' })}</div><div class="brow"><button class="btn sm" data-tlp="1">Preview &amp; generate</button><button class="btn sm" data-toast="Transfer letter saved as a draft.">Save to draft</button></div>`
+    : kvz([['Transfer letter', esc(d.tlNo)], ['Authorised date', d.authDate ? fmtD(d.authDate) : fmtD(d.tlIssue)], ['Garage SPOC', esc(d.spoc || '')], ['Special instructions', esc(d.instr || '')]]) + `<div class="brow"><button class="btn sm" data-tlp="1">View letter</button></div>`;
+  const tags = `<span class="tag b">Drafted against ${esc(d.garage || 'the garage')}</span><span class="tag n">${esc(letterNote(k))}</span>`;
+  return NSEC(1, 'Select garage', s1) + NSEC(2, 'Transfer letter', `<div class="nsub">The garage does not start repairs without it. It goes out with the allocation request and to the customer.</div>` + cells + form, tags) + survSec(k, d.sent, 'Request and transfer letter sent', 3);
+};
+STEP.survAlloc.body = (k, dn) => survSec(k, dn, 'Surveyor allocated', 1) + (dn ? '' : '<div class="note" style="margin:-4px 0 12px">Surveyor only — no garage. The TPI\'s repair is not tracked.</div>');
+// ── inspection
+function docsSec(k, n) {
+  const f = CF(), v = vehOf(k), rows = [['Police report', f.rep.file || 'police_report.pdf'], ['Driving licence', 'driving_licence_' + (v.qid || v.plate) + '.pdf'], ['National ID (QID)', 'qid_' + (v.qid || v.plate) + '.pdf']];
+  return NSEC(n, 'Documents', rows.map(([l, fn]) => `<div class="dline"><label>${l}</label><div><span>${esc(fn)}</span><button class="btn sm" data-toast="Opens ${esc(fn)}">View file</button></div></div>`).join(''));
+}
+STEP.insp.body = (k, dn) => {
+  const d = k.data, v = vehOf(k), f = CF();
+  if (!dn) return NSEC(1, 'Inspection details', `<div class="evempty"><b>Not received yet</b><span>Inspection details, photos, the walk-around video and documents arrive from the Garage portal.</span></div>` + (d.vnr ? `<div class="note">${esc(d.vnr)}</div>` : ''));
+  const e = tlE(k, 'Inspection submitted'), w = e ? e.w : '', g = d.garage || 'Garage';
+  const drv = /Major|Total/.test(k.sev || '') ? 'Not drivable — towed' : 'Drivable';
+  return NSEC(1, 'Inspection details', CELLS([['Accident type', esc(f.acc.accType || '—')], ['Damage areas', esc(k.p.damages || '—')], ['Drivability', drv], ['Pre-existing damage', 'None noted'], ['Registration plate', esc(v.plate)], ['Chassis number', esc(v.chassis)], ['Engine number', esc(v.engine)], ['Odometer at receipt', '58,452 km']]) + `<div class="inote"><b>Inspection notes</b><p>Damage matches the police report and the declared areas.</p><span>${esc(g)} · ${w}</span></div>`)
+    + evidenceSec(k, 2, g, w, 'GP') + docsSec(k, 3);
+};
+// ── estimate
+function estItems(k, est) {
+  const [pp, lb, pc] = lines(est).map(x => x[1]), nm = (k.p.damages || 'Front bumper').split(/,\s*|\s+and\s+/).filter(Boolean).slice(0, 4).map(capF);
+  const wt = [[1], [.6, .4], [.45, .3, .25], [.35, .25, .22, .18]][nm.length - 1]; let left = pp;
+  const parts = nm.map((n, i) => { const net = i === nm.length - 1 ? left : r10(pp * wt[i]); left -= net; const rep = i === 0 && /Major|Total/.test(k.sev || '') || i === 1 && nm.length > 2; return { n, cat: 'Parts', sev: rep ? 'Severe' : 'Moderate', prop: rep ? 'Replace' : 'Repair', q: 1, u: net, net }; });
+  const hrs = Math.max(1, Math.round(lb / 150));
+  return { parts, labour: [{ n: 'Body and fitting labour', cat: 'Labour charges', sev: '', prop: hrs + ' hours', q: hrs, u: lb / hrs, net: lb }], paint: [{ n: 'Paint and consumables', cat: 'Paint & consumables', sev: '', prop: 'As per paint chart', q: 1, u: pc, net: pc }], pp, lb, pc };
+}
+const itemCard = x => `<div class="itm"><div class="ih"><span class="iic">▣</span><div><b>${esc(x.n)}</b><span>${esc(x.cat)}</span></div></div><div class="ik">${x.sev ? `<span>Damage severity: <b>${esc(x.sev)}</b></span>` : ''}<span>Garage proposal: <b>${esc(x.prop)}</b></span></div>${KV([['Quantity', String(x.q)], ['Unit price', Q(x.u)], ['Net price', '<b>' + Q(x.net) + '</b>']])}</div>`;
+STEP.est.body = (k, dn) => {
+  const d = k.data;
+  if (!d.est) return NSEC(1, 'Repair estimate', '<div class="evempty"><b>Not received yet</b><span>The estimate arrives from the Garage portal. The Claims Handler only views it.</span></div>');
+  const it = estItems(k, d.est), e = tlE(k, 'Estimate submitted'), w = e ? e.w : '', rp = it.parts.filter(x => x.prop === 'Repair').length;
+  const sec = (n, h, arr, open) => `<details class="card esec"${open ? ' open' : ''}><summary><span class="nn">${n}</span><b>${h}</b><span class="ic">${arr.length} item${arr.length === 1 ? '' : 's'}</span></summary>${arr.map(itemCard).join('')}</details>`;
+  const res = k.reserve, diff = d.est - res, si = CF().pol.si || 0;
+  const left = `<div class="card ehd"><div><span>Submitted ${esc(w)}</span><b>${esc(d.garage || 'Garage')}</b></div><div class="ecn"><div><b>${it.parts.length}</b><span>Damage parts</span></div><div><b class="o">${rp}</b><span>Parts to repair</span></div><div><b class="r">${it.parts.length - rp}</b><span>Parts to replace</span></div></div></div>`
+    + sec(1, 'Parts', it.parts, 1) + sec(2, 'Labour charges', it.labour, 1) + sec(3, 'Paint & consumables', it.paint, 0) + sec(4, 'Others', [], 0);
+  const right = `<div class="card">${KV([['Total parts', Q(it.pp)], ['Total labour', Q(it.lb)], ['Total paint & consumables', Q(it.pc)], ['Others', '—'], ['Subtotal', Q(d.est)], ['Discount', Q(0)]])}<div class="netp"><b>Net payable</b><b>${Q(d.est)}</b></div><button class="btn sm wide" data-toast="Opens the garage quotation PDF.">View quotation</button></div>
+    <div class="card"><div class="rlbl" style="display:flex">Against the reserve <span class="tag ${diff > 0 ? 'a' : 'g'}" style="margin-left:auto">${diff > 0 ? 'Above reserve' : 'Within reserve'}</span></div>${KV([['Estimate', Q(d.est)], ['Reserve in force', Q(res)], ['Difference', `<b style="color:${diff > 0 ? '#b45309' : '#15803d'}">${diff > 0 ? '+' : '−'}${Q(Math.abs(diff))} · ${Math.round(Math.abs(diff) / res * 100)}%</b>`], si ? ['Share of sum insured', (d.est / si * 100).toFixed(1) + '% of ' + Q(si)] : null])}</div>
+    <div class="card"><div class="rlbl">Estimate revisions (1)</div><div class="rev"><b>Revision 1</b><span class="tag b">Current</span><div class="help">${esc(w)}</div></div></div>`;
+  return `<div class="estg"><div>${left}</div><div>${right}</div></div>`;
+};
+// survey steps that the surveyor does without a garage show the same evidence section
+ACT.ev_up = k => { k.data.ev = stamp(0); T(k, 'Photos and videos received', 'Photos and walk-around video · geo-tagged', 'Surveyor'); };
+(() => {
+  const d1 = STEP.dcSurvey, a1 = d1.acts, b1 = d1.body;
+  d1.acts = k => !k.data.ev && !(k.data.dst || 0) ? RA('Surveyor', 'Simulate: photos and videos uploaded', 'ev_up') : a1(k);
+  d1.body = (k, dn) => { const ok = dn || k.data.ev || (k.data.dst || 0) > 0, e = tlE(k, 'Photos and videos received') || tlE(k, 'Surveyor allocated');
+    return (ok ? evidenceSec(k, 1, k.data.surveyor || 'Surveyor portal', e ? e.w : '', 'SP') : NSEC(1, 'Evidence', '<div class="evempty"><b>Not received yet</b><span>Photos and the walk-around video arrive from the Surveyor portal.</span></div>')) + NSEC(2, 'Survey report &amp; LPO to the TPI', b1(k, dn)); };
+  const s = STEP.survey, a2 = s.acts, b2 = s.body;
+  s.acts = k => svOnly(k) && !k.data.ev && !(k.data.lst || 0) ? RA('Surveyor', 'Simulate: photos and videos uploaded', 'ev_up') : a2(k);
+  const fold = (k, h) => h.replace(/<div class="sub">Total loss calculation<\/div>(<div class="kv">[\s\S]*?<\/div>)/, (m, kv) => `<details class="fold"${k.data.decision === 'Total loss' ? ' open' : ''}><summary>Total loss calculation</summary>${kv}</details>`);
+  s.body = (k, dn) => { if (svOnly(k)) { const ok = dn || k.data.ev || (k.data.lst || 0) > 0, e = tlE(k, 'Photos and videos received');
+      return (ok ? evidenceSec(k, 1, k.data.surveyor || 'Surveyor portal', e ? e.w : '', 'SP') : NSEC(1, 'Evidence', '<div class="evempty"><b>Not received yet</b><span>Photos and the walk-around video arrive from the Surveyor portal.</span></div>')) + (ok ? NSEC(2, 'Total loss survey', b2(k, dn)) : ''); }
+    const e = tlE(k, 'Inspection submitted'); return evGallery(k, k.data.garage || 'Garage', e ? e.w : '') + fold(k, b2(k, dn)); };
+})();
+
 function kidChips(C) {
   return `<div class="kchips">${C.kids.map(x => { const t = !C.posted ? (C.hv ? ['HoC approval', 'a'] : ['Reserve pending', 'a']) : x.closed ? [x.movedTo ? 'Reopened as -' + x.movedTo.slice(-2) : x.path === 'norep' ? (ownVeh(x) ? 'Not repaired' : 'Not paid') : 'Closed', x.path === 'norep' ? 'r' : 'g'] : [stT(curStep(x), x), 'b'];
     return `<button class="kc${C.posted && C.sel === x.id ? ' on' : ''}" data-ctab="${x.id}"${C.posted ? '' : ' disabled title="Post the reserve first"'}><span class="kn">-${x.id.slice(-2)}</span><b>${esc(x.comp)}</b>${tagH(t)}</button>`; }).join('')}</div>`;
@@ -1835,7 +2205,7 @@ function midLinks(k) {
     b.push(['res:' + k.id, 'Revise reserve']);
     if (repairPath(k) && k.data.sent && !k.data.ecdSet) b.push(['realloc:' + k.id, 'Reallocate garage']);
     if (!legalYes(k)) b.push(['legal:' + k.id, 'Legal case flag', 'r']);
-  } else if (!k.movedTo && k.path !== 'norep' && !k.fixed) b.push(['reopen:' + k.id, 'Reopen — Head of Claims']);
+  }
   return b.length ? `<div class="lnks">${b.map(([m, l, c]) => `<button class="lk${c ? ' ' + c : ''}" data-cmod="${m}">${l}</button>`).join('')}</div>` : '';
 }
 function recMini(k) {
@@ -1849,12 +2219,9 @@ function legalMini(k) {
   if (!legalYes(k)) return ''; const L = k.legal;
   return `<div class="card"><div class="rlbl">Legal case</div><div style="margin:6px 0 4px">${tagH([L.v === LEGAL[1] ? 'Policy breach' : 'Legal case exists', 'r'])}</div>${KV([L.type ? ['Breach', esc(L.type)] : null, L.caseNo ? ['Case', esc(L.caseNo)] : null, L.from ? ['Applied from', esc(L.from.slice(-2) === k.id.slice(-2) ? L.from : '-' + L.from.slice(-2))] : null, ['Verdict', L.verdict ? esc(L.verdict) : 'Awaiting Legal']])}${L.verdict ? '' : `<div class="act2">${RM('CH', 'Record verdict', 'verdict:' + k.id)}</div>`}</div>`;
 }
-function railHtml(k) {
+function kidStrip(k) {
   const fl = flagsOf(k);
-  const last = k.tl.slice(-3).reverse();
-  return `<aside class="crail"><div class="card"><div class="rlbl">Child claim -${k.id.slice(-2)} · ${esc(k.party)}</div><div class="hi"><span class="rlbl" style="font-size:10.5px">Reserve · ${esc(bandOf(k.sev)[0])}</span><div class="big">${Q(k.reserve)}</div></div>${KV([['Paid', Q(k.paid)], ['Severity', esc(sevText(k))], ['Journey', esc(journey(k))]])}${fl.length ? `<div style="margin-top:10px">${fl.map(tagH).join(' ')}</div>` : ''}${midLinks(k)}</div>
-    ${legalMini(k)}${recMini(k)}
-    <div class="card"><div class="rlbl">Latest activity</div><ul class="tl mini">${last.map(e => `<li><span class="ok">✓</span><div><b>${esc(e.t)}</b><div class="help">${e.w}</div></div></li>`).join('')}</ul><button class="linkb" data-ktab="tl">Full timeline →</button></div></aside>`;
+  return `<div class="kstrip"><div class="ks"><span>Reserve</span><b>${Q(k.reserve)}</b></div><div class="ks"><span>Paid</span><b>${Q(k.paid)}</b></div><div class="ks"><span>Severity</span><b>${esc(sevText(k))}</b></div><div class="ks jn"><span>Journey</span><b>${esc(journey(k))}</b></div>${fl.length ? `<div class="kf">${fl.map(tagH).join('')}</div>` : ''}${midLinks(k)}</div>`;
 }
 function legalCard(k) {
   if (!legalYes(k)) return ''; const L = k.legal;
@@ -1866,23 +2233,52 @@ function kidSummary(k) {
     + legalCard(k) + (k.recs.length || k.dc ? `<div class="card"><div class="cap">Recovery</div>${recTable(k.recs.concat(k.dc ? [dcRow(k)] : []))}</div>` : '')
     + `<div class="card"><div class="cap">Reserve change log</div>${logTable(k.log, false)}</div>`;
 }
+function abarHtml(sp) {
+  const one = !sp.ext.length && new Set(sp.int.map(x => x[0])).size === 1, lbl = sp.ext.length ? '<span class="pulse"></span>Waiting for ' + esc(portals(sp.ext).join(' or ')) : 'Next action' + (one ? ' · <b>' + esc(sp.int[0][0]) + '</b>' : '');
+  return `<div class="act2 abar"><span class="al">${lbl}</span>${sp.int.map(x => one ? x[1].replace(/<span class="role">[^<]*<\/span>/, '') : x[1]).join('')}</div>`;
+}
 function kidView(k, v) {
-  const C = S.claim, tab = C.ktab || 'step', dn = k.done.includes(v), S1 = STEP[v];
-  const tabs = `<div class="ktabs">${[['step', stT(v, k)], ['sum', 'Child claim summary'], ['tl', 'Timeline']].map(([t, l]) => `<button class="${tab === t ? 'on' : ''}" data-ktab="${t}">${esc(l)}</button>`).join('')}</div>`;
-  let main;
-  if (tab === 'sum') main = kidSummary(k);
-  else if (tab === 'tl') main = `<div class="card"><div class="cap">Timeline · ${k.id}</div>${tlList(k.tl)}</div>`;
-  else {
-    const showActs = !dn && v === curStep(k) && !k.closed;
-    main = `<div class="card"><div class="sch"><div><div class="st">${stT(v, k)}</div><div class="ss2">${dn ? esc(doneText(k, v)) : esc(journey(k))}</div></div>${tagH(stepPill(k, v))}</div>${S1.body(k, dn)}</div>` + (showActs ? `<div class="act2 abar"><span class="al">Next action</span>${S1.acts(k)}</div>` : '<div class="spacer"></div>');
-  }
-  return tabs + `<div class="cwg"><div class="mainc">${main}</div>${railHtml(k)}</div>`;
+  const dn = k.done.includes(v), S1 = STEP[v], body = S1.body(k, dn), wide = /^<div class="(card nsec|card bnr|card stc|estg)/.test(body);
+  const showActs = !dn && v === curStep(k) && !k.closed, sp = showActs ? splitActs(S1.acts(k)) : { ext: [], int: [] };
+  const bar = !showActs ? '<div class="spacer"></div>' : sp.int.length ? abarHtml(sp) : `<div class="abar wt"><span class="pulse"></span><b>Waiting for ${esc(portals(sp.ext).join(' or '))}</b><span>Updates here automatically</span></div>`;
+  const head = `<div class="sch"><div><div class="st">${stT(v, k)}</div><div class="ss2">${dn ? esc(doneText(k, v)) : esc(journey(k))}</div></div>${tagH(stepPill(k, v))}</div>`;
+  const rec = recMini(k);
+  return kidStrip(k) + legalMini(k) + (wide ? `<div class="shead">${head}</div>${body}` : `<div class="card">${head}${body}</div>`) + (rec ? rec.replace('<div class="card">', '<div class="card recc">') : '') + bar;
+}
+const IC = {
+  doc: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+  eye: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg>',
+  ok: '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 5 5 9-10"/></svg>',
+};
+const FPCT = { 'At fault': '100%', 'Not at fault': '0%', 'Shared fault': '50%' };
+const kvx = rows => KV(rows.filter(r => r && r[1] != null && r[1] !== '').map(([a, b]) => [a, esc(String(b))]));
+function fnolParty(p, i, C) {
+  const f = C.f, n = 'Party ' + (i + 1) + ' — ';
+  if (p.ptype === VD && odV(p)) return [n + 'Insured vehicle', [['At fault / not at fault', p.fault], ['Fault %', FPCT[p.fault]], ['Driver', p.driven === 'No' ? 'Not being driven' : p.dName || f.pol.name], ['Vehicle', [f.pol.make, f.pol.model, f.pol.year].join(' ')], ['Plate number', f.pol.plate + ' · ' + (f.pol.plateType || '')], ['Chassis number', f.pol.chassis], ['Insurance company', f.pol.insurer], ['Policy number', f.pol.number], ['Cover', f.pol.cover], ['Damage', p.damages], p.fire === 'Yes' ? ['Fire', 'Yes'] : null]];
+  if (p.ptype === VD) return [n + 'Third-party vehicle', [['At fault / not at fault', p.fault], ['Fault %', FPCT[p.fault]], ['Owner', p.owner], ['Driver', p.dName], ['Vehicle', [p.make, p.model, p.year].filter(Boolean).join(' ')], ['Plate number', p.plate], ['Insurance company', p.insurer || 'Uninsured'], ['Damage', p.damages]]];
+  if (p.ptype === BI) return [n + 'Injured person', [['Name', p.name], ['Role', p.role], ['QID', p.qid], ['Injury severity', p.sev], ['Hospital', p.hospital]]];
+  if (p.ptype === PD) return [n + 'Property owner', [['Owner type', p.ownerType], ['Owner', p.ownerName], ['Property', p.propType], ['Damage severity', p.pdSev], ['Location', p.location]]];
+  return [n + p.ptype, [['Event', evText(C)], ['Vehicle', [f.pol.make, f.pol.model, f.pol.plate].join(' ')], ['Keys available', p.keys], ['Vehicle recovered', p.recovered], ['Offender identified', p.offId], p.offName ? ['Offender', p.offName] : null, ['Total loss suspected', p.totalLoss], ['Recoverable', p.rec]]];
 }
 function fnolView(C) {
-  const f = C.f, od = f.parties.find(p => p.ptype === VD && odV(p)), inj = f.parties.filter(p => p.ptype === BI).length;
-  const sum = KV([['FNOL ID', C.fnol], ['Claim number', C.no], ['Policy ID', f.pol.number], ['Intimation channel', esc(f.channel)], ['Accident type', esc(f.acc.accType || '—')], ['Date of loss', f.inc.date ? fmtD(f.inc.date) : '—'], ['Current status', esc(parentStatus(C)[0])]]);
-  const snap = KV([['Location', esc([f.inc.street, f.inc.city].filter(Boolean).join(' / ') || '—')], ['Accident nature', esc(f.acc.nature || '—')], ['Insured fault', esc(od ? od.fault || '—' : '—')], ['Parties', String(f.parties.length)], ['Injuries', inj ? inj + ' reported' : 'None reported'], C.tag ? ['Catastrophe event', esc(C.tag)] : null]);
-  return `<div class="cwg"><div class="mainc"><div class="card"><div class="cap">FNOL summary</div><div class="two">${sum}${snap}</div></div><div class="card"><div class="cap">FNOL history</div>${tlList(C.tl)}</div></div><aside class="crail"><div class="card"><div class="rlbl">Incident</div><p style="margin:8px 0 0;font-size:12.5px;line-height:1.5">${esc(f.inc.desc || '—')}</p><button class="linkb" data-cmod="details">View claim details →</button></div></aside></div>`;
+  const f = C.f, od = f.parties.find(p => p.ptype === VD && odV(p)), tps = f.parties.filter(p => p.ptype === VD && !odV(p)), inj = f.parties.filter(p => p.ptype === BI).length;
+  const sum = kvx([['FNOL ID', C.fnol], ['Claim number', C.no], ['Policy ID', f.pol.number], ['Intimation channel', f.channel], ['Accident type', f.acc.accType || '—'], ['Date of loss', f.inc.date ? fmtD(f.inc.date) + (f.inc.time ? ', ' + f.inc.time : '') : '—'], ['Current status', parentStatus(C)[0]]]);
+  const verdict = od ? (FPCT[od.fault] || '—') + ' insured / ' + (tps.length ? ({ '100%': '0%', '0%': '100%', '50%': '50%' }[FPCT[od.fault]] || '—') + ' third party' : 'no third-party vehicle') : 'Not applicable';
+  const snap = kvx([['Vehicle', [f.pol.make, f.pol.model, f.pol.year].join(' ')], ['Customer', f.pol.name], ['Location', [f.inc.street, f.inc.city].filter(Boolean).join(' / ') || '—'], ['Accident nature', f.acc.nature || (C.tag ? C.tag.split(' · ')[1] : '—')], ['Fault assessment', verdict], ['Injuries', inj ? inj + ' reported' : 'None reported']]);
+  const tl = C.tl.filter(e => /^FNOL/.test(e.t)).slice().reverse().map(e => { const acc = /accepted/.test(e.t);
+    return `<li><span class="fi${acc ? ' g' : ''}">${acc ? IC.ok : IC.doc}</span><div class="fb"><div class="fr"><b>${esc(e.t)}</b><span class="w">${e.w}</span></div>${acc ? `<div class="fx">${C.no}</div>` : e.s ? `<div class="fs">${esc(e.s)}</div>` : ''}</div></li>`; }).join('');
+  const qid = f.pol.qid || '', docs = [[f.rep.file || 'police_report.pdf', 'Police report'], od && od.driven !== 'No' ? ['driving_licence_' + qid + '.pdf', 'Driving licence'] : null, ['qid_' + qid + '.pdf', 'Qatar ID (QID)']].filter(Boolean);
+  const dl = docs.map(([fn, l]) => `<div class="drow"><span class="di">${IC.doc}</span><div><b>${esc(fn)}</b><span>${esc(l)}</span></div><button class="ib" title="View" data-toast="Opens ${esc(fn)}">${IC.eye}</button><button class="ib" title="Download" data-toast="Downloads ${esc(fn)}">${IC.dl}</button></div>`).join('');
+  const s = f.sum || {}, rep = kvx([['Police report number', f.rep.number], ['Police station', s.station], ['Registered on', s.regDate ? fmtD(s.regDate) : ''], ['Report status', s.status], ['Charge', f.acc.charge], ['Total parties', f.parties.length]]);
+  const pc = f.parties.map((p, i) => { const [h, rows] = fnolParty(p, i, C); return `<div class="card"><div class="cap">${esc(h)}</div>${kvx(rows)}</div>`; }).join('');
+  const liab = od ? kvx([['Assessment verdict', verdict], ['At-fault vehicle', f.acc.atFaultPlate], ['Basis', 'Police report ' + f.rep.number + (f.acc.charge ? ' · ' + f.acc.charge : '')]]) : '';
+  return `<div class="fv"><div class="g2"><div class="card"><div class="cap">Claim summary</div>${sum}</div><div class="card"><div class="cap">Quick snapshot</div>${snap}</div></div>
+    <div class="card"><div class="cap">FNOL timeline</div><ul class="ftl">${tl}</ul></div>
+    <div class="card"><div class="cap">Documents (${docs.length})</div>${dl}</div>
+    <div class="sec">Parties involved</div>
+    <div class="card"><div class="cap">Police report summary <span class="tag b" style="margin-left:auto">From police report</span></div>${rep}${f.inc.desc ? `<p class="fdesc">${esc(f.inc.desc)}</p>` : ''}</div>
+    <div class="g2">${pc}</div>${liab ? `<div class="card"><div class="cap">Liability assessment summary</div>${liab}</div>` : ''}</div>`;
 }
 function reserveView(C) {
   const f = C.f;
@@ -1901,7 +2297,7 @@ function reserveView(C) {
   m += `<div class="card"><div class="cap">Parties and fault</div><table class="hist"><tr><th>Party</th><th>Name</th><th>Role</th><th style="text-align:right">Fault</th></tr>${fault}</table></div>`;
   const all = C.kids.flatMap(k => k.log.map(r => Object.assign({ id: '-' + k.id.slice(-2) + ' · ' + k.comp }, r))).sort((a, b) => a.q - b.q);
   m += `<details class="card"><summary>Reserve change log · ${all.length}</summary>${logTable(all, true)}</details>`;
-  const act = C.posted ? '<div class="spacer"></div>' : `<div class="act2 abar"><span class="al">Next action</span>${C.hv ? RA('HoC', 'Approve and post reserve', 'post_hv') : RA('CH', 'Post reserve for all child claims', 'post')}</div>`;
+  const act = C.posted ? '<div class="spacer"></div>' : abarHtml(splitActs(C.hv ? RA('HoC', 'Approve and post reserve', 'post_hv') : RA('CH', 'Post reserve for all child claims', 'post')));
   const paid = sumK(C, k => k.paid), got = recGot(C), rr = C.kids.flatMap(k => k.recs).filter(r => r.dn), out = rr.filter(openRec).reduce((a, r) => a + r.amt - r.recvd, 0);
   const rail = `<aside class="crail"><div class="card"><div class="rlbl">Total reserve</div><div class="big">${Q(tot)}</div><div class="rsub">${C.kids.length} child claim${C.kids.length > 1 ? 's' : ''}</div>${C.posted ? KV([['Paid', Q(paid)], ['Recovered', Q(got)], ['Recovery outstanding', Q(out)], ['Al Koot net payout', Q(paid - got)]]) : ''}${C.posted ? '<div class="lnks"><button class="lk" data-cmod="add">+ Add party</button><button class="lk" data-cmod="details:rec">Recovery</button><button class="lk" data-cmod="details:ri">Reinsurance</button></div>' : ''}</div></aside>`;
   return `<div class="cwg"><div class="mainc">${m}${act}</div>${rail}</div>`;
@@ -1912,8 +2308,7 @@ function renderClaim() {
   if (!['fnol', 'res'].includes(C.view) && (!C.posted || !stepsOf(k).includes(C.view))) C.view = C.posted ? (curStep(k) || 'close') : 'res';
   document.getElementById('steps').innerHTML = navHtml(C, k);
   sc.classList.add('cwm');
-  let h = `<div class="ctop"><div class="crumb"><span class="link" data-nav="claimq">Claims</span> › <b>${C.no}</b></div><div class="chd"><button class="btn sm" data-cmod="details">View claim details</button>${C.posted ? '<button class="btn sm" data-cmod="add">+ Add party</button>' : ''}<button class="btn sm dng" data-toast="Exception close is not part of this prototype.">Exception close</button></div></div>`;
-  h += heroHtml(C) + kidChips(C);
+  let h = simBar(C, k) + heroHtml(C) + kidChips(C);
   h += C.view === 'fnol' ? fnolView(C) : C.view === 'res' ? reserveView(C) : kidView(k, C.view);
   sc.innerHTML = `<div class="cw">${h}</div>`; sc.scrollTop = top;
 }
@@ -1989,6 +2384,332 @@ function renderCDrawer() {
   document.getElementById('drawer').innerHTML = `<div class="ov" data-close="1"></div><div class="drawer dv2"><div class="dh"><h3>Claim details</h3><p>${C.no} · ${C.fnol}</p><button class="x" data-close="1">✕</button></div><div class="dtabs">${tabs.map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-dtab="${k}">${esc(l)}</button>`).join('')}</div><div class="db">${b}</div><div class="df"><button class="btn sm pri" data-close="1">Close</button></div></div>`;
 }
 
+// ───────────────────────────── survey report → closure — live journey layout
+const L2 = (left, right) => `<div class="estg"><div>${left}</div><div>${right}</div></div>`;
+const C2 = (cap, body, right = '') => `<div class="card"><div class="cap2">${cap}${right ? `<span class="r">${right}</span>` : ''}</div>${body}</div>`;
+const STAT = (tag, txt, sub = '', right = '') => `<div class="card stc"><div class="cap2">Status ${tagH(tag)}${right ? `<span class="r">${right}</span>` : ''}</div><p class="stx">${txt}</p>${sub ? `<p class="sts">${sub}</p>` : ''}</div>`;
+const SROW = (t, s, tag, go) => `<${go ? `button class="srow" data-cstep="${go}"` : 'div class="srow"'}><div><b>${t}</b><span>${s}</span></div>${tag ? tagH(tag) : ''}${go ? '<i>›</i>' : ''}</${go ? 'button' : 'div'}>`;
+const CHL = items => `<ul class="chl">${items.map(([ok, t, s]) => `<li class="${ok ? 'ok' : ''}"><i>${ok ? '✓' : ''}</i><div><b>${t}</b>${s ? `<span>${s}</span>` : ''}</div></li>`).join('')}</ul>`;
+const MONEY = (lbl, amt, tag, sub, meta = '') => `<div class="card bnr"><div><div class="bl">${lbl} ${tag ? tagH(tag) : ''}</div><div class="ba">${amt}</div>${sub ? `<div class="bs">${sub}</div>` : ''}</div>${meta}</div>`;
+const META = rows => `<div class="bm">${rows.filter(Boolean).map(([a, b]) => `<div><span>${esc(a)}</span><b>${b}</b></div>`).join('')}</div>`;
+const dDate = (w, n) => { const m = (w || '').match(/(\d{2}) (\w{3}) (\d{4})/); if (!m) return fmtD(isoPlus(n)); const d = new Date(m[0] + ' 12:00'); d.setDate(d.getDate() + n); return fmtD(d.toISOString().slice(0, 10)); };
+const dhdr = () => `<div class="dhd"><div><b>P.O. Box 24563, Doha</b><span>Building 44, Street 840, Al Rawabi St</span><span>Tel +974 4040 2999</span></div><div class="lg">AlKoot<small>INSURANCE &amp; REINSURANCE</small></div><div class="ar">ص.ب 24563<br>الدوحة</div></div>`;
+function docSheet(kind, k) {
+  const d = k.data, f = CF(), v = vehOf(k), ap = d.appr || apprOf(k), l = lines(ap), sub = tlE(k, 'Survey report and LPO 1 submitted'), ok = tlE(k, 'LPO 1 approved and issued');
+  const sig = `<div class="sig"><div>✓ Certified<b>${esc(d.surveyor || 'Surveyor')}</b><span>Prepared by · Surveyor${sub ? ' · ' + sub.w : ''}</span></div>${ok ? `<div>✓ Certified<b>Head of Claims</b><span>Approved · ${ok.w}</span></div>` : ''}</div>`;
+  if (kind === 'sr') return `<div class="dsheet">${dhdr()}<h4>VEHICLE SURVEY REPORT</h4><p class="dc">Report RPT-${S.claim.no.slice(-4)} · Version 1 · ${k.done.includes('survey') ? 'Approved' : 'Draft'}</p>${kv4([['Claim no.', S.claim.no], k.kind === 'TPV' ? ['TP owner', esc(v.owner)] : ['Insured', esc(f.pol.name)], ['Accident date', f.inc.date ? fmtD(f.inc.date) : '—'], [k.kind === 'TPV' ? 'At-fault policy no.' : 'Policy no.', esc(f.pol.number)], ['Vehicle', esc(v.name + ' · ' + v.plate)], ['Chassis', esc(v.chassis)], ['Surveyor', esc(d.surveyor || '—')], ['Date of survey', sub ? sub.w : '—'], ['Garage', esc(d.garage || '—')], k.kind === 'TPV' ? ['TP insurer', esc(k.p.insurer || 'Uninsured')] : ['Policy excess', Q(excess(k))], k.kind === 'TPV' ? ['Insured (at fault)', esc(f.pol.name)] : ['Vehicle value', Q(f.pol.si || 0)], ['Decision', esc(d.decision || 'Repair')]])}
+    <table class="hist"><tr><th>Remarks</th><th style="text-align:right">Gross</th><th style="text-align:right">Depreciation</th><th style="text-align:right">Net</th></tr>${l.map(([a, b]) => `<tr><td>${a}</td><td style="text-align:right">${Q(b)}</td><td style="text-align:right">${Q(0)}</td><td style="text-align:right">${Q(b)}</td></tr>`).join('')}<tr><td><b>Assessed loss</b></td><td></td><td></td><td style="text-align:right"><b>${Q(ap)}</b></td></tr></table>${sig}</div>`;
+  return `<div class="dsheet">${dhdr()}<h4>REPAIR ORDER (LPO)</h4><p class="dc">${ok ? 'Issued — authorisation to repair as per the terms below' : 'Draft from the survey report under approval — not an authorisation to start repairs'}</p>${kv4([['To', esc(d.garage || '—')], ['Owner', esc(v.owner)], ['Vehicle', esc(v.name)], ['Chassis no.', esc(v.chassis)], ['Engine no.', esc(v.engine)], ['Registration no.', esc(v.plate)], ['Repair order no.', esc(d.lpoNo || '(draft)')], ['Date', ok ? ok.w.split(',')[0] : fmtD(isoPlus(0))], ['Claim no.', S.claim.no], ['Policy no.', esc(f.pol.number)], ['Survey ref.', 'RPT-' + S.claim.no.slice(-4)], ['Surveyor', esc(d.surveyor || '—')]])}
+    <table class="hist"><tr><th>Description</th><th>Type</th><th style="text-align:right">Amount</th></tr><tr><td>Labour</td><td>Labour</td><td style="text-align:right">${Q(l[1][1])}</td></tr><tr><td>Paint and consumables</td><td>Consumables</td><td style="text-align:right">${Q(l[2][1])}</td></tr><tr><td><b>LPO 1 — payable to the garage</b></td><td></td><td style="text-align:right"><b>${Q(l[1][1] + l[2][1])}</b></td></tr><tr><td>Spare parts — on the Final LPO with the invoice</td><td>Parts</td><td style="text-align:right">${Q(l[0][1])}</td></tr></table>
+    <p class="dn2">${excess(k) ? 'Vehicle to be released only after collecting the excess of ' + Q(excess(k)) + ' and 20% of the spare parts.' : 'Nothing to collect from the owner at delivery.'} Do not start repairs without accepting this LPO. Keep replaced parts for collection by Al Koot.</p>${sig}</div>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-doc]'); if (!t) return;
+  const box = document.getElementById('evbox') || document.body.appendChild(Object.assign(document.createElement('div'), { id: 'evbox' })), k = curKid();
+  const nm = { sr: 'RPT-' + S.claim.no.slice(-4) + '.pdf', ae: 'AE-' + S.claim.no.slice(-4) + '.pdf', flpo: (k.data.flpo || 'Final-LPO-draft') + '.pdf' }[t.dataset.doc] || (k.data.lpoNo || 'LPO-draft') + '.pdf';
+  box.innerHTML = `<div class="evov" data-evx="1"><div class="evbig docv" data-evk="1"><div class="dvh"><b>${esc(nm)}</b><button class="btn sm" data-toast="Downloaded ${esc(nm)}">Download</button><button class="btn sm" data-evx="1">Close</button></div><div class="dvb">${docSheet(t.dataset.doc, k)}</div></div></div>`;
+});
+// ── survey report
+function liveSurvey(k, dn) {
+  const d = k.data, f = CF(), v = vehOf(k), est = d.est || estOf(k), ap = d.appr || apprOf(k), st = dn ? 3 : d.lst || 0, own = ownVeh(k);
+  if (d.decision == null) d.decision = own ? (ap / (f.pol.si || 1) >= 0.75 ? 'Total loss' : 'Repair') : (k.route === 'E' ? 'Cash settlement' : 'Repair');
+  const sub = tlE(k, 'Survey report and LPO 1 submitted') || tlE(k, 'Survey report submitted — total loss recommended') || tlE(k, 'Survey report submitted — cash settlement recommended'), rp = d.decision === 'Repair';
+  const tag = dn ? ['Approved', 'g'] : st === 0 ? ['With the surveyor', 'b'] : st === 1 ? ['With the Claims Controller', 'a'] : ['With the Head of Claims', 'a'];
+  const txt = dn ? (rp ? 'Survey report approved and forwarded for the LPO.' : 'Survey report submitted — ' + d.decision.toLowerCase() + ' recommended.') : st === 0 ? 'The surveyor is preparing the survey report on the Surveyor portal.' : st === 1 ? 'Survey report and LPO submitted — the Claims Controller checks it.' : 'Checked by the Claims Controller — the Head of Claims approves it.';
+  const ratio = ap / (f.pol.si || 1), dm = (k.p.damages || '').split(/,\s*|\s+and\s+/).filter(Boolean).length || 1, e = tlE(k, 'Inspection submitted');
+  const dec = dn || st > 0 ? KV([['Recommendation', '<b>' + esc(d.decision) + '</b>'], d.tpiAmt ? ['TPI-approved amount', Q(d.tpiAmt)] : null]) : `<div class="fld"><label>Surveyor recommendation <i>*</i></label>${radios(k, 'decision', (own ? [['Repair', 'Repair'], ['Cash settlement', 'Cash settlement'], ['Total loss', 'Total loss']] : [['Repair', 'Repair'], ['Cash settlement', 'Cash settlement']]))}</div>` + (d.tpiAmt ? KV([['TPI-approved amount', Q(d.tpiAmt) + ' — approve at this amount or more']]) : '');
+  const left = STAT(tag, txt, '', sub ? 'Submitted ' + sub.w : '') + (d.lpoCan ? `<div class="banner r" style="margin:0 0 14px"><div><b>LPO cancelled${d.lpoCan > 1 ? ' — ' + d.lpoCan + ' times' : ''}</b><p>${esc(d.lpoCanWhy || '')}</p></div></div>` : '')
+    + C2('Survey overview', KV([['Survey type', esc((d.stype || 'Physical') + ' survey')], ['Submitted on', sub ? sub.w : '—'], ['Surveyor', esc(d.surveyor || '—')], ['Garage', esc(d.garage || '—')]]))
+    + C2('Policy &amp; vehicle', KV([['Claim ID', S.claim.no], own ? ['Policy', esc(f.pol.number)] : ['At-fault policy', esc(f.pol.number) + ' · ' + esc(f.pol.name)], own ? ['Coverage', esc(f.pol.cover || '—')] : ['TP owner', esc(v.owner)], own ? null : ['TP insurer', esc(k.p.insurer || 'Uninsured')], ['Vehicle', esc(v.name)], ['Plate', esc(v.plate)], ['Chassis number', esc(v.chassis)], own ? ['Sum insured', Q(f.pol.si || 0)] : null]))
+    + `<div class="sec">Survey details</div><div class="card slist">${SROW('FNOL documents', '3 of 3 documents verified', ['Complete', 'g'], 'fnol')}${SROW('Vehicle verification', 'Registration plate, chassis number and odometer', ['Matched', 'g'], 'insp')}<details class="srow2"${own ? '' : ' hidden'}><summary><div><b>TLC assessment</b><span>Repair cost ${Math.round(ratio * 100)}% of the sum insured — ${ratio >= 0.75 ? 'total loss' : 'repair'} recommended</span></div>${tagH(['Reviewed', 'g'])}<i>›</i></summary>${tlcKV(k, ap)}</details>${SROW('Estimate', Q(est), ['Completed', 'g'], 'est')}${SROW('Damage assessment', dm + ' damaged area' + (dm > 1 ? 's' : '') + ' recorded', ['Completed', 'g'], 'insp')}</div>`
+    + C2('Surveyor recommendation', dec)
+    + (rp ? C2('Approval', CHAIN(SVCHAIN, st)) : '')
+    + (sub ? C2('Signed declaration', KV([['Signed by', esc(d.surveyor || 'Surveyor')], ['Signed on', sub.w]]) + '<p class="quote">“I confirm the inspection was conducted under Al Koot Insurance guidelines and the recorded findings are accurate to the best of my knowledge.”</p>') : '');
+  const l = lines(ap), diff = ap - est;
+  const right = `<div class="rlbl" style="margin-bottom:8px">Assessment overview</div><div class="card bigbox"><span>${sub ? 'Final assessed amount' : 'Surveyor estimate — draft'}</span><b>${Q(ap)}</b></div>`
+    + C2('Assessment summary', KV([['Garage estimate', Q(est)], ['Surveyor estimate', Q(ap)], ['Difference', `<b style="color:${diff <= 0 ? '#15803d' : '#b45309'}">${diff <= 0 ? '−' : '+'}${Q(Math.abs(diff))}</b>`]]))
+    + `<div class="card">${KV([['Spare parts', Q(l[0][1])], ['Labour (incl. paint)', Q(l[1][1])], ['Consumables', Q(l[2][1])], ['Total', '<b>' + Q(ap) + '</b>']])}</div>`
+    + `<div class="card evset"><div class="cap2">Damage assessment</div><div class="pgrid g2">${shot('GP-001', 'Front', 'f', '', d.garage || 'Garage', e ? e.w : '')}${shot('GP-012', 'Damage close-up', 'dmg', '', d.garage || 'Garage', e ? e.w : '')}</div><div class="help" style="margin-top:6px">${dm} damaged area${dm > 1 ? 's' : ''} · captured ${e ? e.w : '—'}</div><button class="linkb" data-cstep="insp">View all damage areas ›</button></div>`
+    + `<button class="btn sm" data-doc="sr">View survey report</button>`;
+  return L2(left, right);
+}
+// ── LPO
+const lpoAmt = k => { const l = lines(k.data.appr || apprOf(k)); return l[1][1] + l[2][1]; };
+STEP.lpo = {
+  t: k => isC1(k) ? 'Full LPO' : 'LPO 1', d: 'LPO 1 Accepted',
+  body: (k, dn) => { const d = k.data, v = vehOf(k), ap = d.appr || apprOf(k), l = lines(ap), iss = tlE(k, 'LPO 1 approved and issued'), acc = tlE(k, 'LPO 1 accepted');
+    const left = STAT(['LPO issued', 'b'], 'The Head of Claims approved the repair scope and issued LPO 1. The garage accepts it on the Garage portal before work begins.', acc ? 'Accepted by the garage · ' + acc.w : '<b>Not yet accepted by the garage</b>', iss ? 'Issued on ' + iss.w : '')
+      + (d.lpoCan ? `<div class="banner r" style="margin:0 0 14px"><div><b>LPO cancelled before</b><p>${esc(d.lpoCanWhy || '')}</p></div></div>` : '')
+      + `<div class="sec">Vehicle details</div><div class="card" style="padding:0">${CELLS([['Vehicle', esc(v.name)], ['Plate', esc(v.plate)], ['Chassis number', esc(v.chassis)], ['Engine no.', esc(v.engine)]])}</div>`
+      + `<div class="sec">Authorisation summary</div><div class="card auth"><div class="aa">${Q(lpoAmt(k))} ${tagH(['Approved', 'g'])}</div>${kv4([['LPO number', esc(d.lpoNo || '—')], ['Issued', iss ? iss.w : '—'], ['Garage', esc(d.garage || '—')], ['Valid until', iss ? dDate(iss.w, 30) : '—']])}</div>`
+      + `<div class="sec">LPO document</div><div class="card"><div class="drow"><span class="di">${IC.doc}</span><div><b>${esc(d.lpoNo || 'LPO')}.pdf</b><span>PDF · digitally authorised</span></div>${tagH(['Issued', 'g'])}</div><p class="sts">Work must follow the approved scope. The garage raises a supplementary from its portal for any additional repair.</p>${KV([['Authorised by', 'Head of Claims']])}<button class="btn sm wide" data-doc="lpo">View LPO</button></div>`;
+    const right = C2('Approved scope &amp; amount', KV([['Labour (incl. paint)', Q(l[1][1])], ['Consumables', Q(l[2][1])], ['LPO 1 total', '<b>' + Q(lpoAmt(k)) + '</b>'], ['Spare parts — Final LPO at invoice', Q(l[0][1])], ['Approved estimate', '<b>' + Q(ap) + '</b>']]))
+      + C2('Terms &amp; authorisation', `<ul class="terms"><li>Work must not start before the garage accepts this LPO.</li><li>Hidden damage goes as a supplementary — up to ${SUPLIM} per claim, each approved before the work.</li><li>The invoice must quote the LPO number and the claim number.</li><li>${excess(k) ? 'Excess and 20% of spare parts are collected at delivery.' : 'Nothing is collected from the owner at delivery.'}</li></ul>`) + `<button class="btn sm" data-doc="sr">View survey report</button>`;
+    return L2(left, right); },
+  acts: k => RA('Garage', 'Simulate: reject LPO 1', 'lpo_rej', { sec: 1 }) + RA('Garage', 'Simulate: accept LPO 1', 'lpo_acc'),
+};
+// ── repair (consumed from the Garage portal)
+STEP.repair.body = (k, dn) => {
+  const d = k.data, iss = tlE(k, 'LPO 1 approved and issued'), stt = tlE(k, 'Repair started'); if (d.ecd == null) d.ecd = isoPlus(10);
+  const prog = [[!!d.ecdSet || dn, 'Repair started', stt ? stt.w : 'Pending']].concat(MS.map((m, i) => { const e = tlE(k, m); return [dn || i < (d.ms || 0), m, e ? e.w : 'Pending']; })), nd = prog.filter(x => x[0]).length;
+  let hid = `<p class="sts" style="margin-top:0">If the garage finds hidden damage, it raises a supplementary from its portal. Additional work waits for approval.</p>${KV([['Supplementaries raised', (d.supN || 0) + (d.sp ? 1 : 0) + ' of ' + SUPLIM], d.supp ? ['Approved supplementaries', Q(d.supp)] : null])}`;
+  if (d.sp) hid += `<div class="sub">Supplementary ${(d.supN || 0) + 1} — ${Q(d.sp.amt)}</div>` + KV([['Labour and consumables', Q(d.sp.amt - d.sp.parts) + ' · revises LPO 1'], ['Spare parts', Q(d.sp.parts) + ' · on the Final LPO']]) + CHAIN(SPCHAIN, d.sp.st);
+  const left = `<div class="card"><div class="cap2">LPO details ${tagH(['Approved', 'g'])}</div><div class="auth aa2"><span>Authorised repair amount</span><b>${Q(k.amt)}</b></div>${KV([['LPO number', esc(d.lpoNo || '—')], ['Issued', iss ? iss.w : '—'], ['Valid until', iss ? dDate(iss.w, 30) : '—'], ['Expected completion', d.ecdSet ? fmtD(d.ecd) : 'Set by the garage when the repair starts']])}</div>`
+    + `<div class="card info"><div class="cap2">Hidden damage</div>${hid}</div>`;
+  const right = C2('Repair progress', CHL(prog), tagH([nd + ' of ' + prog.length + ' done', 'b']));
+  return L2(left, right);
+};
+// ── delivery
+STEP.delivery.body = (k, dn) => {
+  const d = k.data, ex = excess(k), p20 = parts20(k), due = ex + p20, tp = k.kind === 'TPV', del = tlE(k, 'Vehicle delivered'), stt = tlE(k, 'Repair started'), done = tlE(k, MS[MS.length - 1]), iss = tlE(k, 'LPO 1 approved and issued');
+  const txt = dn ? 'Vehicle handed over and the invoice submitted.' : due && !d.exc ? 'Repairs are complete. The ' + (tp ? 'owner' : 'insured') + ' pays the excess before the hand-over.' : !d.del ? 'Repairs are complete. Waiting for the hand-over.' : 'Vehicle handed over. Waiting for the garage invoice.';
+  const photos = d.del ? `<div class="pgrid evset">${[['Front view', 'f'], ['Rear view', 'r'], ['Left side', 'l'], ['Right side', 'rs']].map(([l, st], i) => shot('DP-00' + (i + 1), l, st, '', d.garage || 'Garage', del ? del.w : '')).join('')}</div>` : '<p class="sts">No delivery photographs yet.</p>';
+  const subro = d.del ? `<div class="drow"><span class="di">${IC.doc}</span><div><b>Subrogation ${tp ? 'form' : 'letter'}.pdf</b><span>PDF · signed</span></div>${tagH(['Approved', 'g'])}<button class="btn sm" data-toast="Opens the signed subrogation ${tp ? 'form' : 'letter'}.">View</button></div><p class="sts">Signed subrogation ${tp ? 'form received from the TP owner' : 'letter received from the customer'} · approved by the surveyor.</p>${KV([['Received by', esc(d.garage || 'Garage')]])}` : '<p class="sts">Not received yet.</p>';
+  const left = STAT(dn ? ['Delivered', 'g'] : ['In progress', 'b'], txt, d.del ? '<b>Vehicle handed over</b>' : '')
+    + `<div class="sec">Vehicle delivery &amp; closure <span class="sts" style="margin-left:6px;font-weight:400">Items the garage submitted for delivery</span></div><details class="card fold3" open><summary>Delivery photographs</summary>${photos}</details>`
+    + `<div class="sec">Documents</div>${C2('Subrogation ' + (tp ? 'form' : 'letter'), subro)}${C2(tp ? 'Delivery date' : 'Excess &amp; delivery date', KV([['Excess collected', due ? (d.exc ? Q(due) + ' · ' + (d.collHow === 'cash' ? 'cash at the garage' : 'payment link to Al Koot') : 'Pending — ' + Q(due)) : 'Nothing to collect'], ['Delivery date', del ? del.w.split(',')[0] : '—'], ['Garage invoice', d.inv ? Q(k.amt) + ' · submitted' : 'Not submitted yet']]))}`;
+  const right = C2('Repair summary', KV([['Repair amount', Q(k.amt)], ['Repair started', stt ? stt.w.split(',')[0] : '—'], ['Repair completed', done ? done.w.split(',')[0] : '—'], ['Garage', esc(d.garage || '—')]]))
+    + C2('LPO details', KV([['LPO number', esc(d.lpoNo || '—')], ['Signed', iss ? iss.w.split(',')[0] : '—'], ['Garage', esc(d.garage || '—')], ['Valid until', iss ? dDate(iss.w, 30) : '—']]))
+    + C2('Hand-over', CHL([[true, 'Ready for delivery'], due ? [!!d.exc, d.collHow === 'cash' ? 'Excess collected in cash at the garage' : 'Excess paid by payment link'] : [true, 'Nothing to collect'], [!!d.del, 'Vehicle handed over · subrogation signed'], [!!d.inv, 'Invoice submitted']]));
+  return L2(left, right);
+};
+// ── invoice (repair path: surveyor approval → credit note → checks)
+STEP.invoice = {
+  t: 'Invoice', d: 'Invoice Approved',
+  body: (k, dn) => { const d = k.data, ch = PAYCHAIN(k), st = dn ? ch.length - 1 : d.ps || 0, v = vehOf(k), inv = tlE(k, 'Invoice submitted');
+    if (!d.invNo) d.invNo = 'INV-' + rn(6); if (st >= 1 && !d.flpo) d.flpo = 'AK-FLPO-2026-' + rn();
+    const l = lines(k.amt), est = d.est || estOf(k), ap = d.appr || apprOf(k);
+    const top = MONEY('Invoice amount', Q(k.amt), dn ? ['Approved', 'g'] : ['With the ' + (ROLE[ch[st][0]] || ch[st][0]), 'a'], 'Garage invoice ' + d.invNo + (inv ? ' · submitted ' + inv.w : ''), META([['Invoice no.', esc(d.invNo)], ['Final LPO', d.flpo ? esc(d.flpo) : '—'], ['Credit note', d.cn ? esc(d.cn) : '—']]));
+    const docs = [['Invoice ' + d.invNo, inv ? 'Submitted ' + inv.w : '', 1, ''], ['Final LPO ' + (d.flpo || ''), 'Generated by the surveyor', st >= 1, ''], ['Credit note ' + (d.cn || ''), 'Invoice, Final LPO and credit note — one package', !!d.cn, ''], ['Survey report', 'Approved', 1, 'sr']].filter(x => x[2]);
+    const left = C2('Claim &amp; invoice', KV([['Claim ID', S.claim.no], ['Vehicle', esc(v.name)], ['Registration', esc(v.plate)], ['Invoice no.', esc(d.invNo)], ['Invoice submitted', inv ? inv.w : '—'], ['Garage', esc(d.garage || '—')], ['Status', dn ? 'Approved for payment' : 'Under review']]))
+      + C2('Documents', docs.map(([a, b, , dc]) => `<button class="docl" ${dc ? `data-doc="${dc}"` : `data-toast="Opens ${esc(a)}"`}><span class="di">${IC.doc}</span><div><b>${esc(a)}</b><span>${esc(b)}</span></div><i>›</i></button>`).join(''))
+      + C2('Approval', CHAIN(ch.slice(0, ch.length - 1), st));
+    const right = C2('Financial summary', KV([['Garage estimate', Q(est)], ['Surveyor assessment', Q(ap)], ['Adjustment', `<span style="color:#d93025">−${Q(Math.max(0, est - ap))}</span>`], d.supp ? ['Approved supplementaries', '+' + Q(d.supp)] : null, ['Approved repair cost', '<b>' + Q(k.amt) + '</b>'], k.collCash ? ['Collected by the garage', `<span style="color:#d93025">−${Q(k.collCash)}</span>`] : null, ['Credit note amount', '<b style="color:#15803d">' + Q(payable(k)) + '</b>']]))
+      + C2('Cost breakdown', KV([['Parts', Q(l[0][1])], ['Labour charges', Q(l[1][1])], ['Paint & consumables', Q(l[2][1])], ['Others', Q(0)], ['Subtotal', '<b>' + Q(k.amt) + '</b>']]));
+    return top + L2(left, right); },
+  acts: k => STEP.pay.acts(k),
+};
+// ── payment (all journeys)
+const maskIban = s => s ? s.slice(0, 4) + ' •••• •••• ' + s.slice(-4) : '—';
+STEP.pay.body = (k, dn) => {
+  const d = k.data, ch = PAYCHAIN(k), st = dn ? ch.length : d.ps || 0, rp = repairPath(k), fin2 = st === ch.length - 1, role = ch[Math.min(st, ch.length - 1)][0], pd = tlE(k, ch[ch.length - 1][1]);
+  const amt = dn ? d.lastPaid : payable(k);
+  const top = MONEY(dn ? 'Payment recorded' : 'Amount to pay', Q(amt), dn ? ['Paid', 'g'] : ['With ' + (ROLE[role] || role), 'a'], 'payable to ' + esc(payee(k)) + ' · bank transfer (IBAN)' + (pd ? ' · paid ' + pd.w : ''), META([['Payment reference', d.payref ? esc(d.payref) : '—'], rp ? ['Invoice no.', esc(d.invNo || '—')] : null, ['Credit note', d.cn ? esc(d.cn) : '—']]));
+  const aml = [['IBAN validation', 'Valid QA IBAN'], ['PEP / sanctions screening', 'No match (UN / EU / OFAC)'], ['Beneficiary KYC', rp ? 'KYC verified (vendor master)' : 'KYC & AML team'], ['Transaction threshold check', 'Within the Finance authority limit']], amlOk = dn || fin2;
+  const left = C2('Payee and bank', KV([['Payee name', esc(payee(k))], ['IBAN', esc(maskIban(d.iban || 'QA57QNBA000000000012345678901'))], ['Bank', rp ? 'From the vendor master' : 'As per KYC'], ['Payment method', 'Bank transfer (IBAN)'], ['Payment reference', d.payref ? esc(d.payref) : '—']]))
+    + (fin2 && !dn ? C2('Record payment', `<div class="grid3">${cIn(k, 'payrefIn', 'Payment reference', 'text', { req: 1, def: 'FT26' + rn(8) })}</div>`) : '')
+    + (rp ? C2('Invoice and dates', KV([['Invoice no.', esc(d.invNo || '—')], ['Final invoice amount', Q(k.amt)], ['Credit note', esc(d.cn || '—')], ['Payment terms', '30 days from the verified invoice'], ['Payment date', pd ? pd.w : '—']])) : '')
+    + C2('AML checks', CHL(aml.map(([t, s]) => [amlOk, t, s + (amlOk ? ' · cleared' : ' · runs before release')])), (amlOk ? '4' : '0') + ' of 4');
+  const how = KV([[rp ? 'Final LPO' : 'Approved amount', Q(k.amt)], k.collCash ? ['Less cash collected by the garage', '−' + Q(k.collCash)] : null, k.paid && !dn ? ['Already paid', '−' + Q(k.paid)] : null, [dn ? 'Paid to ' + payee(k) : 'Credit note amount', '<b>' + Q(amt) + '</b>']]);
+  const right = C2('Payment tracker', CHAIN(ch, st)) + C2('How the figure is reached', how) + (rp ? C2('Cost breakdown', KV(lines(k.amt).map(([a, b]) => [a, Q(b)]).concat([['Subtotal', '<b>' + Q(k.amt) + '</b>']]))) : '');
+  return top + L2(left, right);
+};
+// ── closure
+STEP.close.body = (k, dn) => {
+  const d = k.data, cl = tlE(k, 'Child claim closed') || tlE(k, 'Child claim closed — not repaired'), lg = k.log.find(x => /^Child claim closed/.test(x.what)), rel = lg ? lg.old - lg.nw : k.reserve - k.paid, pd = tlE(k, (PAYCHAIN(k).slice(-1)[0] || [])[1]) || tlE(k, 'Recovery payment stamped');
+  const canRe = k.closed && !k.movedTo && k.path !== 'norep' && !k.fixed;
+  const top = MONEY(k.closed ? (k.path === 'norep' ? 'Closed — ' + (ownVeh(k) ? 'not repaired' : 'not paid') : 'Closed — settled') : 'Ready to close', Q(k.paid), k.closed ? ['Closed', 'g'] : ['Open', 'b'], k.paid ? 'settled with ' + esc(payee(k)) + (d.payref ? ' · reference ' + esc(d.payref) : '') : 'Nothing paid on this child claim');
+  const left = C2('Reserve movement', KV([['Settled', '−' + Q(k.paid)], [k.closed ? 'Released on closure' : 'To release on closure', '<b>' + Q(Math.max(0, rel)) + '</b>'], ['Finance entries', 'Dr Claims Expense · Cr Claims Reserve']]) + '<p class="sts">The reserve is adjusted to the amount paid when the child claim closes.</p>')
+    + (k.closed ? C2('Closure record', KV([['Closed by', 'Claims Handler'], ['Closed', cl ? cl.w : '—'], ['Remarks', k.path === 'norep' ? 'Policy breach — not repaired' : k.recs.some(openRec) ? 'Settled · recovery continues' : 'Settled']]) + (canRe ? `<button class="btn sm" data-cmod="reopen:${k.id}" style="margin-top:12px">Request a reopen</button>` : ''), 'Recorded') : '');
+  const right = C2('Closure tracker', CHL([[!!pd, 'Funds released to ' + esc(payee(k)), pd ? pd.w : ''], [!!d.payref, 'Payment reference recorded', d.payref ? esc(d.payref) : ''], [!!k.closed, 'Child claim closed', cl ? cl.w : ''], [!!k.closed, 'Reserve adjusted', k.closed ? Q(k.paid) + ' drawn to meet the settlement' : ''], [!!k.closed, isC1(k) ? 'TPI notified' : 'Garage and ' + (k.kind === 'TPV' ? 'TP owner' : 'customer') + ' notified', '']]))
+    + C2('Settlement record', KV([['Claim', S.claim.no], ['Payee', esc(payee(k))], ['Payment reference', esc(d.payref || '—')], ['Method', 'Bank transfer (IBAN)'], ['Released', pd ? pd.w : '—'], repairPath(k) ? ['Final invoice', esc(d.invNo || '—')] : null]))
+    + (k.recs.some(openRec) ? C2('After closure', KV([['Recovery', 'Open — continues after closure']])) : '');
+  return top + L2(left, right);
+};
+(() => { const prev = STEP.survey.body; STEP.survey.body = (k, dn) => svOnly(k) ? prev(k, dn) : liveSurvey(k, dn); })();
+
+// ───────────────────────────── TPI recovery (TPV route C1): no garage — surveyor inspects, Full LPO to the TPI, offline supplementaries, recovery payment stamped
+const isC1 = k => k.kind === 'TPV' && k.route === 'C1';
+const asGar = (k, name, f) => { const d = k.data, had = 'garage' in d, old = d.garage; d.garage = name; try { return f(); } finally { if (had) d.garage = old; else delete d.garage; } };
+const c1Swap = (h, k) => h.replace(/LPO 1/g, 'Full LPO').replace(/the Garage portal/g, 'the Surveyor portal').replace(/Garage estimate/g, 'TPI garage estimate');
+const lpoRevs = k => [{ no: k.data.lpoNo, lbl: 'Full LPO', amt: k.amt - (k.data.dsupp || 0), w: (tlE(k, 'Full LPO approved and issued') || {}).w }].concat(k.data.rlpo || []);
+(() => {
+  const pI = STEP.insp.body, pE = STEP.est.body, pS = STEP.survey.body, pSA = STEP.survey.acts, pIA = STEP.insp.acts, pEA = STEP.est.acts, pL = STEP.lpo.body, pLA = STEP.lpo.acts;
+  const sv = k => (k.data.surveyor || 'Surveyor') + ' · surveyor', tpiG = k => (k.p.insurer || 'TPI') + ' — garage estimate';
+  STEP.insp.body = (k, dn) => isC1(k) ? c1Swap(asGar(k, sv(k), () => pI(k, dn)), k) : pI(k, dn);
+  STEP.insp.acts = k => isC1(k) ? RA('Surveyor', 'Simulate: submit inspection', 'insp') : pIA(k);
+  STEP.est.body = (k, dn) => isC1(k) ? c1Swap(asGar(k, tpiG(k), () => pE(k, dn)), k).replace('The estimate arrives from the Surveyor portal. The Claims Handler only views it.', 'The surveyor uploads the TPI garage estimate received at intake and reviews it.') : pE(k, dn);
+  STEP.est.acts = k => isC1(k) ? RA('Surveyor', 'Simulate: upload and review the TPI estimate', 'est') : pEA(k);
+  STEP.survey.body = (k, dn) => isC1(k) ? c1Swap(asGar(k, '— (no garage · TPI repairs)', () => pS(k, dn)), k) : pS(k, dn);
+  STEP.survey.acts = k => isC1(k) ? pSA(k).replace(/LPO 1/g, 'Full LPO') : pSA(k);
+  const aI = ACT.insp, aE = ACT.est, aOK = ACT.sv_ok, aDN = ACT.dsp_next, aDF = ACT.dc_fin, aDS = ACT.dc_sup;
+  ACT.insp = k => isC1(k) ? (T(k, 'Inspection submitted', 'Physical inspection by the surveyor — live photos and video', 'Surveyor'), fin(k, 'insp')) : aI(k);
+  ACT.est = k => { if (!isC1(k)) return aE(k); k.data.est = estOf(k); T(k, 'Estimate submitted', 'TPI garage estimate ' + Q(k.data.est) + ' · reviewed by the surveyor', 'Surveyor'); fin(k, 'est'); };
+  ACT.sv_ok = k => { if (!isC1(k)) return aOK(k); const d = k.data; d.lpoNo = 'AK-LPO-2026-' + rn(); k.amt = k.sc === 'D' ? r10(d.appr / 2) : d.appr;
+    setRes(k, k.amt, 'Full LPO issued' + (k.sc === 'D' ? ' — 50% share' : '')); T(k, 'Full LPO approved and issued', d.lpoNo + ' · ' + Q(k.amt) + ' · parts, labour and paint', 'HoC'); if (k.dc) k.dc.st = 'Full LPO approved'; fin(k, 'survey'); };
+  ACT.lpo_mail = k => { k.data.lpoSent = 1; T(k, 'Survey report and Full LPO e-mailed to the TPI', k.data.lpoNo + ' · ' + (k.p.insurer || 'TPI'), 'CH'); if (k.dc) k.dc.st = 'LPO shared with the TPI'; };
+  ACT.dc_sup = k => { aDS(k); k.data.dsp.n = (k.data.dsupN || 0) + 1; };
+  ACT.dsp_next = k => { const d = k.data, sp = d.dsp; if (!sp) return;
+    if (isC1(k) && sp.st === 0 && !(d.up || {})['sup' + sp.n]) return toast('Upload the supplementary documents first.');
+    const last = sp.st === DSPCHAIN.length - 1, amt = sp.amt, n = sp.n; aDN(k);
+    if (isC1(k) && last) { (d.rlpo = d.rlpo || []).push({ no: d.lpoNo + '-R' + n, lbl: 'Revised LPO ' + n, amt, w: stamp(0) }); } };
+  ACT.dc_fin = k => { if (!isC1(k)) return aDF(k); k.data.dem = 1; if (k.dc) Object.assign(k.dc, { st: 'Final recovery demand received', inv: k.amt }); T(k, 'Final recovery demand received from the TPI', 'Invoice, credit note and discharge note · ' + Q(k.amt), 'TPI'); fin(k, 'lpo'); };
+  ACT.rpay = k => { const d = k.data; if (!d.payrefIn) return toast('Enter the payment reference.'); d.payref = d.payrefIn; d.lastPaid = k.amt - k.paid; k.paid += d.lastPaid; d.cn = d.cn || 'AK-CN-2026-' + rn();
+    T(k, 'Recovery payment stamped', d.payref + ' · ' + Q(d.lastPaid) + ' to ' + (k.p.insurer || 'the TPI'), 'CH'); if (k.dc) { Object.assign(k.dc, { cn: d.cn, amt: k.paid, st: 'Closed – settled' }); T(k, 'Direct claim closed — settled', k.dc.no, 'System'); } fin(k, 'rpay'); };
+  // Full LPO step for C1
+  STEP.lpo.t = k => isC1(k) ? 'Full LPO' : 'LPO 1';
+  STEP.lpo.d = k => isC1(k) ? 'Recovery Demand Received' : 'LPO 1 Accepted';
+  STEP.lpo.body = (k, dn) => {
+    if (!isC1(k)) return pL(k, dn);
+    const d = k.data, v = vehOf(k), ap = d.appr || apprOf(k), l = lines(ap), iss = tlE(k, 'Full LPO approved and issued'), sent = tlE(k, 'Survey report and Full LPO e-mailed to the TPI'), sp = d.dsp, tpi = esc(k.p.insurer || 'TPI');
+    const txt = dn ? 'The TPI sent the final recovery demand. Stamp the recovery payment next.' : !d.lpoSent ? 'The Head of Claims approved the Full LPO. E-mail the survey report and the Full LPO to the TPI.' : sp ? 'The TPI sent a supplementary offline. The surveyor uploads the documents and a revised estimate; a revised survey report and LPO follow.' : 'Full LPO shared with the TPI. The TPI repairs the vehicle — not tracked. Waiting for the final recovery demand or a supplementary.';
+    let supc = '';
+    if (sp) { const up = (d.up || {})['sup' + sp.n];
+      supc = `<div class="card info"><div class="cap2">Supplementary ${sp.n} from the TPI ${tagH(['Received offline', 'a'])}<span class="r">${Q(sp.amt)}</span></div>`
+        + `<div class="drow"><span class="di">${IC.doc}</span><div><b>Supplementary documents</b><span>${up ? esc(up) + ' · uploaded by the surveyor' : 'TPI letter, extra-damage photos and the garage quote'}</span></div>${up ? tagH(['Uploaded', 'g']) : sp.st === 0 ? `<button class="btn sm" data-cact="up:sup${sp.n}">⇪ Upload</button>` : ''}</div>`
+        + `<div class="sub">Revised estimate</div>` + KV([['Approved so far', Q(k.amt)], ['Supplementary — labour and paint', Q(r10(sp.amt * 0.55))], ['Supplementary — parts', Q(sp.amt - r10(sp.amt * 0.55))], ['Revised total', '<b>' + Q(k.amt + sp.amt) + '</b>']])
+        + `<div class="sub">Revised survey report &amp; LPO</div>` + CHAIN(DSPCHAIN, sp.st) + `</div>`; }
+    const revs = lpoRevs(k).filter(r => r.no);
+    const left = STAT(dn ? ['Demand received', 'g'] : sp ? ['Supplementary', 'a'] : ['Full LPO issued', 'b'], txt, sent ? 'E-mailed to ' + tpi + ' · ' + sent.w : '<b>Not yet e-mailed to the TPI</b>', iss ? 'Issued on ' + iss.w : '')
+      + `<div class="sec">TP vehicle</div><div class="card" style="padding:0">${CELLS([['Vehicle', esc(v.name)], ['Plate', esc(v.plate)], ['Chassis number', esc(v.chassis)], ['Owner', esc(v.owner)]])}</div>`
+      + `<div class="sec">Authorisation summary</div><div class="card auth"><div class="aa">${Q(k.amt)} ${tagH(['Approved', 'g'])}</div>${kv4([['Full LPO number', esc(d.lpoNo || '—')], ['Issued', iss ? iss.w : '—'], ['Addressed to', tpi], ['Repairs', 'By the TPI — not tracked']])}</div>`
+      + supc
+      + `<div class="sec">LPO documents</div><div class="card">${revs.map(r => `<div class="drow"><span class="di">${IC.doc}</span><div><b>${esc(r.lbl)} · ${esc(r.no)}.pdf</b><span>${Q(r.amt)}${r.w ? ' · ' + r.w : ''}</span></div>${tagH(['Issued', 'g'])}</div>`).join('')}<button class="btn sm wide" data-doc="lpo">View LPO</button></div>`;
+    const right = C2('Approved scope &amp; amount', KV([['Spare parts', Q(l[0][1])], ['Labour', Q(l[1][1])], ['Paint & consumables', Q(l[2][1])], ['Surveyor approved', '<b>' + Q(ap) + '</b>'], k.sc === 'D' ? ['Al Koot share — 50%', Q(r10(ap / 2))] : null, d.dsupp ? ['Approved supplementaries', '+' + Q(d.dsupp)] : null, ['Payable to the TPI', '<b>' + Q(k.amt) + '</b>']]))
+      + C2('Supplementaries', KV([['Raised', (d.dsupN || 0) + (sp ? 1 : 0) + ' of ' + SUPLIM], ['Received', 'Offline from the TPI — e-mail or letter']]))
+      + C2('Terms', `<ul class="terms"><li>Full LPO — parts, labour and paint in one order.</li><li>Any extra damage comes as a supplementary; the surveyor revises the estimate and a revised LPO is issued.</li><li>Al Koot pays the TPI only against its final recovery demand.</li></ul>`) + `<button class="btn sm" data-doc="sr">View survey report</button>`;
+    return L2(left, right);
+  };
+  STEP.lpo.acts = k => { if (!isC1(k)) return pLA(k); const d = k.data, sp = d.dsp;
+    if (!d.lpoSent) return RA('CH', 'E-mail the survey report and Full LPO to the TPI', 'lpo_mail');
+    if (sp) { const r = DSPCHAIN[sp.st][0]; return (['CC', 'HoC'].includes(r) ? RA(r, 'Return', 'dsp_ret', { sec: 1 }) : '') + RA(r, { Surveyor: 'Submit revised estimate and survey report', CC: 'Approve', HoC: 'Approve — issue revised LPO', CH: 'E-mail the revised LPO to the TPI' }[r], 'dsp_next', { dis: r === 'Surveyor' && !(d.up || {})['sup' + sp.n] }); }
+    return ((d.dsupN || 0) < SUPLIM ? RA('TPI', 'Simulate: supplementary received offline', 'dc_sup', { sec: 1 }) : '') + RA('TPI', 'Simulate: final recovery demand received', 'dc_fin'); };
+  // recovery payment
+  STEP.rpay = {
+    t: 'Recovery payment', d: 'Recovery Paid',
+    body: (k, dn) => { const d = k.data, tpi = esc(k.p.insurer || 'TPI'), amt = dn ? d.lastPaid : k.amt - k.paid, dem = tlE(k, 'Final recovery demand received from the TPI'), pd = tlE(k, 'Recovery payment stamped'), ap = d.appr || apprOf(k);
+      const top = MONEY(dn ? 'Recovery paid' : 'Amount to pay the TPI', Q(amt), dn ? ['Paid', 'g'] : ['With the Claims Handler', 'a'], 'payable to ' + tpi + ' · bank transfer' + (pd ? ' · stamped ' + pd.w : ''), META([['Payment reference', d.payref ? esc(d.payref) : '—'], ['Direct claim', k.dc ? esc(k.dc.no) : '—'], ['TPI reference', k.dc ? esc(k.dc.ref) : '—']]));
+      const left = C2('Recovery demand', KV([['From', tpi], ['Received', dem ? dem.w : '—'], ['Police report', esc(CF().rep.number)], ['TP vehicle', esc(vehOf(k).name + ' · ' + vehOf(k).plate)], ['Repairs', 'Done by the TPI — not tracked']]))
+        + C2('Documents from the TPI', DOCSF.map(x => `<div class="drow"><span class="di">${IC.doc}</span><div><b>${esc(x)}</b><span>Received by e-mail</span></div>${tagH(['Received', 'g'])}</div>`).join(''))
+        + C2('LPOs issued', lpoRevs(k).filter(r => r.no).map(r => KV([[r.lbl + ' · ' + r.no, Q(r.amt)]])).join(''))
+        + (dn ? C2('Payment stamped', KV([['Payment reference', esc(d.payref)], ['Stamped by', 'Claims Handler'], ['On', pd ? pd.w : '—']])) : C2('Stamp recovery payment', `<div class="grid3">${cIn(k, 'payrefIn', 'Payment reference', 'text', { req: 1, def: 'FT26' + rn(8) })}${cIn(k, 'payDate', 'Payment date', 'date', { def: isoPlus(0) })}</div>`));
+      const right = C2('How the figure is reached', KV([['Surveyor approved', Q(ap)], k.sc === 'D' ? ['Al Koot share — 50%', Q(r10(ap / 2))] : null, d.dsupp ? ['Revised LPOs — supplementaries', '+' + Q(d.dsupp)] : null, ['Payable to the TPI', '<b>' + Q(k.amt) + '</b>']]))
+        + C2('Checks', CHL([[true, 'Same police report', esc(CF().rep.number)], [true, 'Demand matches the LPOs', Q(k.amt)], [!!dn, 'Payment reference recorded', d.payref ? esc(d.payref) : '']]));
+      return top + L2(left, right); },
+    acts: k => RA('CH', 'Stamp recovery payment', 'rpay'),
+  };
+  // LPO sheet for C1 = Full LPO to the TPI
+  const pDoc = docSheet;
+  docSheet = (kind, k) => { if (kind !== 'lpo' || !isC1(k)) return pDoc(kind, k).replace(isC1(k) ? /LPO 1/g : /^$/, 'Full LPO');
+    const d = k.data, f = CF(), v = vehOf(k), ap = d.appr || apprOf(k), l = lines(ap), ok = tlE(k, 'Full LPO approved and issued'), sub = tlE(k, 'Survey report and LPO 1 submitted');
+    const sig = `<div class="sig"><div>✓ Certified<b>${esc(d.surveyor || 'Surveyor')}</b><span>Prepared by · Surveyor${sub ? ' · ' + sub.w : ''}</span></div>${ok ? `<div>✓ Certified<b>Head of Claims</b><span>Approved · ${ok.w}</span></div>` : ''}</div>`;
+    return `<div class="dsheet">${dhdr()}<h4>FULL LPO — THIRD-PARTY RECOVERY</h4><p class="dc">Issued to the third-party insurer — the insurer arranges the repair</p>${kv4([['To', esc(k.p.insurer || 'TPI')], ['TP owner', esc(v.owner)], ['Vehicle', esc(v.name)], ['Chassis no.', esc(v.chassis)], ['Registration no.', esc(v.plate)], ['LPO no.', esc(d.lpoNo || '(draft)')], ['Date', ok ? ok.w.split(',')[0] : fmtD(isoPlus(0))], ['Claim no.', S.claim.no], ['Direct claim', k.dc ? esc(k.dc.no) : '—'], ['TPI reference', k.dc ? esc(k.dc.ref) : '—'], ['Survey ref.', 'RPT-' + S.claim.no.slice(-4)], ['Surveyor', esc(d.surveyor || '—')]])}
+      <table class="hist"><tr><th>Description</th><th style="text-align:right">Amount</th></tr>${l.map(([a, b]) => `<tr><td>${a}</td><td style="text-align:right">${Q(b)}</td></tr>`).join('')}${k.sc === 'D' ? `<tr><td>Less 50% — shared fault</td><td style="text-align:right">−${Q(ap - r10(ap / 2))}</td></tr>` : ''}${(d.rlpo || []).map(r => `<tr><td>${esc(r.lbl)} — supplementary</td><td style="text-align:right">${Q(r.amt)}</td></tr>`).join('')}<tr><td><b>Total payable to the TPI</b></td><td style="text-align:right"><b>${Q(k.amt)}</b></td></tr></table>
+      <p class="dn2">Payment is released only against the TPI's final recovery demand with the invoice, credit note and TP discharge note. Any extra damage must be raised as a supplementary before the repair.</p>${sig}</div>`; };
+  // closure: funds released for C1
+  const pC = STEP.close.body;
+  STEP.close.body = (k, dn) => isC1(k) ? pC(k, dn).replace('Funds released to', 'Recovery paid to') : pC(k, dn);
+})();
+
+// ───────────────────────────── TP vehicle direct claim intake — live layout: claimant, claim type, documents
+const CTYPE = [['C3', 'Repair', 'Al Koot repairs the TP vehicle at a network garage'], ['E', 'Cash settlement', 'Recommendation only — the surveyor confirms it in the survey report'], ['C1', 'TPI recovery', 'The TPI repairs the vehicle and recovers the cost from Al Koot']];
+STEP.dcIntake.body = (k, dn) => {
+  const d = k.data, ins = !!k.p.insurer, v = vehOf(k); if (d.route == null) d.route = ins ? 'C1' : 'C3';
+  const s1 = CELLS([['Claimant', esc(ins ? k.p.insurer : v.owner + ' — TP owner')], ['On behalf of', esc(ins ? v.owner + ' — TP owner' : '—')], ['TP vehicle', esc(v.name + ' · ' + v.plate)], ['Police report', esc(CF().rep.number) + ' · matched']].concat(k.sc === 'D' ? [['Shared fault', 'Al Koot pays 50%']] : []).concat(k.dc ? [['Direct claim case', esc(k.dc.no)]] : []));
+  const cur = k.route || d.route;
+  const s2 = dn ? CELLS([['Claim type', esc((CTYPE.find(c => c[0] === cur) || [, '—'])[1])], ['Next', esc({ C3: 'Garage and surveyor allocation', E: 'Allocation, inspection and survey', C1: 'Surveyor allocation — no garage' }[cur] || '—')]])
+    : `<div class="rcards">${CTYPE.map(([c, l, s]) => { const off = c === 'C1' && !ins; return `<label class="rc${off ? ' dis' : ''}${cur === c ? ' on' : ''}"><input type="radio" name="route" data-cf="route" value="${c}"${cur === c ? ' checked' : ''}${off ? ' disabled' : ''}><div><b>${l}</b><span>${off ? 'Only when the TP vehicle is insured' : s}</span></div></label>`; }).join('')}</div>`;
+  const s3 = intakeDocs(k).map(([c, l, req]) => { const f = (d.up || {})[c];
+    return `<div class="dline"><label>${esc(l)}${req ? ' <i style="color:#dc2626;font-style:normal">*</i>' : ''}</label><div>${f ? `<span>${esc(f)}</span><button class="btn sm" data-toast="Opens ${esc(f)}">View file</button>` : dn ? '<span>Not received</span>' : `<span class="help">Not uploaded</span><button class="btn sm" data-cact="up:${c}">⇪ Upload</button>`}</div></div>`; }).join('');
+  return NSEC(1, ins ? 'Claimant &amp; TP vehicle' : 'TP owner &amp; vehicle', s1) + NSEC(2, 'Claim type', s2, dn ? '' : '<span class="tag a">Choose one</span>') + NSEC(3, 'Documents', s3);
+};
+(() => { const pU = ACT.up, NM = { rnl: 'TPI_recovery_letter.pdf', pol: 'TP_policy_schedule.pdf', pr: 'police_report_copy.pdf', reg: 'TP_registration_and_licence.pdf', oth: 'other_documents.pdf', clm: 'TP_owner_claim_letter.pdf', qid: 'TP_owner_QID_and_registration.pdf' };
+  ACT.up = (k, c) => { pU(k, c); if (NM[c]) k.data.up[c] = NM[c]; }; })();
+
+// ───────────────────────────── LPO in two parts: LPO 1 before repair · Final LPO (spare parts) at invoice, as one package with the invoice and credit note
+const cnAmt = k => k.data.payref && k.data.lastPaid != null ? k.data.lastPaid : payable(k);
+(() => {
+  const pLB = STEP.lpo.body;
+  STEP.lpo.body = (k, dn) => isC1(k) ? pLB(k, dn) : pLB(k, dn).replace('<div class="sec">LPO document</div>', '<div class="sec">LPO 1 &amp; approved estimate</div>').replace('View LPO</button>', 'View LPO 1</button><button class="btn sm wide" data-doc="ae" style="margin-top:8px">View approved estimate</button>');
+  // invoice — surveyor verifies line by line against the approved estimate
+  STEP.invoice.body = (k, dn) => { const d = k.data, v = vehOf(k), inv = tlE(k, 'Invoice submitted'), del = tlE(k, 'Vehicle delivered'), ok = tlE(k, 'Invoice approved line by line — Final LPO generated');
+    if (!d.invNo) d.invNo = 'INV-' + rn(6);
+    const l = lines(k.amt), est = d.est || estOf(k), ap = d.appr || apprOf(k);
+    const top = MONEY('Invoice amount', Q(k.amt), dn ? ['Approved', 'g'] : ['With the Surveyor', 'a'], 'Garage invoice ' + esc(d.invNo) + (inv ? ' · submitted ' + inv.w : ''), META([['Invoice no.', esc(d.invNo)], ['LPO 1', esc(d.lpoNo || '—')], ['Final LPO', d.flpo ? esc(d.flpo) : 'Generated on approval']]));
+    const ver = `<table class="hist"><tr><th>Header</th><th style="text-align:right">Approved</th><th style="text-align:right">Invoiced</th><th></th></tr>${l.map(([a, b]) => `<tr><td>${a}</td><td style="text-align:right">${Q(b)}</td><td style="text-align:right">${Q(b)}</td><td>${tagH(['Matches', 'g'])}</td></tr>`).join('')}<tr><td><b>Total</b></td><td style="text-align:right"><b>${Q(k.amt)}</b></td><td style="text-align:right"><b>${Q(k.amt)}</b></td><td></td></tr></table>`;
+    const left = C2('Invoice verification', ver + (dn ? KV([['Approved by', esc(d.surveyor || 'Surveyor')], ['On', ok ? ok.w : '—']]) : ''), dn ? 'Approved — never rejected' : 'Line by line against the approved estimate')
+      + C2('Claim &amp; invoice', KV([['Claim ID', S.claim.no], ['Vehicle', esc(v.name + ' · ' + v.plate)], ['Garage', esc(d.garage || '—')], ['Invoice submitted', inv ? inv.w : '—'], ['Delivered', del ? del.w : '—']]))
+      + C2('Documents', [['Invoice ' + d.invNo, inv ? 'Submitted ' + inv.w : '', ''], ['Approved estimate', 'AE-' + S.claim.no.slice(-4), 'ae'], ['LPO 1 · ' + (d.lpoNo || ''), 'Labour and consumables', 'lpo'], ['Survey report', 'Approved', 'sr']].map(([a, b, dc]) => `<button class="docl" ${dc ? `data-doc="${dc}"` : `data-toast="Opens ${esc(a)}"`}><span class="di">${IC.doc}</span><div><b>${esc(a)}</b><span>${esc(b)}</span></div><i>›</i></button>`).join(''));
+    const right = C2('Invoice checks', CHL([[!!del, 'Vehicle delivered', del ? del.w.split(',')[0] : ''], [!!d.ecdSet, 'Estimated completion date recorded', d.ecd ? fmtD(d.ecd) : ''], [true, 'Invoice number not used before', esc(d.invNo)], [true, 'Within the approved estimate', Q(ap + (d.supp || 0))]]))
+      + C2('Financial summary', KV([['Garage estimate', Q(est)], ['Surveyor assessment', Q(ap)], d.supp ? ['Approved supplementaries', '+' + Q(d.supp)] : null, ['Approved repair cost', '<b>' + Q(k.amt) + '</b>']]));
+    return top + L2(left, right); };
+  // Final LPO step — package: invoice + Final LPO + credit note → CC → HoC
+  STEP.flpo = {
+    t: 'Final LPO', d: 'Package Approved',
+    body: (k, dn) => { const d = k.data, ch = PAYCHAIN(k), st = dn ? ch.length - 1 : d.ps || 1, l = lines(k.amt), lp1 = l[1][1] + l[2][1], est = d.est || estOf(k), ap = d.appr || apprOf(k), role = ch[Math.min(st, ch.length - 1)][0];
+      const top = MONEY('Final LPO — spare parts', Q(l[0][1]), dn ? ['Approved', 'g'] : ['With the ' + (ROLE[role] || role), 'a'], 'Generated by the surveyor with the invoice approval · approved together with the invoice and credit note', META([['Final LPO', esc(d.flpo || '—')], ['LPO 1', esc(d.lpoNo || '—')], ['Credit note', d.cn ? esc(d.cn) : '—']]));
+      const left = (d.flpoCan ? `<div class="banner r" style="margin:0 0 14px"><div><b>Final LPO cancelled${d.flpoCan > 1 ? ' — ' + d.flpoCan + ' times' : ''}</b><p>Rejected by the Claims Controller. The surveyor generated a new Final LPO.</p></div></div>` : '')
+        + C2('LPO summary', KV([['LPO 1 — labour (incl. paint) and consumables', Q(lp1)], ['Final LPO — spare parts', Q(l[0][1])], ['Total approved repair cost', '<b>' + Q(k.amt) + '</b>'], k.collCash ? ['Less collected by the garage — excess and 20% of parts', '−' + Q(k.collCash)] : null, ['Credit note amount', '<b style="color:#15803d">' + Q(cnAmt(k)) + '</b>']]))
+        + C2('Package', [['Invoice ' + (d.invNo || ''), 'Approved by the surveyor', ''], ['Final LPO ' + (d.flpo || ''), 'Spare parts · ' + Q(l[0][1]), 'flpo'], d.cn ? ['Credit note ' + d.cn, 'Against LPO 1 + Final LPO', ''] : null, ['Survey report', 'Approved', 'sr']].filter(Boolean).map(([a, b, dc]) => `<button class="docl" ${dc ? `data-doc="${dc}"` : `data-toast="Opens ${esc(a)}"`}><span class="di">${IC.doc}</span><div><b>${esc(a)}</b><span>${esc(b)}</span></div><i>›</i></button>`).join(''))
+        + C2('Approval', CHAIN(ch.slice(1, ch.length - 1), st - 1));
+      const right = C2('Financial summary', KV([['Garage estimate', Q(est)], ['Surveyor assessment', Q(ap)], d.supp ? ['Approved supplementaries', '+' + Q(d.supp)] : null, ['Approved repair cost', '<b>' + Q(k.amt) + '</b>'], k.collCash ? ['Collected by the garage', '−' + Q(k.collCash)] : null, ['Credit note amount', '<b>' + Q(cnAmt(k)) + '</b>']]))
+        + C2('Cost breakdown', KV(l.map(([a, b]) => [a, Q(b)]).concat([['Total', '<b>' + Q(k.amt) + '</b>']]))) + `<button class="btn sm" data-doc="flpo">View Final LPO</button>`;
+      return top + L2(left, right); },
+    acts: k => { const ch = PAYCHAIN(k), r = ch[k.data.ps || 0][0]; return (r === 'CC' ? RA('CC', 'Reject — Final LPO cancelled', 'flpo_rej', { sec: 1 }) : '') + STEP.pay.acts(k); },
+  };
+  ACT.flpo_rej = k => { const d = k.data; d.ps = 0; d.cn = ''; d.flpoCan = (d.flpoCan || 0) + 1; k.done = k.done.filter(s => s !== 'invoice'); T(k, 'Final LPO cancelled by the Claims Controller', 'Back to the surveyor · Head of Claims notified', 'CC'); };
+  // documents: approved estimate and Final LPO
+  const pDoc = docSheet;
+  docSheet = (kind, k) => {
+    if (kind !== 'ae' && kind !== 'flpo') return pDoc(kind, k).replace('<h4>REPAIR ORDER (LPO)</h4>', '<h4>LPO 1 — REPAIR ORDER</h4>').replace('<tr><td>Labour</td><td>Labour</td>', '<tr><td>Labour (incl. paint)</td><td>Labour</td>').replace('<tr><td>Paint and consumables</td><td>Consumables</td>', '<tr><td>Consumables</td><td>Consumables</td>');
+    const d = k.data, v = vehOf(k), ap = d.appr || apprOf(k), l = lines(kind === 'flpo' ? k.amt : ap), ok = tlE(k, 'LPO 1 approved and issued'), fo = tlE(k, 'Package approved by the Head of Claims'), sv = tlE(k, 'Invoice approved line by line — Final LPO generated');
+    const head = kv4([['To', esc(d.garage || '—')], ['Vehicle', esc(v.name + ' · ' + v.plate)], ['Chassis no.', esc(v.chassis)], ['Claim no.', S.claim.no], ['Approved estimate', 'AE-' + S.claim.no.slice(-4)], ['LPO 1', esc(d.lpoNo || '—')], kind === 'flpo' ? ['Final LPO no.', esc(d.flpo || '(draft)')] : ['Survey ref.', 'RPT-' + S.claim.no.slice(-4)], kind === 'flpo' ? ['Invoice no.', esc(d.invNo || '—')] : ['Surveyor', esc(d.surveyor || '—')]]);
+    if (kind === 'ae') return `<div class="dsheet">${dhdr()}<h4>APPROVED ESTIMATE</h4><p class="dc">Sent to the garage with LPO 1</p>${head}<table class="hist"><tr><th>Header</th><th style="text-align:right">Garage estimate</th><th style="text-align:right">Approved</th></tr>${lines(d.est || estOf(k)).map(([a, b], i) => `<tr><td>${a}</td><td style="text-align:right">${Q(b)}</td><td style="text-align:right">${Q(l[i][1])}</td></tr>`).join('')}<tr><td><b>Total</b></td><td style="text-align:right"><b>${Q(d.est || estOf(k))}</b></td><td style="text-align:right"><b>${Q(ap)}</b></td></tr></table><p class="dn2">LPO 1 covers labour (incl. paint) and consumables. Spare parts are paid on the Final LPO at invoice.</p><div class="sig"><div>✓ Certified<b>${esc(d.surveyor || 'Surveyor')}</b><span>Surveyor</span></div>${ok ? `<div>✓ Certified<b>Head of Claims</b><span>Approved · ${ok.w}</span></div>` : ''}</div></div>`;
+    return `<div class="dsheet">${dhdr()}<h4>FINAL LPO — SPARE PARTS</h4><p class="dc">${fo ? 'Approved with the invoice and credit note' : 'Generated by the surveyor with the invoice approval — pending the package approval'}</p>${head}<table class="hist"><tr><th>Description</th><th style="text-align:right">Amount</th></tr><tr><td>Spare parts as per the approved estimate${d.supp ? ' and supplementaries' : ''}</td><td style="text-align:right">${Q(l[0][1])}</td></tr><tr><td>LPO 1 — labour (incl. paint) and consumables · ${esc(d.lpoNo || '')}</td><td style="text-align:right">${Q(l[1][1] + l[2][1])}</td></tr><tr><td><b>Total approved repair cost</b></td><td style="text-align:right"><b>${Q(k.amt)}</b></td></tr>${k.collCash ? `<tr><td>Less collected by the garage — excess and 20% of parts</td><td style="text-align:right">−${Q(k.collCash)}</td></tr>` : ''}<tr><td><b>Credit note amount</b></td><td style="text-align:right"><b>${Q(cnAmt(k))}</b></td></tr></table><div class="sig"><div>✓ Certified<b>${esc(d.surveyor || 'Surveyor')}</b><span>Generated · Surveyor${sv ? ' · ' + sv.w : ''}</span></div>${fo ? `<div>✓ Certified<b>Head of Claims</b><span>Approved · ${fo.w}</span></div>` : ''}</div></div>`; };
+  // payment wording
+  const pPB = STEP.pay.body; STEP.pay.body = (k, dn) => pPB(k, dn).replace('<span>Final LPO</span>', '<span>LPO 1 + Final LPO</span>');
+})();
+
+// ───────────────────────────── agreed changes (visit BRD, 3 Dec): inspection = 7 mandatory photos + AI classification; estimate = 3 headers on the AI baseline
+const aiTag = (t, warn) => `<div class="aitg${warn ? ' w' : ''}">AI: ${esc(t)}</div>`;
+const capMode = k => (+String(k.id || '').replace(/\D/g, '').slice(-1) || 0) % 3 === 2 ? 'Bulk upload' : 'Live capture';
+function photosSec(k, n, by, w, pre, c1) {
+  const dm = (k.p.damages || 'Damage area').split(/,\s*|\s+and\s+/).filter(Boolean).map(capF); while (dm.length < 3) dm.push(dm[dm.length - 1] || 'Damage area');
+  const set = c1 ? [['Front view', 'f'], ['Damage — ' + dm[0].toLowerCase(), 'dmg'], ['Damage — ' + dm[1].toLowerCase(), 'dmg']]
+    : [['Front view', 'f'], ['Rear view', 'r'], ['Left side', 'l'], ['Right side', 'rs'], ['Damage — ' + dm[0].toLowerCase(), 'dmg'], ['Damage — ' + dm[1].toLowerCase(), 'dmg'], ['Damage — ' + dm[2].toLowerCase(), 'dmg']];
+  let i = 0; const tiles = set.map(([ai, st]) => { i++; return shot(pre + '-' + String(i).padStart(3, '0'), 'Photo ' + i, st, '', by, w, aiTag(ai)); }).join('');
+  const geo = `<div class="geo ok"><i>✓</i><div><b>Within 500 m of the garage</b><span>${c1 ? 'Surveyor capture' : 'All ' + i + ' photos'} · location, date and time stamped · configurable</span></div></div>`;
+  const must = `<div class="pg"><div class="pgh">${c1 ? '3 photos' : '7 photos — 4 full views and 3 damage close-ups'}<span class="tag n">Mandatory</span></div><div class="pgrid">${tiles}</div>${c1 ? '' : geo}</div>`;
+  if (c1) return NSEC(n, 'Photos', `<div class="evset">${must}</div>`, 'Captured by ' + esc(by));
+  const vid = `<div class="vrow"><button class="ev vid big" data-ev="${esc(evData('Walk-around video · 0:48', 'vid', '', by, w))}">${evThumb('vid')}<span class="evl">Walk-around · 0:48</span></button><div><b>Walk-around video</b><span>${esc(w)}</span></div></div>`;
+  const opt = `<div class="pg"><div class="pgh">Optional<span class="tag n">3 received</span></div>${vid}<div class="pgrid">${shot(pre + '-008', 'Odometer', 'odo', '58,452 km', by, w, aiTag('Odometer'))}${shot(pre + '-009', 'Additional photo', 'fl', '', by, w, aiTag('Front-left corner'))}</div></div>`;
+  return NSEC(n, 'Photos and video', `<div class="evset">${must}${opt}</div>`, (capMode(k) === 'Bulk upload' ? 'Bulk upload' : 'Live capture') + ' · ' + esc(by));
+}
+STEP.insp.body = (k, dn) => {
+  const d = k.data, v = vehOf(k), f = CF(), c1 = typeof isC1 === 'function' && isC1(k);
+  if (!dn) return NSEC(1, 'Inspection details', `<div class="evempty"><b>Not received yet</b><span>Inspection details and photos arrive from the ${c1 ? 'Surveyor' : 'Garage'} portal.</span></div>` + (d.vnr ? `<div class="note">${esc(d.vnr)}</div>` : ''));
+  const e = tlE(k, 'Inspection submitted'), w = e ? e.w : '', by = c1 ? (d.surveyor || 'Surveyor') + ' · surveyor' : d.garage || 'Garage';
+  const drv = /Major|Total/.test(k.sev || '') ? 'Not drivable — towed' : 'Drivable';
+  const s1 = NSEC(1, 'Inspection details', CELLS([['Accident type', esc(f.acc.accType || '—')], ['Damage areas', esc(k.p.damages || '—')], ['Drivability', drv], ['Pre-existing damage', 'None noted'], ['Odometer · optional', c1 ? 'Not captured' : '58,452 km'], ['Capture mode', c1 ? 'Live capture — surveyor' : capMode(k)], ['Location', c1 ? 'TPI garage, Doha' : esc(d.garage || 'Garage') + ', Doha'], ['Captured', esc(w || '—')]]) + `<div class="inote"><b>Inspection notes</b><p>Damage matches the police report and the declared areas.</p><span>${esc(by)} · ${w}</span></div>`);
+  if (c1) return s1 + photosSec(k, 2, by, w, 'SP', 1);
+  const ok = ' <span class="pok">✓ Matches the policy</span>';
+  return s1 + photosSec(k, 2, by, w, 'GP') + NSEC(3, 'Vehicle verification', CELLS([['Registration plate', esc(v.plate) + ok], ['Chassis / VIN', esc(v.chassis) + ok], ['Engine number', esc(v.engine) + ok], ['Colour', 'White' + ok]])) + docsSec(k, 4);
+};
+// ── estimate: spare parts · labour (incl. paint) · consumables
+function estItems3(k, est) {
+  const it = estItems(k, est), n = it.parts.length;
+  it.parts.forEach((x, i) => { x.ai = i === 1 ? (x.prop === 'Replace' ? 'Repair' : 'Replace') : x.prop; x.fix = x.ai !== x.prop; x.src = n > 1 && i === n - 1 ? 'tp' : 'ag'; });
+  it.labour = [{ n: 'Body, fitting and paint labour', cat: 'Labour (incl. paint)', prop: it.labour[0].prop, q: it.labour[0].q, u: it.labour[0].u, net: it.lb }];
+  it.cons = [{ n: 'Consumables', cat: 'Consumables', prop: 'As per the consumables chart', q: 1, u: it.pc, net: it.pc }];
+  return it;
+}
+const itemCard3 = x => `<div class="itm"><div class="ih"><span class="iic">▣</span><div><b>${esc(x.n)}</b><span>${esc(x.cat)}</span></div>${x.src === 'tp' ? '<span class="chipd">📄 supplier_invoice.pdf</span>' : ''}</div><div class="ik">${x.ai ? `<span>AI: <b>${esc(x.ai)}</b></span><span>Garage: <b>${esc(x.prop)}</b> <span class="tag ${x.fix ? 'a' : 'g'}">${x.fix ? 'Corrected' : 'Confirmed'}</span></span><span>Source: <b>${x.src === 'tp' ? 'Third-party supplier — supplier invoice attached' : 'Agency'}</b></span>` : `<span>Basis: <b>${esc(x.prop)}</b></span>`}</div>${KV([['Quantity', String(x.q)], ['Unit price', Q(x.u)], ['Net price', '<b>' + Q(x.net) + '</b>']])}</div>`;
+STEP.est.body = (k, dn) => {
+  const d = k.data, c1 = typeof isC1 === 'function' && isC1(k);
+  if (!d.est) return NSEC(1, 'Repair estimate', `<div class="evempty"><b>Not received yet</b><span>${c1 ? 'The surveyor uploads the TPI garage estimate received at intake and reviews it.' : 'The estimate arrives from the Garage portal. The Claims Handler only views it.'}</span></div>`);
+  const it = estItems3(k, d.est), e = tlE(k, 'Estimate submitted'), w = e ? e.w : '', rp = it.parts.filter(x => x.prop === 'Repair').length, fx = it.parts.filter(x => x.fix).length;
+  const sec = (n, h, arr, open) => `<details class="card esec"${open ? ' open' : ''}><summary><span class="nn">${n}</span><b>${h}</b><span class="ic">${arr.length} item${arr.length === 1 ? '' : 's'}</span></summary>${arr.map(itemCard3).join('')}</details>`;
+  const res = k.reserve, diff = d.est - res, si = CF().pol.si || 0, who = c1 ? (k.p.insurer || 'TPI') + ' — garage estimate' : d.garage || 'Garage';
+  const src = c1 ? 'TPI garage estimate — reviewed by the surveyor' : 'AI baseline — confirmed by the garage' + (fx ? ' · ' + fx + ' line' + (fx > 1 ? 's' : '') + ' corrected' : '');
+  const left = `<div class="card ehd"><div><span>Submitted ${esc(w)}</span><b>${esc(who)}</b></div><div class="ecn"><div><b>${it.parts.length}</b><span>Damage parts</span></div><div><b class="o">${rp}</b><span>Parts to repair</span></div><div><b class="r">${it.parts.length - rp}</b><span>Parts to replace</span></div></div></div>`
+    + `<div class="esrc"><span>Estimate source</span><b>${esc(src)}</b><button class="btn sm" data-toast="Opens the ${c1 ? 'TPI' : 'garage'} estimate PDF.">${c1 ? 'TPI estimate PDF' : 'Garage estimate PDF'}</button></div>`
+    + sec(1, 'Spare parts', it.parts, 1) + sec(2, 'Labour (incl. paint)', it.labour, 1) + sec(3, 'Consumables', it.cons, 1);
+  const right = `<div class="card">${KV([['Spare parts', Q(it.pp)], ['Labour (incl. paint)', Q(it.lb)], ['Consumables', Q(it.pc)], ['Subtotal', Q(d.est)], ['Discount', Q(0)]])}<div class="netp"><b>Net payable</b><b>${Q(d.est)}</b></div><button class="btn sm wide" data-toast="Opens the ${c1 ? 'TPI' : 'garage'} quotation PDF.">View quotation</button></div>
+    <div class="card"><div class="rlbl" style="display:flex">Against the reserve <span class="tag ${diff > 0 ? 'a' : 'g'}" style="margin-left:auto">${diff > 0 ? 'Above reserve' : 'Within reserve'}</span></div>${KV([['Estimate', Q(d.est)], ['Reserve in force', Q(res)], ['Difference', `<b style="color:${diff > 0 ? '#b45309' : '#15803d'}">${diff > 0 ? '+' : '−'}${Q(Math.abs(diff))} · ${Math.round(Math.abs(diff) / res * 100)}%</b>`], si && !c1 ? ['Share of sum insured', (d.est / si * 100).toFixed(1) + '% of ' + Q(si)] : null])}</div>
+    <div class="card"><div class="rlbl">Estimate revisions (1)</div><div class="rev"><b>Revision 1</b><span class="tag b">Current</span><div class="help">${esc(w)}</div></div></div>`;
+  return `<div class="estg"><div>${left}</div><div>${right}</div></div>`;
+};
+
 // ───────────────────────────── queues
 const kidOf = (id, C = S.claim) => C.kids.find(k => k.id === id);
 const curKid = () => kidOf(S.claim.sel);
@@ -2035,13 +2756,13 @@ function renderClaimQ() {
 }
 function renderCQBody() {
   const q = S.cq, rows = S.claims.filter(c => inBucket(c, q.b) && (!q.type || c.f.parties.some(p => p.ptype === q.type)) && (!q.flag || claimFlags(c).some(x => x[0] === q.flag)) && qMatch(q.s, [c.no, c.fnol, c.f.pol.name, c.f.pol.plate, c.f.rep.number])).sort((a, b) => b.n.localeCompare(a.n));
-  document.getElementById('qbody').innerHTML = rows.length ? `<table class="hist qt"><tr><th>Claim</th><th>Insured · vehicle</th><th>Accident</th><th>Child claims · current step</th><th style="text-align:right">Reserve</th><th>Status</th><th>Updated</th></tr>${rows.map(c => `<tr class="r" data-oc="${c.no}">
-    <td><b class="qlk">${c.no}</b><div class="help">${c.fnol}</div></td>
-    <td>${esc(c.f.pol.name)}<div class="help">${esc(c.f.pol.make + ' ' + c.f.pol.model)} · ${c.f.pol.plate}</div></td>
-    <td>${esc(c.f.acc.accType || '—')}<div class="help">${esc(c.f.acc.nature || '')}${c.tag ? ' · ' + esc(c.tag.split(' · ')[0]) : ''}</div></td>
+  document.getElementById('qbody').innerHTML = rows.length ? `<table class="hist qt"><tr><th>Claim</th><th>Insured · vehicle</th><th>Accident</th><th>Child claims · current step</th><th style="text-align:right">Reserve</th><th>Updated</th></tr>${rows.map(c => `<tr class="r" data-oc="${c.no}">
+    <td class="nw"><b class="qlk">${c.no}</b><div class="qst">${tagH(parentStatus(c))}${claimFlags(c).map(tagH).join("")}</div></td>
+    <td class="nw">${esc(c.f.pol.name)}<div class="help">${esc(c.f.pol.make + ' ' + c.f.pol.model)} · ${c.f.pol.plate}</div></td>
+    <td class="nw">${esc(c.f.acc.accType || '—')}<div class="help">${esc(c.f.acc.nature || '')}${c.tag ? ' · ' + esc(c.tag.split(' · ')[0]) : ''}</div></td>
     <td>${c.kids.map(k => `<div class="kq"><span class="tag ${!c.posted ? 'a' : k.closed ? 'g' : 'b'}">-${k.id.slice(-2)} ${KSHORT[k.kind]}</span><span class="help">${esc(kidStage(c, k))}</span></div>`).join('')}</td>
-    <td style="text-align:right">${Q(c.kids.reduce((a, k) => a + (c.posted ? k.reserve : bandOf(k.sev, c)[1]), 0))}</td>
-    <td>${tagH(parentStatus(c))}<div>${claimFlags(c).map(tagH).join(' ')}</div></td><td class="help">${lastW(c)}</td></tr>`).join('')}</table>` : '<div class="note" style="padding:20px 4px">No claims match.</div>';
+    <td class="nw" style="text-align:right">${Q(c.kids.reduce((a, k) => a + (c.posted ? k.reserve : bandOf(k.sev, c)[1]), 0))}</td>
+    <td class="help nw">${lastW(c).replace(", ", "<br>")}</td></tr>`).join('')}</table>` : '<div class="note" style="padding:20px 4px">No claims match.</div>';
 }
 function renderFnolQ() {
   const q = S.fq, B = [['all', 'All'], ['Draft', 'Draft'], ['FNOL Accepted', 'Accepted']];
@@ -2052,11 +2773,11 @@ function renderFnolQ() {
 }
 function renderFQBody() {
   const q = S.fq, rows = S.fnols.filter(e => (q.b === 'all' || e.status === q.b) && qMatch(q.s, [e.id, e.snap.pol.name, e.snap.pol.plate, e.snap.rep.number])).sort((a, b) => b.n.localeCompare(a.n));
-  document.getElementById('qbody').innerHTML = rows.length ? `<table class="hist qt"><tr><th>FNOL</th><th>Police report</th><th>Insured · vehicle</th><th>Accident type</th><th>Channel</th><th>Received</th><th>Status</th><th>Claim</th></tr>${rows.map(e => { const C = e.claim && S.claims.find(c => c.no === e.claim), re = C && C.tl.some(x => x.t.startsWith('FNOL reopened'));
+  document.getElementById('qbody').innerHTML = rows.length ? `<table class="hist qt"><tr><th>FNOL</th><th>Police report</th><th>Insured · vehicle</th><th>Accident type</th><th>Received · channel</th><th>Status</th><th>Claim</th></tr>${rows.map(e => { const C = e.claim && S.claims.find(c => c.no === e.claim), re = C && C.tl.some(x => x.t.startsWith('FNOL reopened'));
     return `<tr class="r" data-of="${e.id}">
-    <td><b class="qlk">${e.id}</b></td><td>${esc(e.snap.rep.number || '—')}</td><td>${esc(e.snap.pol.name)}<div class="help">${esc(e.snap.pol.make + ' ' + e.snap.pol.model)} · ${e.snap.pol.plate}</div></td>
-    <td>${esc(e.snap.acc.accType || '—')}</td><td>${esc(e.snap.channel)}</td><td class="help">${e.received}</td>
-    <td>${tagH(e.status === 'Draft' ? ['Draft', 'a'] : re ? ['FNOL Reopened', 'b'] : ['FNOL Accepted', 'g'])}</td><td>${e.claim ? `<span class="qlk">${e.claim}</span>` : '—'}</td></tr>`; }).join('')}</table>` : '<div class="note" style="padding:20px 4px">No FNOLs match.</div>';
+    <td class="nw"><b class="qlk">${e.id}</b></td><td class="nw">${esc(e.snap.rep.number || '—')}</td><td>${esc(e.snap.pol.name)}<div class="help">${esc(e.snap.pol.make + ' ' + e.snap.pol.model)} · ${e.snap.pol.plate}</div></td>
+    <td class="nw">${esc(e.snap.acc.accType || '—')}</td><td class="nw">${e.received}<div class="help">${esc(e.snap.channel)}</div></td>
+    <td class="nw">${tagH(e.status === 'Draft' ? ['Draft', 'a'] : re ? ['Reopened', 'b'] : ['Accepted', 'g'])}</td><td class="nw">${e.claim ? `<span class="qlk">${e.claim}</span>` : '—'}</td></tr>`; }).join('')}</table>` : '<div class="note" style="padding:20px 4px">No FNOLs match.</div>';
 }
 
 // ───────────────────────────── claim workspace
