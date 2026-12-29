@@ -1859,7 +1859,7 @@ function doPost(hvOk) {
   C.posted = true; C.hv = false; C.ver = 1;
   C.kids.forEach(k => { k.reserve = bandOf(k.sev)[1]; k.log.push({ q: ++SEQ, w: stamp(0), what: 'Reserve posted — ' + bandOf(k.sev)[0] + ' band', old: 0, nw: k.reserve, by: hvOk && k.sev === 'High-value damage' ? 'Head of Claims' : 'Claims Handler' }); T(k, 'Reserve posted', bandOf(k.sev)[0] + ' · ' + Q(k.reserve)); });
   C.tl.push({ q: ++SEQ, t: 'Reserve posted', s: C.kids.length + ' child claim' + (C.kids.length === 1 ? '' : 's') + ' · total ' + Q(C.kids.reduce((a, k) => a + k.reserve, 0)), w: stamp(0) });
-  C.tl.push({ q: ++SEQ, t: 'Reinsurance case registered', s: (C.tag ? 'Catastrophe event cover · ' : '') + 'Motor XoL 2026 · recoverable only', w: stamp(0) });
+  C.tl.push({ q: ++SEQ, t: 'Reinsurance case registered', s: (C.tag ? 'Catastrophe event cover · ' : '') + 'Motor quota share 2026 (40% · Re-A 60%, Re-B 40%) and XoL per risk · recoverable only', w: stamp(0) });
   C.sel = C.kids[0].id; C.view = curStep(C.kids[0]);
   toast('Reserve posted. The journey continues per child claim — switch with the tabs.');
 }
@@ -2918,6 +2918,61 @@ const defWhy = k => k.path === 'norep' ? CLOSEWHY[2] : k.data.nil ? CLOSEWHY[3] 
   };
   const NM = { cof: k => (k.data.cofNo || 'Offer-draft') + '.pdf', tlr: () => 'TLR-' + S.claim.no.slice(-4) + '.pdf', bcn: k => (k.data.cn || 'Credit-note') + '.pdf' };
   document.addEventListener('click', e => { const t = e.target.closest('[data-doc]'); if (!t || !NM[t.dataset.doc]) return; const b = document.querySelector('#evbox .dvh b'); if (b) b.textContent = NM[t.dataset.doc](curKid()); });
+})();
+
+// ───────────────────────────── steps7 — treaty reinsurance (Recovery BRD 5A): policy level, every payment and every recovery, any fault
+// Prototype treaty programme (values from the BRD example): quota share 40% ceded to Re-A 60% / Re-B 40%; XoL per risk above the retention.
+const QS = { name: 'Motor quota share 2026', ced: 0.4, panel: [['Re-A', 0.6], ['Re-B', 0.4]] };
+const XOLN = 'Motor XoL per risk 2026';
+const akShare = C => { const fp = FACP[polIdx(C)]; const co = fp && fp.kind === 'co' ? fp.lead / 100 : 1, fac = fp && fp.kind === 'fac' ? fp.re.reduce((a, r) => a + r[1], 0) / 100 : 0; return co * (1 - fac); };
+const riNotes = k => k.ri || (k.ri = []);
+function riRaise(k, kind, ev, base) {
+  if (!(base > 0)) return; const C = S.claim, sh = akShare(C), own = r10(base * sh), qs = r10(own * QS.ced), w = stamp(0), out = [];
+  QS.panel.forEach(([n, p]) => { const a = r10(qs * p); out.push({ no: 'AK-RI-' + kind + '-2026-' + rn(5), kind, treaty: QS.name, party: n, ev, basis: base, amt: kind === 'DN' ? a : -a, w }); });
+  if (kind === 'DN') { const kept = r10((k.paid) * sh * (1 - QS.ced)), done = riNotes(k).filter(x => x.treaty === XOLN).reduce((a, x) => a + x.amt, 0), xol = Math.max(0, r10(kept - RET) - done);
+    if (xol > 0) out.push({ no: 'AK-RI-DN-2026-' + rn(5), kind: 'DN', treaty: XOLN, party: 'XoL panel', ev, basis: kept, amt: xol, w }); }
+  riNotes(k).push(...out);
+  T(k, kind === 'DN' ? 'Reinsurance debit notes raised' : 'Reinsurance credit notes raised', out.map(x => x.party + ' ' + Q(Math.abs(x.amt))).join(' · ') + ' · ' + ev, 'System');
+}
+// raise notes automatically whenever an action pays money out or records money received
+(() => {
+  const recvd = k => k.recs.reduce((a, r) => a + (r.recvd || 0), 0);
+  let dep = 0; Object.keys(ACT).forEach(n => { const f = ACT[n];
+    ACT[n] = function (k, arg) { if (dep) return f.apply(this, arguments); dep++; const p0 = k && k.recs ? k.paid : 0, r0 = k && k.recs ? k.recs.map(r => r.recvd || 0) : []; let res; try { res = f.apply(this, arguments); } finally { dep--; }
+      if (k && k.recs) { if (k.paid > p0) riRaise(k, 'DN', 'Payment ' + (k.data.payref || ''), k.paid - p0); k.recs.forEach((r, i) => { const d = (r.recvd || 0) - (r0[i] || 0); if (d > 0) riRaise(k, 'CN', 'Recovery from ' + r.from, d); }); }
+      return res; }; });
+})();
+// reinsurance is not a journey step any more (system notes); catastrophe keeps the event tag step
+(() => { const p = stepsOf; stepsOf = k => { const s = p(k); return k.kind === 'CAT' ? s : s.filter(x => x !== 'ri'); }; })();
+STEP.ri.body = (k, dn) => { const tag = S.claim.tag;
+  const top = MONEY('Paid on this child claim', Q(k.paid), dn ? ['Added to the event', 'g'] : ['Action required', 'a'], tag ? 'Catastrophe event · ' + esc(tag) : 'Not tagged to a catastrophe event yet', META([['Event', tag ? esc(tag) : '—'], ['Cover', 'Catastrophe XoL — event aggregate']]));
+  const left = C2('Catastrophe event', tag ? KV([['Event', esc(tag)]]) : `<div class="grid3">${cSel(k, 'catTag', 'Catastrophe event', CAT_EVENTS, { req: 1 })}</div>`);
+  return top + L2(left, riCard(k)); };
+// rail card on payment / recovery payment / close
+function riCard(k) {
+  const n = riNotes(k), sh = akShare(S.claim);
+  if (!n.length) { const base = payable(k), qs = r10(base * sh * QS.ced);
+    return C2('Reinsurance', KV([['Treaty', QS.name + ' · ' + QS.ced * 100 + '% ceded'], ...QS.panel.map(([p, s]) => [p + ' · ' + s * 100 + '%', base ? 'DN ' + Q(r10(qs * s)) + ' on payment' : '—'])])); }
+  const net = n.reduce((a, x) => a + x.amt, 0);
+  return C2('Reinsurance notes', `<table class="hist"><tr><th>Note</th><th>Reinsurer</th><th style="text-align:right">Amount</th></tr>${n.map(x => `<tr><td>${x.kind}</td><td>${esc(x.party)}</td><td style="text-align:right">${x.amt < 0 ? '−' : ''}${Q(Math.abs(x.amt))}</td></tr>`).join('')}<tr><td colspan="2"><b>Net due from reinsurers</b></td><td style="text-align:right"><b>${Q(net)}</b></td></tr></table>`);
+}
+(() => { const ins = (h, c) => h.endsWith('</div></div>') ? h.slice(0, -12) + c + '</div></div>' : h + c;
+  ['pay', 'bpay', 'rpay', 'close'].forEach(s => { if (!STEP[s]) return; const p = STEP[s].body; STEP[s].body = (k, dn) => { const h = p(k, dn); return s === 'close' && !riNotes(k).length ? h : ins(h, riCard(k)); }; });
+})();
+// claim details → Reinsurance tab: treaty programme, panel and the note ledger
+(() => { const p = riBlock;
+  riBlock = C => { let h = p(C).replace(/(Treaties applicable<\/span><span>)(Motor XoL 2026)/, '$1' + QS.name + ' · XoL per risk'); const all = C.kids.flatMap(k => riNotes(k).map(x => Object.assign({ kid: k.id.slice(-2) }, x))), sh = akShare(C);
+    const treaty = dsc('Treaty programme', kv4([['Quota share', QS.name], ['Ceded', QS.ced * 100 + '% of Al Koot’s share'], ['Al Koot share of the policy', Math.round(sh * 100) + '%'], ['XoL per risk', 'Retention ' + Q(RET) + ' after quota share']])
+      + `<table class="hist"><tr><th>Panel</th><th style="text-align:right">Share of the quota share</th></tr>${QS.panel.map(([n, s]) => `<tr><td>${n}</td><td style="text-align:right">${s * 100}%</td></tr>`).join('')}</table>`, C.tag ? 'Catastrophe XoL also applies — event aggregate' : '');
+    const net = all.reduce((a, x) => a + x.amt, 0);
+    const led = dsc('Ledger', all.length ? `<table class="hist"><tr><th>Note</th><th>Child</th><th>Treaty</th><th>Reinsurer</th><th>Event</th><th style="text-align:right">Amount</th></tr>${all.map(x => `<tr><td style="white-space:nowrap">${x.kind} ${esc(x.no)}</td><td>-${x.kid}</td><td>${esc(x.treaty)}</td><td>${esc(x.party)}</td><td>${esc(x.ev)}</td><td style="text-align:right;white-space:nowrap">${x.amt < 0 ? '−' : ''}${Q(Math.abs(x.amt))}</td></tr>`).join('')}<tr><td colspan="5"><b>Net due from reinsurers</b></td><td style="text-align:right"><b>${Q(net)}</b></td></tr></table>` : '<div class="help">No notes yet — a debit note is raised on each payment and a credit note on each recovery received.</div>', all.length ? all.length + ' notes' : '');
+    h = h.replace(/<div class="dsc"><div class="h">Treaty[\s\S]*?(?=<div class="dsc">)/, treaty).replace(/<div class="dsc"><div class="h">Ledger[\s\S]*$/, led);
+    return h.replace(/<div class="dinfo[^"]*"><div><b>(Reinsurance recovery due|Within retention|Reinsurance recovery not due yet)<\/b>[\s\S]*?<\/div>(<span class="x2 help">Read only<\/span>)?<\/div>/, all.length ? `<div class="dinfo a"><div><b>Reinsurance notes raised</b>Debit notes on every payment, credit notes on every recovery received — net ${Q(net)} due from reinsurers.</div></div>` : `<div class="dinfo"><div><b>No reinsurance notes yet</b>Nothing has been paid or recovered on this claim.</div></div>`); };
+})();
+// recovery summary + claim recovery table: treaty notes instead of the old XoL line
+(() => { const pr = claimRecRows; claimRecRows = C => pr(C).filter(r => !/^Reinsurance — Motor XoL/.test(r.tl || '')).concat(C.kids.flatMap(k => riNotes(k).map(x => ({ kid: k.id.slice(-2), no: x.no, tl: 'Reinsurance — ' + x.treaty, from: x.party, dn: x.no, amt: Math.abs(x.amt), recvd: 0, st: x.kind === 'DN' ? 'DN Raised' : 'CN Raised' }))));
+  const ps = recSummary; recSummary = C => { const net = C.kids.reduce((a, k) => a + riNotes(k).reduce((b, x) => b + x.amt, 0), 0);
+    return ps(C).replace(/Motor XoL 2026 — not reached \(retention [^)]*\)/, net ? 'Treaty notes — net ' + Q(net) + ' due from reinsurers' : QS.name + ' — no notes yet'); };
 })();
 
 // ───────────────────────────── queues
