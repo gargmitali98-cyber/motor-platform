@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fleetmaster – Create FNOL</title>
+<title>Fleetmaster – FNOL &amp; Claims</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;font-family:"Segoe UI",Inter,system-ui,-apple-system,sans-serif;color:#111827;background:#fff;font-size:14px}
@@ -124,6 +124,173 @@ input[readonly]{background:#f3f4f6;color:#6b7280}
 .modal h2{margin:0 0 6px;font-size:21px}.modal .m{color:#4b5563;margin-bottom:16px}
 #toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:11px 18px;border-radius:8px;font-size:14px;z-index:40;display:none;max-width:760px}
 .miss{margin:8px 0 0;padding-left:18px;color:#7f1d1d;font-size:13.5px}
+/* claim workspace */
+.step .ss{display:block;font-size:12.5px;color:#1f7ac2;font-weight:400;margin-top:2px;line-height:1.35}
+.step.lock{cursor:default}.step.lock .t{color:#9ca3af}
+.chd{display:flex;align-items:center;gap:16px;padding:18px 22px}
+.chd .nm{font-size:19px;font-weight:600}.chd .mt{font-size:13px;color:#6b7280;margin-top:4px}
+.chd .bt{margin-left:auto;display:flex;gap:12px}
+.btn.dng{background:#f28b82;border-color:#f28b82;color:#fff}
+.ctabs{display:flex;gap:10px;margin:0 0 22px;overflow-x:auto;padding-bottom:4px}
+.ctab{flex:0 0 auto;width:236px;text-align:left;border:1px solid #e5e7eb;background:#fff;border-radius:10px;padding:10px 14px 4px;color:#111827;font-family:inherit}
+.ctab .i{font-size:12px;color:#6b7280;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ctab .l{font-weight:600;font-size:14px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ctab.on{border-color:#1677c9;background:#f5f9fe;box-shadow:inset 0 -3px 0 #1677c9}
+.ctab:disabled{opacity:.55;cursor:not-allowed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:10px 20px;font-size:14px;align-content:start}.kv>span:nth-child(odd){color:#6b7280}.kv>span:nth-child(even){text-align:right}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f3f4f6;font-size:14px}.tl li:last-child{border-bottom:0}.tl .ok{color:#15803d}.tl .w{margin-left:auto;color:#6b7280;font-size:12px;white-space:nowrap}
+.act2{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:18px;padding-top:16px;border-top:1px solid #eef0f3}
+.ra{display:inline-flex;align-items:center;gap:8px}
+.role{font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#4b5563;background:#f3f4f6;border-radius:4px;padding:3px 7px}
+.chk{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #f3f4f6;font-size:14px}.chk>span:first-child{width:16px;text-align:center}.chk .ok{color:#15803d;font-weight:700}.chk .no{color:#9ca3af}
+/* sidebar and queues */
+.rail.wide{width:258px;align-items:stretch;padding:14px 12px;gap:1px;overflow:auto}
+.sb-brand{display:flex;gap:10px;align-items:center;padding:2px 6px 12px}
+.sb-brand .logo{margin:0;width:38px;height:38px;flex:0 0 38px}
+.sb-brand b{display:block;font-size:14.5px}.sb-brand small{font-size:11.5px;color:#6b7280}
+.sb-h{font-size:12px;color:#6b7280;padding:10px 10px 6px}
+.sb-i{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:7px;font-size:14px;color:#111827;cursor:pointer}
+.sb-i:hover{background:#f3f4f6}.sb-i svg{width:18px;height:18px;flex:0 0 18px;color:#374151}.sb-i .chev{margin-left:auto;color:#6b7280}
+.sb-sub{padding-left:38px}.sb-i.on{background:#eef4fb;color:#0b5ea8;font-weight:600}
+.sb-me{margin-top:auto;display:flex;align-items:center;gap:10px;padding:12px 6px 4px;font-size:14px;font-weight:500;border-top:1px solid #eef0f3}
+.sb-me .av{width:32px;height:32px;border-radius:50%;background:#f3f4f6;border:1px solid #e5e7eb;display:flex;align-items:center;justify-content:center;font-size:12px;color:#374151}
+.qhd{display:flex;align-items:center;gap:16px;margin-bottom:16px}.qhd h1{margin:0}.qhd .qs{margin-left:auto;width:440px}
+.qbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.qt td{vertical-align:top}.qt tr.r{cursor:pointer}.qt tr.r:hover td{background:#f8fafc}
+.qlk{color:#1677c9;font-weight:600}
+.kq{display:flex;align-items:center;gap:8px;white-space:nowrap}.kq .tag{margin:3px 0}
+</style>
+<style id="cw-css">
+/* ───── claim workspace — compact, Figma Volaris look ───── */
+.steps.cmp{width:200px;padding:18px 0 18px 18px}
+.steps.cmp .step{height:58px;gap:12px}
+.steps.cmp .step .n{width:30px;height:30px;font-size:13px}
+.steps.cmp .step .t{font-size:13px}
+.steps.cmp .step .ss{font-size:11.5px}
+.steps.cmp .step:not(:last-child)::after{left:14px;top:46px;height:26px}
+.content.cwm{padding:18px 26px 0;background:#f4f6f9}
+.cw{font-size:13px;color:#111827}
+.cw .crumb{font-size:13px;margin:0;display:flex;align-items:center;gap:8px}
+.cw .crumb .link{font-size:13px!important}
+.cw .ctop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.cw .ctop .chd{margin-left:auto;display:flex;gap:8px;padding:0;border:0;background:none}
+.cw .btn.sm{height:32px;font-size:13px;padding:0 12px;border-radius:6px}
+.cw .btn.dng{background:#fff;border-color:#f3b1ab;color:#d93025}
+.cw .card{border-radius:10px;padding:16px 18px;margin-bottom:14px;border-color:#e6e9ee}
+.cw .cap{font-size:11.5px;letter-spacing:.6px;color:#4b5563;padding-bottom:10px;margin-bottom:12px}
+.cw .kv{font-size:13px;gap:8px 16px}
+.cw .tag{font-size:11px;padding:2px 8px;margin:0 4px 0 0;border-radius:999px}
+.cw .tag.n{background:#f3f4f6;color:#6b7280}
+.cw .hist{font-size:12.5px}
+.cw .hist th{font-size:11px;padding:7px 8px}
+.cw .hist td{padding:8px}
+.cw .sub{font-size:12.5px;margin:14px 0 8px;color:#374151}
+.cw .chk{font-size:13px;padding:7px 0}
+.cw .note{font-size:12px}
+.cw .grid3{gap:14px 18px}
+.cw .fld>label{font-size:11.5px}
+.cw input[type=text],.cw input[type=date],.cw input[type=number],.cw select,.cw textarea{height:36px;font-size:13px}
+.cw .banner{font-size:13px;padding:12px 14px;margin-top:14px}
+.cw .act2{gap:10px 16px;margin-top:12px;padding-top:12px}
+.cw .role{font-size:10px}
+/* hero */
+.hero{position:relative;overflow:hidden;border-radius:12px;background:linear-gradient(100deg,#0f172a 0%,#1e293b 55%,#334155 100%);color:#fff;padding:18px 22px;display:flex;align-items:center;gap:18px;margin-bottom:12px;min-height:92px}
+.hero .car{position:absolute;right:250px;bottom:-8px;width:300px;opacity:.16}
+.hero .hn{font-size:20px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:10px}
+.hero .hn .tag{font-size:11px}
+.hero .hm{font-size:12.5px;color:#cbd5e1;margin-top:5px}
+.hero .hs{margin-left:auto;display:flex;gap:10px;position:relative;z-index:1}
+.hero .hs div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:8px 14px;min-width:112px}
+.hero .hs span{display:block;font-size:10.5px;color:#cbd5e1;text-transform:uppercase;letter-spacing:.5px}
+.hero .hs b{display:block;font-size:15px;margin-top:3px}
+/* child claim switcher */
+.kchips{display:flex;gap:8px;margin-bottom:10px;overflow-x:auto;padding-bottom:2px}
+.kc{flex:0 0 auto;display:flex;align-items:center;gap:8px;border:1px solid #e5e7eb;background:#fff;border-radius:8px;padding:7px 12px;font:inherit;font-size:12.5px;color:#111827;cursor:pointer}
+.kc .kn{color:#6b7280;font-size:11.5px}
+.kc b{font-weight:600}
+.kc .tag{margin:0}
+.kc.on{border-color:#1677c9;background:#f2f8fe;box-shadow:inset 0 -2px 0 #1677c9}
+.kc:disabled{opacity:.55;cursor:not-allowed}
+/* tabs */
+.ktabs{display:flex;gap:22px;border-bottom:1px solid #e5e7eb;margin-bottom:14px}
+.ktabs button{border:0;background:none;font:inherit;font-size:13px;color:#6b7280;padding:9px 0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.ktabs button.on{color:#1677c9;border-bottom-color:#1677c9;font-weight:600}
+/* layout */
+.cwg{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px;align-items:start}
+.cwg>.mainc{min-width:0;display:flex;flex-direction:column}
+.crail .card{padding:14px 16px}
+.rlbl{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.big{font-size:22px;font-weight:700;margin:6px 0 2px}
+.rsub{font-size:12px;color:#6b7280;margin-bottom:10px}
+.hi{background:#f2f8fe;border:1px solid #cfe3f7;border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.hi .big{margin:2px 0 0;font-size:20px}
+.lnks{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;padding-top:10px;border-top:1px solid #eef0f3}
+.lk{border:1px solid #d6e4f3;background:#fff;color:#1677c9;border-radius:6px;font:inherit;font-size:12px;padding:5px 9px;cursor:pointer}
+.lk:hover{background:#f2f8fe}
+.lk.r{color:#d93025;border-color:#f3c6c1}
+.rrow{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #f1f3f5}
+.rrow:last-of-type{border-bottom:0}
+.rrow b{font-weight:600;font-size:12.5px;display:block}
+.rrow span{font-size:11.5px;color:#6b7280}
+.rrow .r{text-align:right;white-space:nowrap}
+.crail .act2{flex-direction:column;align-items:stretch;gap:8px}
+.crail .act2 .ra{justify-content:space-between}
+.crail .act2 .btn{width:100%;max-width:190px}
+.mini li{padding:7px 0;font-size:12.5px}
+.linkb{border:0;background:none;color:#1677c9;font:inherit;font-size:12.5px;padding:0;margin-top:8px;cursor:pointer}
+/* step card */
+.sch{display:flex;align-items:flex-start;gap:10px;padding-bottom:12px;border-bottom:1px solid #eef0f3;margin-bottom:12px}
+.sch .st{font-size:15px;font-weight:700}
+.sch .ss2{font-size:12px;color:#6b7280;margin-top:2px}
+.sch .tag{margin-left:auto}
+/* approval tracker (replaces the flat approvals list) */
+.trk{border:1px solid #eef0f3;border-radius:8px;padding:10px 14px;margin-top:14px;background:#fcfcfd}
+.trk .th{display:flex;justify-content:space-between;font-size:11px;font-weight:600;color:#4b5563;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.ti{display:flex;gap:10px;position:relative;padding:6px 0 6px}
+.ti i{width:10px;height:10px;border-radius:50%;background:#d1d5db;margin-top:4px;flex:0 0 10px;z-index:1}
+.ti:not(:last-child)::after{content:"";position:absolute;left:4px;top:18px;bottom:-6px;border-left:2px solid #e5e7eb}
+.ti.done i{background:#16a34a}
+.ti.done:not(:last-child)::after{border-color:#86d3a5}
+.ti.now i{background:#f59e0b;box-shadow:0 0 0 3px #fde9c4}
+.ti b{display:block;font-size:12.5px;font-weight:600}
+.ti span{font-size:11.5px;color:#6b7280}
+.ti.todo b{color:#9ca3af;font-weight:500}
+/* sticky action bar */
+.abar{position:sticky;bottom:0;z-index:5;background:#fff;border:1px solid #e6e9ee;border-radius:10px 10px 0 0;box-shadow:0 -6px 18px rgba(15,23,42,.06);padding:10px 16px!important;margin:4px 0 0!important;justify-content:flex-end}
+.abar .al{margin-right:auto;font-size:11px;font-weight:600;color:#6b7280;text-transform:uppercase;letter-spacing:.5px}
+.spacer{height:18px}
+details.card>summary{cursor:pointer;list-style:none;font-size:11.5px;font-weight:600;color:#4b5563;letter-spacing:.6px;text-transform:uppercase}
+details.card>summary::after{content:"▾";float:right;color:#9ca3af}
+details.card[open]>summary{padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid #eef0f3}
+/* drawer v2 */
+.drawer.dv2{width:800px}
+.dv2 .dh{padding:18px 22px 0}
+.dv2 .dh h3{font-size:15px}
+.dv2 .dh p{color:#6b7280;font-size:12px;margin-top:3px}
+.dtabs{display:flex;gap:20px;border-bottom:1px solid #e5e7eb;padding:0 22px;margin-top:12px}
+.dtabs button{border:0;background:none;font:inherit;font-size:13px;color:#6b7280;padding:9px 0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.dtabs button.on{color:#1677c9;border-bottom-color:#1677c9;font-weight:600}
+.dv2 .db{background:#f6f7f9;padding:16px 22px 22px;font-size:13px}
+.dsc{background:#fff;border:1px solid #e6e9ee;border-radius:10px;padding:14px 16px;margin-bottom:12px}
+.dsc>.h{font-size:11.5px;font-weight:700;color:#374151;text-transform:uppercase;letter-spacing:.5px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #eef0f3;display:flex;align-items:center;gap:8px}
+.dsc>.h .r{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500;color:#6b7280}
+.kv4{display:grid;grid-template-columns:auto 1fr auto 1fr;gap:9px 16px;font-size:12.5px}
+.kv4>span:nth-child(odd){color:#6b7280}
+.kv4>span:nth-child(even){text-align:right;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.tiles>div{background:#fff;border:1px solid #e6e9ee;border-radius:10px;padding:10px 12px}
+.tiles span{display:block;font-size:10.5px;color:#6b7280;text-transform:uppercase;letter-spacing:.5px}
+.tiles b{display:block;font-size:17px;margin-top:4px}
+.tiles b.g{color:#15803d}.tiles b.r{color:#d93025}
+.dinfo{display:flex;gap:10px;align-items:flex-start;background:#eef5fd;border:1px solid #cfe3f7;border-radius:8px;padding:10px 12px;margin-bottom:12px;font-size:12.5px}
+.dinfo.a{background:#fff7e8;border-color:#f6d69b}
+.dinfo.g{background:#ecf8f1;border-color:#b7e4c7}
+.dinfo b{display:block}
+.dinfo .x2{margin-left:auto}
+.covers{margin:0;padding-left:16px}
+.covers li{margin:2px 0}
+.dv2 .hist{font-size:12.5px;background:#fff}
+.dv2 .df{padding:12px 22px}
 </style>
 </head>
 <body>
@@ -510,7 +677,7 @@ function policeCard() {
     <div class="fld${nbad ? ' bad' : ''}" style="max-width:820px;margin-top:18px"><label>Report number <i>*</i></label><input type="text" data-p="rep.number" id="repNo" value="${esc(r.number)}" placeholder="e.g. 2026/45873">${S.ocr.has('rep.number') ? '<div class="help ocr">From police report</div>' : '<div class="help">One police report = one FNOL. Checked against every FNOL and claim, open or closed.</div>'}${nbad ? '<div class="errt">Required</div>' : ''}</div>
     <div id="dupBox">${used ? dupBanner(used) : ''}</div></div>`;
 }
-const dupBanner = fnol => `<div class="banner a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17v.5"/></svg><div><b>Police report already used — ${fnol}</b><p>A second FNOL cannot be created. The existing FNOL reopens and the new parties are added to the same parent claim.</p><div style="margin-top:10px"><button class="btn sm pri" data-toast="Opens ${fnol} with a reopen entry in its history (date, channel, user, reason).">Open existing FNOL</button></div></div></div>`;
+const dupBanner = fnol => `<div class="banner a"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b45309" stroke-width="2"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17v.5"/></svg><div><b>Police report already used — ${fnol}</b><p>A second FNOL cannot be created. The existing FNOL reopens and the new parties are added to the same parent claim.</p><div style="margin-top:10px"><button class="btn sm pri" data-dupopen="${fnol}">Open existing FNOL</button></div></div></div>`;
 function tagBlock() {
   const t = S.tag;
   let h = fields(tagDefs(t), 'tag');
@@ -570,6 +737,7 @@ function partyCard(p, i) {
     <div class="act"><button class="btn sm" data-open="${i}"${t ? '' : ' disabled'}>${det ? 'Edit details' : 'Add party details'}</button>${S.parties.length > 1 ? `<button class="link" style="font-size:14px" data-rm="${i}">Remove this party</button>` : ''}</div></div>`;
 }
 function render() {
+  if (S.mode && S.mode !== 'fnol') return;
   const sc = document.getElementById('content'), top = sc.scrollTop;
   let h = `<div class="crumb">FNOL &nbsp;›&nbsp; <b>Create FNOL</b></div><h1>Policy &amp; Police report</h1>`;
   h += `<div class="card"><div class="cap">Enter policy / registration / chassis no</div><div class="row">
@@ -727,12 +895,13 @@ function submit() {
     document.getElementById('modal').innerHTML = `<div class="mov" data-mclose="1"><div class="modal"><h2>${m.length} mandatory field${m.length > 1 ? 's' : ''} missing</h2><div class="m">Fill these to submit. They are marked in red on the form.</div><ul class="miss">${m.slice(0, 14).map(x => `<li>${esc(x)}</li>`).join('')}${m.length > 14 ? `<li>… and ${m.length - 14} more</li>` : ''}</ul><div class="actions"><button class="btn pri" data-mclose="1">Back to the form</button></div></div></div>`;
     return;
   }
-  const n = String(Math.floor(Math.random() * 900) + 100).padStart(8, '0'), cc = childClaims();
+  const n = S.fnolN || nextNo(), cc = childClaims();
+  submitClaim(n);
   const mob = (S.parties.find(p => p.dMobile) || {}).dMobile || POLICY.mobile;
   document.getElementById('modal').innerHTML = `<div class="mov"><div class="modal"><h2>✓ FNOL submitted — AK-FNL-2026-${n}</h2><div class="m">Parent claim <b>AK-CLM-2026-${n}</b> created for police report ${esc(S.rep.number)} with ${cc.length} child claim${cc.length === 1 ? '' : 's'}. ${isCat() && S.tag.event ? `Tagged to catastrophe <b>${esc(S.tag.event)}</b>. ` : ''}Next: Step 2 New claim, then Step 3 Reserve.</div>
     <table class="hist"><tr><th>Party</th><th>Child claim</th><th>Who / plate</th><th>Journey</th><th>Recoverable</th></tr>${cc.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>
     <div class="note">Notifier messaged on ${esc(mob)}. Channel: ${esc(S.search.channel)}.</div>
-    <div class="actions"><button class="btn" data-mclose="1">Back to the FNOL</button><button class="btn pri" data-new="1">Create another FNOL</button></div></div></div>`;
+    <div class="actions"><button class="btn" data-mclose="1">Back to the FNOL</button><button class="btn" data-new="1">Create another FNOL</button><button class="btn pri" data-openclaim="1">Open claim</button></div></div></div>`;
 }
 
 // ───────────────────────────── events
@@ -768,9 +937,9 @@ document.addEventListener('click', e => {
   const d = t.dataset;
   if (t.id === 'verify') {
     const v = document.getElementById('searchVal').value.trim(); if (!v) { toast('Enter a policy, registration or chassis number.'); return; }
-    S.search.value = v; S.verified = true; S.notCovered = /exp/i.test(v); render(); return;
+    S.search.value = v; selectPolicy(v); S.verified = true; S.notCovered = /exp/i.test(v); render(); return;
   }
-  if (t.id === 'reset') { if (confirm('Change the policy? Everything captured will be cleared.')) location.reload(); return; }
+  if (t.id === 'reset') { if (confirm('Change the policy? Everything captured will be cleared.')) { resetFnol(); render(); } return; }
   if (t.id === 'uplBtn') { const f = document.getElementById('fileIn'); f.dataset.target = 'report'; f.multiple = false; f.click(); return; }
   if (t.id === 'catSave') {
     const nw = S.tag.nw; if (!filled(nw.name) || !filled(nw.date)) { S.tag.err = true; render(); toast('Enter the catastrophe name and date.'); return; }
@@ -780,7 +949,7 @@ document.addEventListener('click', e => {
   if (t.id === 'catCancel') { S.tag.adding = false; S.tag.nw = {}; render(); return; }
   if (d.file) { const f = document.getElementById('fileIn'); f.dataset.target = d.file; f.multiple = !!d.multiFile; f.click(); return; }
   if (d.acc) { S.open[d.acc] = !S.open[d.acc]; render(); return; }
-  if (d.step) { if (d.step !== '0') toast('Opens after the FNOL is submitted.'); return; }
+  if (d.step) { if (d.step !== '0') toast(S.claim ? 'Open the claim from the Claim tab.' : 'Opens after the FNOL is submitted.'); return; }
   if (d.toast) { toast(d.toast); return; }
   if (d.np) {
     const n = S.parties.length + Number(d.np); if (n < 1 || n > 10) return;
@@ -802,10 +971,10 @@ document.addEventListener('click', e => {
     S.drawer = null; renderDrawer(); render(); toast('Details saved.'); return;
   }
   if (t.id === 'submit') { submit(); return; }
-  if (t.id === 'draft') { toast('Draft saved — FNOL Draft. It stays in the FNOL list until submitted.'); return; }
-  if (t.id === 'cancel') { if (confirm('Discard this FNOL?')) location.reload(); return; }
+  if (t.id === 'draft') { saveDraft(); return; }
+  if (t.id === 'cancel') { if (confirm('Discard this FNOL?')) { resetFnol(); closeTab('fnol'); } return; }
   if (d.mclose) { if (e.target === t || t.tagName === 'BUTTON') document.getElementById('modal').innerHTML = ''; return; }
-  if (d.new) { location.reload(); return; }
+  if (d.new) { newFnol(); return; }
 });
 document.getElementById('fileIn').addEventListener('change', e => {
   const f = e.target, names = [...f.files].map(x => x.name); if (!names.length) return;
@@ -816,6 +985,1225 @@ document.getElementById('fileIn').addEventListener('change', e => {
   f.value = '';
 });
 renderSteps(); render();
+</script>
+<script>
+// ───────────────────────────── shared helpers
+let SILENT = false; const _toast = toast; toast = (...a) => { if (!SILENT) _toast(...a); };
+const RET = 150000; // per-risk reinsurance retention (prototype value)
+const Q = n => 'QAR ' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const r10 = n => Math.round(n / 10) * 10;
+const rn = (k = 6) => String(Math.floor(Math.random() * 10 ** k)).padStart(k, '0');
+const MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
+let CLK = Date.now(), SEQ = 0, NO = 300;
+function stamp(adv = 1) { CLK += adv * 40 * 60e3; const d = new Date(CLK); return `${String(d.getDate()).padStart(2, '0')} ${MON[d.getMonth()]} ${d.getFullYear()}, ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`; }
+function nextNo() { return String(++NO).padStart(8, '0'); }
+const isoPlus = n => new Date(CLK + n * 864e5).toISOString().slice(0, 10);
+const isoAdd = (iso, d) => new Date(new Date(iso + 'T00:00:00Z').getTime() + d * 864e5).toISOString().slice(0, 10);
+const dmy = iso => iso.split('-').reverse().join('/');
+const tpName = t => t.owner || t.dName || 'TP owner';
+const ownVeh = k => ['OD', 'CAT', 'CRM'].includes(k.kind);
+const CF = () => S.claim.f;
+const evText = (C = S.claim) => [C.f.acc.accType, C.f.acc.nature].filter(Boolean).join(' — ') || '—';
+CAT_EVENTS.unshift('CAT-2026-004 · Doha December floods · 14 Dec 2026');
+
+// ───────────────────────────── policies (sample book)
+Object.assign(POLICY, { si: 95000, startIso: '2026-09-30' });
+function mkPol(i, name, make, model, year, plate, si, start, o = {}) {
+  const slug = name.toLowerCase().replace(/[^a-z]+/g, '.').replace(/^\.|\.$/g, '');
+  return Object.assign({
+    number: 'AK-POL-2026-01-01-02-' + String(810 + i).padStart(6, '0'), type: 'Comprehensive', start: dmy(start), startIso: start, expiry: dmy(isoAdd(start, 364)), expiryIso: isoAdd(start, 364),
+    name, qid: String(28400000000 + i * 79191371).slice(0, 11), mobile: '+9745' + String(5100000 + i * 135791).slice(0, 7), email: slug + '@example.com',
+    address: `Building ${10 + i}, Street ${300 + i * 7}, ${['Al Sadd', 'West Bay', 'Al Waab', 'Lusail', 'Al Gharrafa', 'Al Wakrah'][i % 6]}, Qatar`,
+    plate, plateType: 'Private', make, model, year, chassis: ('JT' + make.slice(0, 2).toUpperCase() + year + plate + 'KX7').padEnd(17, '0').slice(0, 17), engine: 'ENG-' + plate + '-' + year,
+    usage: 'Private Transportation', sumInsured: 'QAR ' + si.toLocaleString('en-US'), si, excess: 'QAR 500', cover: 'Comprehensive – agency', insurer: 'Al Koot Insurance & Reinsurance', history: [],
+  }, o);
+}
+const POLS = [JSON.parse(JSON.stringify(POLICY)),
+  mkPol(1, 'Fatima Hassan Al Kuwari', 'Nissan', 'Patrol', '2022', '551877', 210000, '2026-03-14'),
+  mkPol(2, 'Ahmed Youssef Mansour', 'Kia', 'Sportage', '2023', '774512', 92000, '2026-05-02'),
+  mkPol(3, 'Priya Nair', 'Hyundai', 'Elantra', '2021', '662310', 58000, '2026-07-19'),
+  mkPol(4, 'Khalid Saeed Al Hajri', 'Toyota', 'Land Cruiser', '2024', '118822', 315000, '2026-01-25'),
+  mkPol(5, 'Gulf Logistics W.L.L.', 'Toyota', 'Hilux', '2022', '450981', 88000, '2026-02-10', { usage: 'Commercial', qid: 'CR 145678' }),
+  mkPol(6, 'Sara Ibrahim Al Emadi', 'Mercedes-Benz', 'GLE', '2024', '909090', 380000, '2026-06-01'),
+  mkPol(7, 'Mohammed Ali Al Marri', 'Lexus', 'LX', '2023', '300145', 420000, '2026-04-11'),
+  mkPol(8, 'Rashid Abdulla Al Kaabi', 'GMC', 'Yukon', '2023', '223344', 260000, '2026-02-28'),
+  mkPol(9, 'Maria Santos', 'Toyota', 'Yaris', '2020', '881203', 38000, '2026-08-05'),
+  mkPol(10, 'Omar Farouk', 'Nissan', 'Sunny', '2021', '640118', 36000, '2026-06-20'),
+  mkPol(11, 'Hamad Jassim Al Thani', 'Porsche', 'Cayenne', '2024', '100777', 520000, '2026-03-30'),
+  mkPol(12, 'Noura Al Mannai', 'Honda', 'Accord', '2022', '330912', 72000, '2026-05-15'),
+  mkPol(13, 'Vikram Shetty', 'Mitsubishi', 'Pajero', '2021', '507733', 64000, '2026-01-08'),
+  mkPol(14, 'Layla Haddad', 'Kia', 'Cerato', '2022', '612044', 55000, '2026-09-12'),
+  mkPol(15, 'Yousef Al Naimi', 'Mercedes-Benz', 'S-Class', '2025', '777001', 600000, '2026-04-22'),
+  mkPol(16, 'Ali Reza Karimi', 'Toyota', 'Corolla', '2021', '415566', 48000, '2026-10-03'),
+  mkPol(17, 'Deepak Kumar', 'Hyundai', 'Tucson', '2022', '268834', 70000, '2026-08-21'),
+  mkPol(18, 'Tariq Mahmoud Hassan', 'Nissan', 'Altima', '2020', '245501', 46000, '2026-04-04'),
+  mkPol(19, 'Reem Abdulaziz Al Ansari', 'Lexus', 'ES', '2023', '734100', 165000, '2026-02-17'),
+  mkPol(20, 'Sunil Varghese', 'Toyota', 'Camry', '2022', '458812', 82000, '2026-07-07'),
+  mkPol(21, 'Mariam Al Khater', 'Infiniti', 'QX60', '2023', '902233', 175000, '2026-03-03'),
+  mkPol(22, 'Jassim Al Kubaisi', 'Chevrolet', 'Tahoe', '2022', '612900', 190000, '2026-05-25'),
+  mkPol(23, 'Elena Petrova', 'Mazda', 'CX-5', '2022', '377410', 78000, '2026-06-14'),
+  mkPol(24, 'Faisal Al Mohannadi', 'Ford', 'Explorer', '2021', '556677', 96000, '2026-01-30'),
+  mkPol(25, 'Hamad Al Marri', 'Toyota', 'Land Cruiser', '2021', '811204', 210000, '2026-02-11'),
+  mkPol(26, 'Priya Nair', 'Kia', 'Sportage', '2022', '129087', 72000, '2026-04-19'),
+];
+function selectPolicy(v) {
+  const s = String(v || '').trim().toLowerCase();
+  const p = POLS.find(x => [x.number, x.plate, x.chassis].some(y => y.toLowerCase() === s)) || POLS[0];
+  Object.assign(POLICY, JSON.parse(JSON.stringify(p)));
+}
+
+// ───────────────────────────── reserve bands and journey rules
+const BAND = { Minor: ['Minor', 1000], Moderate: ['Moderate', 5000], Major: ['Major', 10000], 'High-value damage': ['High value', 50000], Catastrophe: ['Catastrophe', 50000], 'Bodily injury': ['Bodily injury', 20000], Death: ['Death', 200000] };
+const bandOf = (sev, C = S.claim) => sev === 'Total loss candidate' ? ['Total loss', C.f.pol.si] : BAND[sev];
+const VSEV = ['Minor', 'Moderate', 'Major', 'High-value damage', 'Total loss candidate'];
+const SEV_OPTS = { OD: VSEV, CRM: VSEV, TPV: VSEV.slice(0, 4), CAT: ['Catastrophe', 'Total loss candidate'], BI: ['Bodily injury', 'Death'], PA: ['Bodily injury', 'Death'], PD: ['Minor', 'Moderate', 'Major'] };
+const SURVEYORS = ['Ahmed Fathy – Al Koot', 'Rakesh Menon – Al Koot', 'Gulf Survey Services'];
+const SCN = { A: 'A — Al Koot repairs', B1: 'B1 — TPI-approved repair + recovery', B2: 'B2 — TP uninsured + recovery', D: 'D — Shared fault 50%', C1: 'C1 — Direct claim from the TPI', C3: 'C3 — Al Koot repairs the TP vehicle', E: 'E — Cash settlement' };
+const ROUTES = { C1: "Direct claim from the TP's insurer", C3: 'Repair at an Al Koot garage', E: 'Cash settlement' };
+const KSHORT = { OD: 'Own damage', TPV: 'TP vehicle', BI: 'TP injury', PA: 'Personal accident', PD: 'TP property', CAT: 'Catastrophe', CRM: 'Criminal' };
+const ROLE = { CH: 'Claims Handler', CC: 'Claims Controller', HoC: 'Head of Claims', Finance: 'Finance', Surveyor: 'Surveyor', 'Surveyor Manager': 'Surveyor Manager', Committee: 'Committee', Garage: 'Garage', Customer: 'Customer', TPI: 'TP insurer', Claimant: 'Claimant', System: 'System', KYC: 'KYC & AML team' };
+const EST = { Minor: 2400, Moderate: 7800, Major: 16900, 'High-value damage': 46500, Catastrophe: 38600 };
+const BISET = { Minor: 3500, Moderate: 8000, Serious: 15000, Critical: 18000, 'Permanent disability': 20000, Death: 200000 };
+const PDQ = { Minor: 1800, Moderate: 6500, Major: 14000 };
+const MS = ['Parts ordered', 'Body work', 'Paint', 'Assembly', 'Ready for delivery'];
+const TLCHAIN = [['Surveyor', 'Total loss report submitted'], ['Surveyor Manager', 'Approved by the Surveyor Manager'], ['HoC', 'Approved by the Head of Claims'], ['Committee', 'Approved by the Committee']];
+
+
+// ───────────────────────────── journey rules
+const BREACH = ['No licence / licence expired on the loss date', 'Licence class not valid for the vehicle', 'Driving under the influence', 'Unauthorised driver', 'Use not covered (hire, racing, commercial)', 'Other policy breach'];
+const LEGAL = ['No', 'Yes — policy breach', 'Yes — legal case exists'];
+const RTYPE = { '1A': 'Recovery from the TPI', '1B': 'Recovery from the third party', '1C': 'Recovery from own insured' };
+const SUPLIM = 5;
+const DOCS6 = ['Final recovery letter', 'Repair invoice', 'Al Koot LPO as issued', 'Approved estimate', 'Police report', 'TP discharge / satisfaction note'];
+const SVCHAIN = [['Surveyor', 'Survey report and LPO 1 submitted'], ['CC', 'LPO 1 checked by the Claims Controller'], ['HoC', 'LPO 1 approved by the Head of Claims']];
+const DCCHAIN = [['Surveyor', 'Inspection, estimate, survey report and LPO to the TPI submitted'], ['CC', 'Checked by the Claims Controller'], ['HoC', 'Approved by the Head of Claims'], ['CH', 'LPO e-mailed to the TPI']];
+const CASHCHAIN = [['Surveyor', 'Cash amount set with the reason'], ['CC', 'Checked by the Claims Controller'], ['HoC', 'Approved by the Head of Claims'], ['CH', 'Offer sent to the claimant'], ['Claimant', 'Offer accepted']];
+const DSPCHAIN = [['Surveyor', 'Supplementary reviewed by the surveyor'], ['CC', 'Revised LPO checked by the Claims Controller'], ['HoC', 'Revised LPO approved by the Head of Claims'], ['CH', 'Revised LPO e-mailed to the TPI']];
+const DOCSF = ['Final invoice', 'TPI credit note and final recovery letter', 'Al Koot LPO as issued, with any revised LPO', 'Approved estimate', 'TP discharge / satisfaction note'];
+const ROUTES2 = { C1: 'Payment to the TPI — the TPI repairs', C3: 'Repair required — Al Koot repairs', E: 'Cash settlement' };
+const SPCHAIN = [['Surveyor', 'Supplementary approved by the surveyor'], ['CC', 'Revised LPO checked by the Claims Controller'], ['HoC', 'Revised LPO approved by the Head of Claims']];
+const KYCCHAIN = [['CH', 'KYC form, IBAN and discharge voucher sent to KYC & AML'], ['KYC', 'Payee created']];
+const legalYes = k => !!(k.legal && k.legal.v !== 'No');
+const openRec = r => !/^Closed|^Recovered/.test(r.st);
+const activeRec = k => k.recs.filter(x => x.dn && openRec(x)).pop();
+const intakeDocs = k => k.p.insurer
+  ? [['rnl', 'Recovery notification letter from the TPI', 1], ['pol', 'Policy schedule of the TP vehicle', 1], ['oth', 'Other documents — estimate, photos', 0]]
+  : [['clm', 'Claim letter from the TP owner', 1], ['qid', 'QID and vehicle registration of the TP owner', 1], ['oth', 'Other documents — estimate, photos', 0]];
+const dcRow = k => ({ no: k.dc.no, tl: 'Direct claim — payment to the TPI', from: k.dc.from, dn: k.dc.cn || '', amt: k.dc.cn ? k.dc.amt : k.amt, recvd: 0, st: k.dc.st });
+const mkKid = o => Object.assign({ done: [], data: {}, log: [], tl: [], recs: [], path: 'repair', paid: 0, amt: 0, reserve: 0, sc: '', recFrom: '', recIns: false, tpN: '', collCash: 0 }, o);
+
+function buildClaim(n, f) {
+  const no = 'AK-CLM-2026-' + n, P = f.parties, kids = [], pol = f.pol;
+  const veh = P.filter(p => p.ptype === VD), od = veh.find(odV), tps = veh.filter(p => p.role === 'Third-party vehicle');
+  const tpi = (tps.find(t => filled(t.insurer)) || {}).insurer, nat = f.acc.nature || '', fire = f.acc.accType === 'Fire';
+  const add = o => kids.push(mkKid(o));
+  if (od) {
+    let sc = 'A', from = '';
+    if (od.fault === 'Not at fault' && tps.length) { sc = tpi ? 'B1' : 'B2'; from = tpi || tpName(tps[0]); }
+    if (od.fault === 'Shared fault') { sc = 'D'; from = tpi || (tps[0] ? tpName(tps[0]) : ''); }
+    add({ kind: 'OD', comp: 'Own Damage' + (fire ? ' — fire' : ''), party: pol.name, p: od, sc, sev: od.totalLoss === 'Yes' ? 'Total loss candidate' : fire ? 'Major' : 'Moderate', rec: od.rec || 'No', recFrom: from, recIns: !!tpi && from === tpi, tpN: tps[0] ? tpName(tps[0]) : '' });
+  }
+  if (!od || od.fault !== 'Not at fault') tps.forEach(t => add({ kind: 'TPV', comp: 'TP Vehicle Damage' + (fire ? ' — fire' : ''), party: tpName(t), p: t, sc: od && od.fault === 'Shared fault' ? 'D' : '', sev: 'Moderate', rec: t.rec || 'No' }));
+  P.filter(p => p.ptype === CAT).forEach(v => add({ kind: 'CAT', comp: 'Own Damage — ' + (nat || 'natural disaster').toLowerCase(), party: pol.name, p: v, sev: v.totalLoss === 'Yes' ? 'Total loss candidate' : 'Catastrophe', rec: v.rec || 'No' }));
+  P.filter(p => p.ptype === CRM).forEach(v => { const tv = nat === 'Theft of vehicle'; add({ kind: 'CRM', comp: 'Own Damage — ' + (nat || f.acc.accType || 'criminal activity').toLowerCase(), party: pol.name, p: v, theftVeh: tv, path: tv ? 'police' : 'repair', sev: tv || v.totalLoss === 'Yes' ? 'Total loss candidate' : 'Moderate', rec: v.rec || 'No', recFrom: v.offId === 'Yes' ? (v.offName || 'Offender') : '' }); });
+  P.filter(p => p.ptype === BI).forEach(p => { const pa = p.role === 'Insured driver'; add({ kind: pa ? 'PA' : 'BI', comp: pa ? 'Personal Accident' : 'TP Bodily Injury', party: p.name || 'Injured person', p, injSev: p.sev || 'Minor', sev: p.sev === 'Death' ? 'Death' : 'Bodily injury', rec: p.rec || 'No' }); });
+  P.filter(p => p.ptype === PD).forEach(p => add({ kind: 'PD', comp: 'TP Property Damage', party: p.ownerName || 'Property owner', p, sev: p.pdSev || 'Minor', rec: p.rec || 'No' }));
+  kids.forEach((k, i) => { k.id = no + '-' + String(i + 1).padStart(2, '0'); });
+  const C = { n, no, fnol: 'AK-FNL-2026-' + n, f, kids, sel: kids[0] ? kids[0].id : '', view: 'res', posted: false, hv: false, ver: 0, tl: [], tag: f.tag || '', breach: '' };
+  C.tl.push({ q: ++SEQ, t: 'FNOL submitted', s: 'Police report ' + f.rep.number + ' · ' + f.channel, w: stamp(0) });
+  C.tl.push({ q: ++SEQ, t: 'FNOL accepted', s: no + ' created with ' + kids.length + ' child claim' + (kids.length === 1 ? '' : 's'), w: stamp(0) });
+  return C;
+}
+const tlCand = k => ownVeh(k) && !k.theftVeh && k.sev === 'Total loss candidate';
+const svOnly = k => tlCand(k) && k.data.tlGar === 'skip';
+const stT = (s, k) => typeof STEP[s].t === 'function' ? STEP[s].t(k) : STEP[s].t;
+function stepsOf(k) {
+  if (k.fixed) return k.fixed;
+  const s = [], G = ['alloc', 'insp', 'est'];
+  if (ownVeh(k)) {
+    if (k.theftVeh) s.push('police');
+    if (k.path === 'police') return s;
+    const noGar = k.theftVeh && k.path === 'tl';
+    const so = svOnly(k);
+    if (!noGar) s.push(...(so ? ['alloc'] : [...G, ...(k.kind === 'OD' && ['B1', 'D'].includes(k.sc) && k.recIns ? ['tpi'] : [])]));
+    if (!noGar) s.push('survey');
+    s.push(...({ tl: ['tlAppr', 'tlYard', 'pay'], cash: ['cash', 'kyc', 'pay'] }[so ? 'tl' : k.path] || ['repair', 'delivery', 'pay']));
+  } else if (k.kind === 'TPV') {
+    s.push('dcIntake'); if (!k.route) return s;
+    s.push(...{ C1: ['survAlloc', 'dcSurvey', 'dcFinal', 'pay'], C3: [...G, 'survey', 'repair', 'delivery', 'pay'], E: [...G, 'survey', 'cash', 'kyc', 'pay'] }[k.route]);
+  } else s.push('docs', 'assess', 'kyc', 'pay');
+  if (hasRec(k)) s.push('rec');
+  if (needsRI(k)) s.push('ri');
+  s.push('close');
+  return s;
+}
+const hasRec = k => k.rec !== 'No' || k.recs.length > 0 || !!k.rec1c;
+const needsRI = k => k.kind === 'CAT' || Math.max(k.reserve, k.amt, k.paid) > RET;
+const curStep = k => stepsOf(k).find(s => !k.done.includes(s));
+const repairPath = k => stepsOf(k).includes('repair');
+const estOf = k => (k.kind === 'CRM' && k.p.partsYN === 'Yes') ? 9800 : k.sev === 'Total loss candidate' ? r10(CF().pol.si * 0.86) : (EST[k.sev] || 7800);
+const lines = t => { const a = r10(t * .55), b = r10(t * .25); return [['Spare parts', a], ['Labour', b], ['Consumables and paint', t - a - b]]; };
+const excess = k => (['A', 'D'].includes(k.sc) || k.kind === 'CAT' || k.kind === 'CRM') ? 500 : 0;
+const partsOf = k => lines(k.data.appr || 0)[0][1] + (k.data.suppParts || 0);
+const parts20 = k => ownVeh(k) && k.path === 'repair' ? r10(partsOf(k) * 0.2) : 0;
+const payable = k => Math.max(0, k.amt - (k.collCash || 0) - k.paid);
+const apprOf = k => r10(Math.max((k.data.est || estOf(k)) * 0.92, k.data.tpiAmt ? k.data.tpiAmt / (k.sc === 'D' ? 0.5 : 1) : 0));
+const sevText = k => (k.kind === 'BI' || k.kind === 'PA') ? 'Injury · ' + k.injSev : k.sev;
+function cashCalc(k) {
+  const est = k.data.appr || r10((k.data.est || estOf(k)) * 0.92), share = k.sc === 'D' ? 0.5 : 1, own = ownVeh(k);
+  const ex = own ? excess(k) : 0, p20 = own ? r10(lines(est)[0][1] * 0.2) : 0;
+  return { est, share, ex, p20, amt: r10(est * share) - ex - p20 };
+}
+function tlc(k) {
+  const f = CF(), si = f.pol.si, loss = f.inc.date ? new Date(f.inc.date) : new Date();
+  const days = Math.max(1, Math.round((loss - new Date(f.pol.startIso || '2026-01-01')) / 864e5));
+  const rate = Math.min(0.12, Math.max(0.05, days / 30 * 0.02)), dep = Math.round(si * rate), exc = 500, net = si - dep - exc;
+  const salv = k.theftVeh ? 0 : r10(si * (f.acc.accType === 'Fire' ? 0.05 : k.kind === 'CAT' ? 0.09 : 0.15));
+  return { si, days, rate, dep, exc, net, salv };
+}
+function payee(k) {
+  if (repairPath(k)) return k.data.garage || 'Garage';
+  if (k.path === 'tl') return CF().pol.name + ' or the mortgagee bank';
+  if (k.route === 'C1') return k.p.insurer || 'TP insurer';
+  return k.data.payee || defPayee(k);
+}
+const defPayee = k => (k.kind === 'BI' || k.kind === 'PA') && k.injSev === 'Death' ? 'Legal heirs of ' + k.party : k.party;
+function journey(k) {
+  if (k.path === 'norep') return ownVeh(k) ? 'Policy breach — own vehicle not repaired' : 'Policy breach — not paid';
+  if (k.kind === 'OD') return k.path === 'tl' ? 'Total loss' + (k.sc !== 'A' ? ' · ' + SCN[k.sc] : '') : k.path === 'cash' ? 'E — Cash settlement · own vehicle' : SCN[k.sc];
+  if (k.kind === 'TPV') return k.route ? (k.sc === 'D' ? SCN.D + ' · ' + ROUTES2[k.route] : { C1: 'C1 — Direct claim: payment to the TPI', C3: SCN.C3, E: 'E — Cash settlement · TP vehicle' }[k.route]) : 'Direct claim intake';
+  if (k.kind === 'CAT') return 'Catastrophe — ' + (k.path === 'tl' ? 'total loss' : k.path === 'cash' ? 'cash settlement' : 'repair');
+  if (k.kind === 'CRM') return k.theftVeh ? (k.path === 'police' ? 'Theft of vehicle — waiting for the police' : k.path === 'tl' ? 'Theft of vehicle — total loss' : 'Vehicle found — repair') : 'Criminal damage — repair';
+  return { BI: 'Bodily injury — payment to the third party', PA: 'Personal accident — payment to the insured driver', PD: 'Property damage — payment to the owner' }[k.kind];
+}
+const PAYCHAIN = k => repairPath(k)
+  ? [['Surveyor', 'Invoice approved line by line — Final LPO generated'], ['CH', 'Credit note created — invoice, Final LPO and credit note sent as one package'], ['CC', 'Package checked by the Claims Controller'], ['HoC', 'Approved for payment by the Head of Claims'], ['Finance', 'Payment made']]
+  : [['CH', k.route === 'C1' ? 'Credit note to the TPI created' : 'Credit note created'], ['CC', 'Checked by the Claims Controller'], ['HoC', 'Approved by the Head of Claims'], ['Finance', k.route === 'C1' ? 'Paid as per the agreement with the TPI' : 'Payment made']];
+function docRows(k) {
+  if (k.kind === 'PD') return [['own', 'Ownership proof — QID or CR', 1], ['quote', 'Repair quotation or invoice', 1], ['photo', 'Photos of the damage', 1]];
+  const r = [['id', 'QID or passport copy', 0], ['med', 'Medical report', 0], ['bills', 'Hospital bills', 0]];
+  if (k.injSev === 'Death') r.push(['death', 'Death certificate', 0], ['heirs', 'Legal heirs certificate', 0]);
+  return r;
+}
+const yardRows = k => k.theftVeh
+  ? ['Original keys handed over', 'Police certificate — vehicle not found', 'Registration cancelled at the Traffic Department', 'Ownership transferred to Al Koot', 'Mortgagee bank clearance, if financed']
+  : ['Vehicle at the yard', 'Registration cancelled at the Traffic Department', 'Ownership transferred to Al Koot', 'Mortgagee bank clearance, if financed', 'Salvage sold to the recommended bidder'];
+
+// ───────────────────────────── small UI helpers
+const RA = (role, label, act, o = {}) => `<span class="ra"><span class="role">${esc(ROLE[role] || role)}</span><button class="btn sm${o.sec ? '' : ' pri'}" data-cact="${act}"${o.dis ? ' disabled' : ''}>${esc(label)}</button></span>`;
+const RM = (role, label, mod) => `<span class="ra"><span class="role">${esc(ROLE[role] || role)}</span><button class="btn sm" data-cmod="${mod}">${esc(label)}</button></span>`;
+const KV = rows => `<div class="kv">${rows.filter(Boolean).map(([a, b]) => `<span>${esc(a)}</span><span>${b}</span>`).join('')}</div>`;
+const CHK = (ok, label, extra = '') => `<div class="chk"><span class="${ok ? 'ok' : 'no'}">${ok ? '✓' : '○'}</span><span>${label}</span><span style="margin-left:auto">${extra}</span></div>`;
+const RL = r => `<span class="role">${esc(ROLE[r] || r)}</span>`;
+const CHAIN = (ch, st) => `<div class="trk"><div class="th"><span>Approval chain</span><span>${Math.min(st, ch.length)} of ${ch.length}</span></div>${ch.map((c, i) => `<div class="ti ${i < st ? 'done' : i === st ? 'now' : 'todo'}"><i></i><div><b>${c[1]}</b><span>${esc(ROLE[c[0]] || c[0])}${i < st ? ' · done' : i === st ? ' · in progress' : ''}</span></div></div>`).join('')}</div>`;
+const tagH = ([t, c]) => `<span class="tag ${c}">${esc(t)}</span>`;
+function cSel(k, f, label, opts, o = {}) {
+  if (o.def != null && k.data[f] == null) k.data[f] = o.def;
+  const v = k.data[f] ?? '';
+  return `<div class="fld${o.full ? ' full' : ''}"><label>${label}${o.req ? ' <i>*</i>' : ''}</label><select data-cf="${f}" data-crr="1"${o.dis ? ' disabled' : ''}><option value="">Select...</option>${opts.map(x => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></div>`;
+}
+function cIn(k, f, label, type = 'text', o = {}) {
+  if (o.def != null && k.data[f] == null) k.data[f] = o.def;
+  return `<div class="fld${o.full ? ' full' : ''}"><label>${label}${o.req ? ' <i>*</i>' : ''}</label><input type="${type}" data-cf="${f}" value="${esc(k.data[f] ?? '')}"${o.ro ? ' readonly' : ''}>${o.help ? `<div class="help">${esc(o.help)}</div>` : ''}</div>`;
+}
+const radios = (k, f, opts, o = {}) => `<div class="radios">${opts.map(([v, l, dis]) => `<label${dis ? ' class="dis"' : ''}><input type="radio" name="${f}" data-cf="${f}" value="${esc(v)}"${k.data[f] === v ? ' checked' : ''}${dis || o.dis ? ' disabled' : ''}>${esc(l)}</label>`).join('')}</div>`;
+const lineTable = (est, ap) => `<table class="hist"><tr><th>Item</th><th>Garage estimate</th>${ap ? '<th>Surveyor approved</th>' : ''}</tr>${lines(est).map((l, i) => `<tr><td>${l[0]}</td><td>${Q(l[1])}</td>${ap ? `<td>${Q(lines(ap)[i][1])}</td>` : ''}</tr>`).join('')}<tr><td><b>Total</b></td><td><b>${Q(est)}</b></td>${ap ? `<td><b>${Q(ap)}</b></td>` : ''}</tr></table>`;
+const tlcKV = (k, ap) => { const c = tlc(k); return KV([['Sum insured', Q(c.si)], [`Depreciation — ${c.days} days of use, ${(c.rate * 100).toFixed(2)}%`, '− ' + Q(c.dep)], ['Policy excess', '− ' + Q(c.exc)], ['Net amount', Q(c.net)], k.theftVeh ? null : ['Best salvage offer', Q(c.salv)], ap == null ? null : ['Net loss if total loss', Q(c.net - c.salv)], ap == null ? null : ['Net loss if repaired', Q(ap - c.exc)], ap == null ? null : ['Repair cost to sum insured', Math.round(ap / c.si * 100) + '%' + (ap / c.si >= 0.75 ? ' — total loss recommended' : ' — repair')]]); };
+const recTable = (rows, kidCol) => `<table class="hist"><tr><th>Case</th>${kidCol ? '<th>Child claim</th>' : ''}<th>Type</th><th>Counterparty</th><th>Note</th><th style="text-align:right">Amount</th><th style="text-align:right">Received</th><th>Status</th></tr>${rows.map(r => `<tr><td style="white-space:nowrap">${esc(r.no)}</td>${kidCol ? `<td>-${r.kid}</td>` : ''}<td>${esc(r.tl || RTYPE[r.type])}</td><td>${esc(r.from)}</td><td style="white-space:nowrap">${r.dn ? esc(r.dn) : '—'}</td><td style="text-align:right;white-space:nowrap">${r.amt ? Q(r.amt) : '—'}</td><td style="text-align:right;white-space:nowrap">${r.recvd ? Q(r.recvd) : '—'}</td><td>${esc(r.st)}</td></tr>`).join('')}</table>`;
+
+// ───────────────────────────── steps: title, done text, body, actions
+const STEP = {
+  police: {
+    t: 'Police outcome', d: k => k.path === 'tl' ? 'Not found — total loss' : 'Vehicle found',
+    body: k => KV([['Crime', esc(evText())], ['Keys available', esc(k.p.keys || '—')], ['Offender identified', esc(k.p.offId || '—')], ['Reported to', esc(CF().sum.station || '—')]]) + '<div class="note">Record the police outcome once it is known.</div>',
+    acts: () => RA('CH', 'Vehicle found', 'police_found', { sec: 1 }) + RA('CH', 'Not found — total loss', 'police_tl'),
+  },
+  alloc: {
+    t: 'Allocation', d: k => svOnly(k) ? 'Surveyor Allocated' : 'Garage & Surveyor Allocated',
+    body: k => { const d = k.data, tp = k.kind === 'TPV', eo = k.route === 'E' || k.path === 'cash';
+      const letter = eo ? 'images and estimate only — no repair' : tp ? 'TP owner · no excess, no 20% of parts' : ['B1', 'B2'].includes(k.sc) ? 'Recovery claim · no excess' : 'excess ' + Q(excess(k));
+      const rej = d.rej ? `<div class="note">${esc(d.rej)}</div>` : '';
+      if (tlCand(k)) { if (d.tlGar == null) d.tlGar = 'garage';
+        const top = KV([['FNOL', 'Total loss reported' + (k.p.damages ? ' · ' + esc(k.p.damages) : '')]]);
+        if (d.sent && d.tlGar === 'skip') return top + KV([['Garage', 'Skipped — total loss'], ['Surveyor', esc(d.surveyor)], ['Survey type', esc(d.stype)]]);
+        if (!d.sent) { const pick = `<div class="fld" style="margin-top:12px"><label>Garage confirmation <i>*</i></label>${radios(k, 'tlGar', [['garage', 'Send to a garage for final confirmation'], ['skip', 'Skip the garage — surveyor only']])}</div>`;
+          if (d.tlGar === 'skip') return top + pick + `<div class="grid3">${cSel(k, 'surveyor', 'Surveyor', SURVEYORS, { req: 1, def: SURVEYORS[0] })}${cSel(k, 'stype', 'Survey type', ['Physical', 'Virtual'], { def: 'Physical' })}</div>`;
+          return top + pick + `<div class="grid3">${cSel(k, 'garage', 'Garage', OPT.garage, { req: 1, def: k.p.garage || OPT.garage[0] })}${cSel(k, 'surveyor', 'Surveyor', SURVEYORS, { req: 1, def: SURVEYORS[0] })}${cSel(k, 'stype', 'Survey type', ['Physical', 'Virtual', 'Self-assessment'], { def: 'Physical' })}</div>` + rej; } }
+      return d.sent
+        ? KV([['Garage', esc(d.garage)], ['Surveyor', esc(d.surveyor)], ['Survey type', esc(d.stype)], ['Transfer letter', esc(d.tlNo) + ' · ' + letter + ' · valid 30 days']]) + rej
+        : `<div class="grid3">${cSel(k, 'garage', 'Garage', OPT.garage, { req: 1, def: k.p.garage || OPT.garage[0] })}${cSel(k, 'surveyor', 'Surveyor', SURVEYORS, { req: 1, def: SURVEYORS[0] })}${cSel(k, 'stype', 'Survey type', ['Physical', 'Virtual', 'Self-assessment'], { def: 'Physical' })}</div>` + rej; },
+    acts: k => svOnly(k) && !k.data.sent ? RA('CH', 'Allocate surveyor for the total loss report', 'alloc_sv') : !k.data.sent ? RA('CH', 'Send request and transfer letter', 'alloc_send') : RA('Garage', 'Simulate: reject the job', 'alloc_rej', { sec: 1 }) + RA('Garage', 'Simulate: accept the job', 'alloc_acc'),
+  },
+  insp: {
+    t: 'Inspection', d: 'Inspection Submitted',
+    body: (k, dn) => CHK(dn, 'Vehicle received at the garage') + CHK(dn, 'Live photos with location, date and time') + CHK(dn, 'Odometer reading, optional') + (k.data.vnr ? `<div class="note">${esc(k.data.vnr)}</div>` : ''),
+    acts: k => RM('Garage', 'Simulate: vehicle not received', 'vnr:' + k.id) + RA('Garage', 'Simulate: submit inspection', 'insp'),
+  },
+  est: {
+    t: 'Estimate', d: 'Estimate Completed',
+    body: k => k.data.est ? lineTable(k.data.est) : '<div class="note">Waiting for the garage estimate. The Claims Handler only views it.</div>',
+    acts: () => RA('Garage', 'Simulate: submit estimate', 'est'),
+  },
+  tpi: {
+    t: 'TPI approval', d: k => k.data.tpiAmt ? 'TPI Approved' : 'Overdue — Al Koot Survey',
+    body: (k, dn) => { const d = k.data; return KV([['TP insurer', esc(k.recFrom)], ['Estimate shared', esc(d.estW || '—')], ['Reply due', '5 working days'], d.tpiAmt ? ['TPI-approved amount', Q(d.tpiAmt) + (k.sc === 'D' ? ' · its 50% share' : '')] : null])
+      + CHK(dn && !!d.tpiAmt, 'TPI approval letter and approved estimate — shown on the garage and surveyor portals') + CHK(dn && !d.tpiAmt, 'Reminders at 48, 72 and 96 working hours'); },
+    acts: () => RA('CH', 'No reply — go ahead with the Al Koot survey', 'tpi_late', { sec: 1 }) + RA('TPI', 'Simulate: approval letter received', 'tpi_ok'),
+  },
+  survey: {
+    t: k => svOnly(k) ? 'Total loss survey' : 'Survey report & LPO', d: k => ({ 'Total loss': 'Total Loss Recommended', 'Cash settlement': 'Cash Settlement Recommended' }[k.data.decision] || 'LPO 1 Issued'),
+    body: (k, dn) => {
+      const d = k.data, est = d.est || estOf(k), ap = d.appr || apprOf(k);
+      let h = svOnly(k) ? KV([['Inspection', 'By the surveyor — garage skipped'], ['Repair cost estimated by the surveyor', Q(ap)]]) : lineTable(est, ap);
+      if (d.tpiAmt) h += KV([['TPI-approved amount', Q(d.tpiAmt) + ' — approved at this amount or more']]);
+      if (!ownVeh(k)) { if (d.decision == null) d.decision = k.route === 'E' ? 'Cash settlement' : 'Repair'; h += dn || d.lst ? KV([['Decision', esc(d.decision)]]) : `<div class="fld" style="margin-top:16px"><label>Surveyor decision <i>*</i></label>${radios(k, 'decision', [['Repair', 'Repair'], ['Cash settlement', 'Cash settlement']])}</div>`; }
+      if (ownVeh(k)) {
+        if (d.decision == null) d.decision = ap / CF().pol.si >= 0.75 ? 'Total loss' : 'Repair';
+        if (svOnly(k)) d.decision = 'Total loss';
+        h += '<div class="sub">Total loss calculation</div>' + tlcKV(k, ap);
+        h += dn || d.lst || svOnly(k) ? KV([['Decision', esc(d.decision)]]) : `<div class="fld" style="margin-top:16px"><label>Surveyor decision <i>*</i></label>${radios(k, 'decision', [['Repair', 'Repair'], ['Cash settlement', 'Cash settlement'], ['Total loss', 'Total loss']])}</div>`;
+      }
+      if (d.decision === 'Repair') { const l = lines(ap); h += '<div class="sub">LPO</div>' + KV([['LPO 1 — labour and consumables', Q(l[1][1] + l[2][1]) + ' · with the approved estimate PDF'], ['Spare parts', Q(l[0][1]) + ' · on the Final LPO at invoice'], d.lpoNo ? ['LPO 1 number', esc(d.lpoNo)] : null]) + CHAIN(SVCHAIN, dn ? 3 : d.lst || 0); }
+      if (d.lpoCan) h += `<div class="banner r"><div><b>LPO cancelled${d.lpoCan > 1 ? ' — ' + d.lpoCan + ' times' : ''}</b><p>${esc(d.lpoCanWhy || '')}</p></div></div>`;
+      return h;
+    },
+    acts: k => { const st = k.data.lst || 0;
+      if (!st && svOnly(k)) return RA('Surveyor', 'Not a total loss — send to a garage', 'sv_gar', { sec: 1 }) + RA('Surveyor', 'Submit survey report — total loss', 'sv_sub');
+      if (!st) return RA('Surveyor', k.data.decision !== 'Repair' ? 'Submit survey report' : 'Submit survey report and LPO 1', 'sv_sub');
+      if (st === 1) return RA('CC', 'Reject — LPO cancelled', 'sv_rej', { sec: 1 }) + RA('CC', 'Return for revision', 'sv_ret', { sec: 1 }) + RA('CC', 'Approve', 'sv_cc');
+      return RA('HoC', 'Return for revision', 'sv_ret', { sec: 1 }) + RA('HoC', 'Approve — issue LPO 1', 'sv_ok'); },
+  },
+  repair: {
+    t: 'Repair', d: 'Repair Completed',
+    body: k => { const d = k.data;
+      let h = CHK(d.lpoAcc, 'LPO 1 and the approved estimate accepted by the garage', esc(d.lpoNo || ''));
+      h += `<div class="grid3" style="margin-top:12px">${cIn(k, 'ecd', 'Estimated completion date', 'date', { def: isoPlus(10), ro: !!d.ecdSet, help: 'Entered once by the garage, before the repair starts' })}</div><div class="sub">Repair progress</div>${MS.map((m, i) => CHK(i < (d.ms || 0), m)).join('')}`;
+      if (d.sp) h += `<div class="sub">Supplementary ${(d.supN || 0) + 1} of ${SUPLIM} — ${Q(d.sp.amt)}</div>` + KV([['Labour and consumables', Q(d.sp.amt - d.sp.parts) + ' · revises LPO 1'], ['Spare parts', Q(d.sp.parts) + ' · on the Final LPO']]) + CHAIN(SPCHAIN, d.sp.st);
+      if (d.supp) h += KV([['Approved supplementaries', d.supN + ' · ' + Q(d.supp)]]);
+      return h; },
+    acts: k => { const d = k.data;
+      if (!d.lpoAcc) return RA('Garage', 'Simulate: reject LPO 1', 'lpo_rej', { sec: 1 }) + RA('Garage', 'Simulate: accept LPO 1', 'lpo_acc');
+      if (!d.ecdSet) return RA('Garage', 'Save completion date and start repair', 'rp_start');
+      if (d.sp) { const r = SPCHAIN[d.sp.st][0]; return RA(r, 'Return', 'sp_ret', { sec: 1 }) + RA(r, 'Approve', 'sp_next'); }
+      return (d.ms >= 1 && d.ms < 4 && (d.supN || 0) < SUPLIM ? RA('Garage', 'Simulate: raise supplementary', 'rp_sup', { sec: 1 }) : '') + RA('Garage', 'Simulate: ' + MS[d.ms] + ' done', 'rp_ms'); },
+  },
+  delivery: {
+    t: 'Delivery', d: 'Delivered & Invoice Submitted',
+    body: k => { const d = k.data, ex = excess(k), p20 = parts20(k), due = ex + p20;
+      return CHK(d.exc || !due, due ? `Collected from the insured — excess ${Q(ex)} + 20% of spare parts ${Q(p20)} = ${Q(due)}` : k.kind === 'TPV' ? 'Nothing collected from a third party' : 'Nothing to collect', d.exc ? (d.collHow === 'cash' ? 'Cash at the garage · receipt' : 'Payment link to Al Koot') : '')
+        + CHK(d.del, 'Vehicle delivered — photos and checklist')
+        + CHK(d.del, k.kind === 'TPV' ? 'Subrogation form signed by the TP owner' : 'Subrogation letter signed by the insured', d.del ? 'Approved by the surveyor' : '')
+        + CHK(d.inv, 'Garage invoice submitted', d.inv ? Q(k.amt) : ''); },
+    acts: k => { const d = k.data, due = excess(k) + parts20(k);
+      if (due && !d.exc) return RA('Customer', 'Simulate: pays by payment link', 'dl_link', { sec: 1 }) + RA('Garage', 'Simulate: cash collected at the garage', 'dl_cash');
+      if (!d.del) return RA('Garage', 'Simulate: vehicle delivered', 'dl_del');
+      return RA('Garage', 'Simulate: submit invoice', 'dl_inv'); },
+  },
+  dcIntake: {
+    t: 'Direct claim intake', d: k => k.route ? ROUTES2[k.route] : 'Rejected',
+    body: (k, dn) => { const d = k.data, ins = !!k.p.insurer; if (d.route == null) d.route = ins ? 'C1' : 'C3';
+      let h = KV([['Claimant', esc(ins ? k.p.insurer + ' — for ' + k.party : k.party + ' — TP owner, uninsured')], ['Police report', esc(CF().rep.number) + ' · matched to this claim'], k.sc === 'D' ? ['Shared fault', 'Al Koot pays 50%'] : null, k.dc ? ['Direct claim case', esc(k.dc.no) + ' · in the Recovery section'] : null]);
+      h += '<div class="sub">Documents received</div>' + intakeDocs(k).map(([c, l, req]) => { const f = (d.up || {})[c]; return CHK(!!f, esc(l) + (req ? ' <i style="color:#dc2626;font-style:normal">*</i>' : ''), f ? `<span class="file">📄 ${esc(f)}</span>` : dn ? '' : `<button class="btn sm" data-cact="up:${c}">⇪ Upload</button>`); }).join('');
+      h += dn ? KV([['Claim for', esc(ROUTES2[k.route])]]) : `<div class="fld" style="margin-top:16px"><label>Claim for <i>*</i></label>${radios(k, 'route', Object.entries(ROUTES2).map(([c, l]) => [c, l, c === 'C1' && !ins]))}</div>`;
+      return h; },
+    acts: k => RM('CH', 'Reject direct claim', 'dcrej:' + k.id) + RA('CH', 'Register direct claim', 'dc_reg', { dis: intakeDocs(k).some(([c, , req]) => req && !(k.data.up || {})[c]) }),
+  },
+  survAlloc: {
+    t: 'Surveyor allocation', d: 'Surveyor Allocated',
+    body: (k, dn) => dn ? KV([['Surveyor', esc(k.data.surveyor)], ['Survey type', esc(k.data.stype)]]) : `<div class="grid3">${cSel(k, 'surveyor', 'Surveyor', SURVEYORS, { req: 1, def: SURVEYORS[0] })}${cSel(k, 'stype', 'Survey type', ['Physical', 'Virtual'], { def: 'Physical' })}</div><div class="note">Surveyor only — no garage. The TPI's repair is not tracked.</div>`,
+    acts: () => RA('CH', 'Allocate surveyor', 'salloc'),
+  },
+  dcSurvey: {
+    t: 'Survey report & LPO to the TPI', d: 'LPO Shared with the TPI',
+    body: (k, dn) => { const d = k.data, ap = d.appr || r10(estOf(k) * 0.9);
+      return KV([['Inspection', '3 live images'], ['Estimate', 'By AI, PDF or lump sum'], ['Claimed by the TPI', Q(estOf(k))], ['Surveyor approved', Q(ap)], k.sc === 'D' ? ['Al Koot share — 50%', Q(r10(ap / 2))] : null, ['LPO addressed to', esc(k.p.insurer || 'TP insurer') + ' · labour ' + Q(r10(ap * 0.45)) + ' · parts as per the approved estimate'], d.lpoNo ? ['LPO number', esc(d.lpoNo)] : null])
+        + CHAIN(DCCHAIN, dn ? 4 : d.dst || 0) + (d.lpoCan ? `<div class="banner r"><div><b>LPO cancelled</b><p>${esc(d.lpoCanWhy || '')}</p></div></div>` : ''); },
+    acts: k => { const st = k.data.dst || 0, r = DCCHAIN[st][0];
+      return (st === 1 ? RA('CC', 'Reject — LPO cancelled', 'dcs_rej', { sec: 1 }) : '') + (['CC', 'HoC'].includes(r) ? RA(r, 'Return for revision', 'dcs_ret', { sec: 1 }) : '') + RA(r, { Surveyor: 'Submit survey report and LPO', CC: 'Approve', HoC: 'Approve', CH: 'E-mail the LPO to the TPI' }[r], 'dcs_next'); },
+  },
+  dcFinal: {
+    t: 'Final invoice & documents', d: 'Mapped to Recovery',
+    body: (k, dn) => { const d = k.data; let h = KV([['LPO amount', Q(k.amt) + (d.dsupN ? ' · includes ' + d.dsupN + ' supplementar' + (d.dsupN > 1 ? 'ies' : 'y') + ' ' + Q(d.dsupp) : '')], ['Repair', 'Done by the TPI — not tracked']]);
+      if (d.dsp) h += `<div class="sub">Supplementary ${(d.dsupN || 0) + 1} from the TPI — ${Q(d.dsp.amt)}</div>` + CHAIN(DSPCHAIN, d.dsp.st);
+      h += '<div class="sub">Received from the TPI by e-mail</div>' + DOCSF.map(x => CHK(dn, x)).join('');
+      if (dn) h += KV([['Mapped to', esc(k.dc ? k.dc.no : '—') + ' · Recovery section']]) + '<div class="sub">Checks — warnings only, never blocking</div>' + CHK(true, 'Same police report', esc(CF().rep.number)) + CHK(true, 'Invoice amount matches the LPO', Q(k.amt));
+      return h; },
+    acts: k => { const d = k.data; if (d.dsp) { const r = DSPCHAIN[d.dsp.st][0]; return (['CC', 'HoC'].includes(r) ? RA(r, 'Return', 'dsp_ret', { sec: 1 }) : '') + RA(r, r === 'CH' ? 'E-mail the revised LPO to the TPI' : 'Approve', 'dsp_next'); }
+      return ((d.dsupN || 0) < SUPLIM ? RA('TPI', 'Simulate: supplementary received', 'dc_sup', { sec: 1 }) : '') + RA('TPI', 'Simulate: final invoice and documents received', 'dc_fin'); },
+  },
+  cash: {
+    t: 'Cash settlement', d: 'Offer Accepted',
+    body: (k, dn) => { const c = cashCalc(k), st = dn ? 5 : k.data.cst || 0;
+      return KV([['Approved estimate', Q(c.est)], c.share < 1 ? ['Al Koot share', '50%'] : null, c.ex ? ['Less excess', '− ' + Q(c.ex)] : null, c.p20 ? ['Less 20% of spare parts', '− ' + Q(c.p20)] : null, ['Cash amount', '<b>' + Q(c.amt) + '</b>'], ['Reason', esc(k.kind === 'TPV' ? 'Claimant asked for cash instead of a repair' : 'Recommended by the surveyor at the survey')]]) + CHAIN(CASHCHAIN, st); },
+    acts: k => { const st = k.data.cst || 0, r = CASHCHAIN[st][0];
+      if (r === 'Claimant') return RA('Claimant', 'Simulate: prefers repair', 'cash_rep', { sec: 1 }) + RA('Claimant', 'Simulate: accepts the offer', 'cash_next');
+      return (['CC', 'HoC'].includes(r) ? RA(r, 'Return', 'cash_ret', { sec: 1 }) : '') + RA(r, { Surveyor: 'Submit cash amount', CC: 'Approve', HoC: 'Approve', CH: 'Send offer' }[r], 'cash_next'); },
+  },
+  docs: {
+    t: 'Documents', d: 'Documents Complete',
+    body: (k, dn) => CHK(true, 'Police report', esc(CF().rep.number)) + docRows(k).map(([c, l, req]) => { const f = (k.data.up || {})[c]; return CHK(!!f, esc(l) + (req ? ' <i style="color:#dc2626;font-style:normal">*</i>' : ''), f ? `<span class="file">📄 ${esc(f)}</span>` : dn ? '' : `<button class="btn sm" data-cact="up:${c}">⇪ Upload</button>`); }).join(''),
+    acts: k => RA('CH', 'Documents complete', 'docs_ok', { dis: docRows(k).some(([c, , req]) => req && !(k.data.up || {})[c]) }),
+  },
+  assess: {
+    t: 'Assessment', d: k => 'Amount ' + Q(k.amt),
+    body: (k, dn) => {
+      if (k.kind === 'PD') { const q = PDQ[k.sev] || 1800; return KV([['Owner quotation', Q(q)], ['Assessed amount', Q(r10(q * 0.9))], ['Review', k.sev === 'Minor' ? 'Desk review by the Claims Handler' : 'Surveyor visit; report approved by the Surveyor Manager']]) + (k.data.sub && !dn ? CHK(true, 'Surveyor assessment submitted') : ''); }
+      return KV([['Injury severity', esc(k.injSev)]]) + `<div class="grid3" style="margin-top:14px">${cIn(k, 'settle', 'Settlement amount — QAR', 'number', { req: 1, def: BISET[k.injSev] || 12500, ro: dn, help: k.injSev === 'Death' ? 'Death compensation' : 'Treatment cost and compensation' })}</div>`;
+    },
+    acts: k => k.kind !== 'PD' ? RA('CH', 'Save settlement amount', 'as_bi') : k.sev === 'Minor' ? RA('CH', 'Approve assessed amount', 'as_pd') : !k.data.sub ? RA('Surveyor', 'Submit assessment', 'as_pds') : RA('Surveyor Manager', 'Approve', 'as_pd'),
+  },
+  kyc: {
+    t: 'Payee', d: 'Payee Created',
+    body: (k, dn) => { const st = dn ? 2 : k.data.ks || 0, cash = k.path === 'cash' || k.route === 'E', p = defPayee(k);
+      return `<div class="grid3">${cIn(k, 'payee', 'Payee name', 'text', { req: 1, def: p, ro: st > 0 })}${cIn(k, 'pqid', 'QID or CR', 'text', { def: k.p.qid || k.p.ownerQid || k.p.dQid || CF().pol.qid || '', ro: st > 0 })}${cIn(k, 'iban', 'IBAN', 'text', { req: 1, def: 'QA57QNBA000000000012345678901', ro: st > 0 })}</div>`
+        + CHK(st > 0, 'KYC form — ' + (/W\.L\.L|Authority|Company/i.test(p) ? 'corporate' : 'retail')) + CHK(st > 0, 'Discharge voucher signed') + (cash ? CHK(st > 0, ownVeh(k) ? 'Subrogation letter signed' : 'Subrogation form signed') : '') + CHAIN(KYCCHAIN, st); },
+    acts: k => k.data.ks ? RA('KYC', 'Simulate: payee created', 'kyc') : RA('CH', 'Send to KYC & AML', 'kyc'),
+  },
+  tlAppr: {
+    t: 'Total loss approval', d: 'Approved by Committee',
+    body: k => tlcKV(k) + CHAIN(TLCHAIN, k.data.ts || 0),
+    acts: k => { const st = k.data.ts || 0; return (st ? RA(TLCHAIN[st][0], 'Return', 'tl_ret', { sec: 1 }) : '') + RA(TLCHAIN[st][0], st ? 'Approve' : 'Submit total loss report', 'tl_next'); },
+  },
+  tlYard: {
+    t: 'Total loss documents', d: 'Documents Complete',
+    body: (k, dn) => yardRows(k).map((r, i) => { const ok = !!(k.data.y || [])[i]; return CHK(ok || dn, esc(r), ok || dn ? '' : `<button class="btn sm" data-cact="yd:${i}">Mark done</button>`); }).join('') + '<div class="note">The policy is cancelled without refund after the total loss payment.</div>',
+    acts: k => RA('CH', 'Documents complete', 'yd_ok', { dis: yardRows(k).some((r, i) => !(k.data.y || [])[i]) }),
+  },
+  pay: {
+    t: 'Payment', d: 'Paid',
+    body: k => { const d = k.data, ch = PAYCHAIN(k), st = d.ps || 0, rp = repairPath(k);
+      return KV([['Payee', esc(payee(k))], [rp ? 'Final LPO' : 'Approved amount', Q(k.amt)], k.collCash ? ['Less cash collected by the garage', '− ' + Q(k.collCash)] : null, k.paid && st < ch.length ? ['Already paid', '− ' + Q(k.paid)] : null, ['Credit note amount', '<b>' + Q(st >= ch.length ? d.lastPaid : payable(k)) + '</b>'], d.cn ? ['Credit note', esc(d.cn)] : null, d.payref ? ['Payment reference', esc(d.payref)] : null])
+        + CHAIN(ch, st) + (st === ch.length - 1 ? `<div class="grid3" style="margin-top:14px">${cIn(k, 'payrefIn', 'Payment reference', 'text', { req: 1, def: 'FT26' + rn(8) })}</div>` : ''); },
+    acts: k => { const ch = PAYCHAIN(k), st = k.data.ps || 0, role = ch[st][0], lbl = { Surveyor: 'Approve invoice and generate Final LPO', CH: 'Create credit note', CC: 'Check', HoC: 'Approve', Finance: 'Record payment' }[role];
+      return (['CC', 'HoC'].includes(role) ? RA(role, 'Return', 'pay_ret', { sec: 1 }) : '') + RA(role, lbl, 'pay_next'); },
+  },
+  rec: {
+    t: 'Recovery', d: k => k.data.recDec === 'No' ? 'Not Recoverable' : k.recs.length ? k.recs[k.recs.length - 1].st : '',
+    body: (k, dn) => { const d = k.data;
+      if (dn) return d.recDec === 'No' ? KV([['Recovery', 'Not recoverable']]) : KV([['Latest status', esc(k.recs[k.recs.length - 1].st)]]);
+      if (k.rec === 'Not known yet' && !d.recDec && !k.recs.length) return '<div class="note">Recoverable was "Not known yet" at FNOL. Decide now.</div>';
+      if (!k.recs.length) { const opts = [...new Set([k.recFrom, k.tpN, k.kind === 'CRM' ? 'Offender identified by the police' : 'Third party identified by the police', legalYes(k) && k.legal.type ? 'Own insured — policy breach' : ''].filter(Boolean))]; return `<div class="grid3">${cSel(k, 'recFrom', 'Recover from', opts, { req: 1, def: opts[0] })}</div>`; }
+      return recTable(k.recs); },
+    acts: k => { const d = k.data;
+      if (k.rec === 'Not known yet' && !d.recDec && !k.recs.length) return RA('CH', 'Not recoverable', 'rec_no', { sec: 1 }) + RA('CH', 'Recoverable', 'rec_yes');
+      if (!k.recs.length) return RA('CH', 'Register recovery case', 'rec_raise');
+      if (k.recs.some(r => r.st === 'To send')) return RA('CH', 'Send demand and debit note', 'rec_sent');
+      return RA('CH', 'Continue', 'rec_cont'); },
+  },
+  ri: {
+    t: 'Reinsurance', d: k => k.kind === 'CAT' ? 'Added to Event' : 'RI Recovery Recorded',
+    body: k => {
+      if (k.kind === 'CAT') { const tag = S.claim.tag; return (tag ? KV([['Catastrophe event', esc(tag)]]) : `<div class="grid3">${cSel(k, 'catTag', 'Catastrophe event', CAT_EVENTS, { req: 1 })}</div><div class="note" style="margin-bottom:14px">This claim was not tagged at FNOL. Tag it so it counts toward the event.</div>`)
+        + KV([['Paid on this claim', Q(k.paid)], ['Cat cover', 'Recovered at event level, across every claim tagged to the event']]); }
+      const g = Math.max(k.paid, k.reserve); return KV([['Gross loss', Q(g)], ['Per-risk retention', Q(RET)], ['Recoverable from reinsurers', Q(Math.max(0, g - RET))], k.data.riDn ? ['Debit note', esc(k.data.riDn)] : null]); },
+    acts: k => k.kind === 'CAT' ? RA('CH', 'Add to event aggregate', 'ri_cat') : RA('CH', 'Record RI recovery — debit note', 'ri_dn'),
+  },
+  close: {
+    t: 'Close', d: 'Closed',
+    body: k => KV([['Paid', Q(k.paid)], ['Reserve', Q(k.reserve)], ['Outstanding after closing', Q(0)], k.path === 'norep' ? ['Outcome', 'Not repaired — policy breach'] : null]) + (k.closed ? `<div class="banner g"><div><b>Child claim closed</b><p>${k.recs.some(openRec) ? 'The open recovery continues.' : 'Nothing outstanding.'}</p></div></div>` : ''),
+    acts: () => RA('CH', 'Close child claim', 'close'),
+  },
+};
+const doneText = (k, s) => typeof STEP[s].d === 'function' ? STEP[s].d(k) : STEP[s].d;
+
+// ───────────────────────────── journey helpers
+function T(k, t, s = '', by = 'CH') { k.tl.push({ q: ++SEQ, t, s, by: ROLE[by] || by, w: stamp() }); }
+function fin(k, key) { if (!k.done.includes(key)) k.done.push(key); }
+function setRes(k, amt, why, by = 'System') { const old = k.reserve; if (old === amt) return; k.reserve = amt; k.log.push({ q: ++SEQ, w: stamp(0), what: why, old, nw: amt, by: ROLE[by] || by }); S.claim.ver++; }
+function deathConvert(k, dod, cert) {
+  if (k.injSev === 'Death') return;
+  k.injSev = 'Death'; k.sev = 'Death'; (k.data.up = k.data.up || {}).death = cert;
+  k.done = k.done.filter(x => !['docs', 'assess', 'kyc'].includes(x)); Object.assign(k.data, { settle: undefined, payee: undefined, ps: 0, ks: 0 });
+  setRes(k, BAND.Death[1], 'Injury converted to death — death certificate uploaded', 'CH');
+  T(k, 'Injury severity updated to Death', 'Date of death ' + fmtD(dod) + ' · death certificate uploaded · payee becomes the legal heirs');
+}
+function addRec(k, type, from, st) {
+  const r = { no: 'AK-REC-2026-' + rn(), type, from, st, dn: '', amt: 0, recvd: 0 }; k.recs.push(r);
+  T(k, 'Recovery case registered — ' + RTYPE[type], from + ' · ' + r.no, 'System'); return r;
+}
+function recBasis(k, r) {
+  if (r.type === '1A' && k.data.tpiAmt) return [k.data.tpiAmt, 'amount in the TPI approval letter'];
+  const half = k.sc === 'D' && r.type !== '1C';
+  return [r10(k.paid * (half ? 0.5 : 1)), (repairPath(k) ? 'amount paid to the garage' : 'amount paid') + (half ? ' × 50%' : '')];
+}
+function raiseDNs(k) {
+  k.recs.filter(r => !r.dn && openRec(r)).forEach(r => {
+    let [a, b] = recBasis(k, r); if (r.type === '1C' && k.legal && k.legal.amt) [a, b] = [k.legal.amt, 'Legal verdict']; if (!a) return;
+    Object.assign(r, { dn: 'AK-DN-2026-' + rn(), amt: a, basis: b, st: 'To send' });
+    T(k, 'Debit note raised — ' + RTYPE[r.type], r.dn + ' · ' + Q(a) + ' on ' + r.from + ' · ' + b, 'System');
+  });
+}
+function setRecSt(k, st) { const r = k.recs.find(x => x.type === '1A' && !x.dn); if (r) r.st = st; }
+function applyLegal(k, v, type, caseNo, reason, evid, from) {
+  const C = S.claim, br = v === LEGAL[1];
+  k.legal = { v, type: br ? type : '', caseNo: br ? '' : caseNo, evid: evid || '', w: stamp(0), reason, from: from || '' };
+  T(k, 'Legal case flagged — ' + (br ? 'policy breach' : 'legal case exists'), [type || caseNo, reason, from ? 'applied from ' + from : ''].filter(Boolean).join(' · '));
+  if (!from) T(k, 'Legal referral e-mailed to the Legal team', '11 fields, police report and policy schedule · reminder after 2 working days', 'System');
+  if (!br) return;
+  C.breach = type;
+  const own = ownVeh(k) || k.kind === 'PA';
+  if (own && !k.data.ecdSet && !k.paid) {
+    k.fixed = stepsOf(k).filter(s => k.done.includes(s)).concat('close'); k.path = 'norep';
+    T(k, ownVeh(k) ? 'Own vehicle not repaired — policy breach' : 'Not paid — policy breach', 'Child claim closes');
+  } else { k.rec1c = 1; addRec(k, '1C', C.f.pol.name, 'Legal: breach recorded'); if (k.paid) raiseDNs(k); }
+  if (!from) C.kids.filter(x => x !== k && !x.closed && !legalYes(x)).forEach(x => applyLegal(x, v, type, '', '', '', k.id));
+}
+function resetGarage(k, garage, why, by = 'CH') {
+  const d = k.data, keep = {}; ['lpoCan', 'lpoCanWhy', 'tpiAmt', 'estW', 'legal', 'breach', 'up', 'lcase', 'surveyor', 'stype', 'rej', 'route'].forEach(x => { if (d[x] != null) keep[x] = d[x]; });
+  k.data = Object.assign(keep, { garage }); k.done = k.done.filter(x => !['alloc', 'insp', 'est', 'survey'].includes(x)); k.amt = 0;
+  T(k, 'Garage reallocated', (garage ? 'To ' + garage + ' · ' : '') + why, by);
+}
+function reopenKid(k, how, extra, reason) {
+  const C = S.claim, ex = Number(extra) || 0;
+  if (how && how.startsWith('Another')) {
+    const nk = mkKid({ kind: k.kind, comp: k.comp, party: k.party, p: k.p, sc: k.sc, sev: k.sev === 'Total loss candidate' ? 'Moderate' : k.sev, rec: 'No', recFrom: k.recFrom, recIns: k.recIns, tpN: k.tpN, route: k.route, from: k.id });
+    nk.id = C.no + '-' + String(C.kids.length + 1).padStart(2, '0'); if (k.route) { nk.data.route = k.route; nk.route = k.route; nk.done.push('dcIntake'); }
+    C.kids.push(nk); k.movedTo = nk.id;
+    setRes(nk, ex || bandOf(nk.sev)[1], 'Reopened from ' + k.id + ' — another garage', 'HoC');
+    T(k, 'Reopened — new child claim ' + nk.id, reason + ' · this child claim stays read-only', 'HoC');
+    T(nk, 'Child claim created on reopen', 'From ' + k.id + ' · ' + reason, 'HoC');
+    C.sel = nk.id; return;
+  }
+  const rp = repairPath(k), back = rp ? ['repair', 'delivery', 'pay', 'ri', 'close'] : ['pay', 'ri', 'close'];
+  k.closed = 0; k.reopened = (k.reopened || 0) + 1; k.done = k.done.filter(x => !back.includes(x));
+  Object.assign(k.data, { ps: 0, cn: '', payref: '', payrefIn: undefined }); if (rp) Object.assign(k.data, { del: 0, inv: 0, ms: MS.length - 2 });
+  k.amt += ex; setRes(k, k.amt, 'Reopened by the Head of Claims' + (ex ? ' — additional ' + Q(ex) : ''), 'HoC');
+  T(k, 'Child claim reopened', reason + (ex ? ' · additional ' + Q(ex) : ''), 'HoC');
+}
+function addPartySave(m) {
+  const C = S.claim, f = C.f, od = f.parties.find(p => p.ptype === VD && odV(p));
+  if (!String(m.name || '').trim()) return 'Enter the name.';
+  if (m.ptype === 'Third-party vehicle' && od && od.fault === 'Not at fault') return "The insured is not at fault — the TP vehicle's own loss is for its insurer.";
+  let p, k;
+  if (m.ptype === 'Third-party vehicle') { const sh = od && od.fault === 'Shared fault'; p = TPP(sh ? 'Shared fault' : 'Not at fault', m.name, m.plate, '', '', m.insurer); k = mkKid({ kind: 'TPV', comp: 'TP Vehicle Damage', party: m.name, p, sc: sh ? 'D' : '', sev: m.sev, rec: 'No' }); }
+  else if (m.ptype === 'Bodily injury') { p = INJ(m.name, m.isev, m.role); const pa = m.role === 'Insured driver'; k = mkKid({ kind: pa ? 'PA' : 'BI', comp: pa ? 'Personal Accident' : 'TP Bodily Injury', party: m.name, p, injSev: m.isev, sev: m.isev === 'Death' ? 'Death' : 'Bodily injury', rec: 'No' }); }
+  else { p = PROP(m.otype, m.name, m.prop, m.psev, f.inc.street || ''); k = mkKid({ kind: 'PD', comp: 'TP Property Damage', party: m.name, p, sev: m.psev, rec: 'No' }); }
+  f.parties.push(p); k.id = C.no + '-' + String(C.kids.length + 1).padStart(2, '0'); C.kids.push(k);
+  C.tl.push({ q: ++SEQ, t: 'FNOL reopened — party added', s: m.src + ' · Party ' + f.parties.length + ' · ' + m.ptype + ' · ' + m.name + ' → ' + k.id, w: stamp(0) });
+  setRes(k, bandOf(k.sev)[1], 'Reserve posted — party added after FNOL', k.sev === 'High-value damage' ? 'HoC' : 'CH'); T(k, 'Child claim created', m.src);
+  C.sel = k.id; C.view = curStep(k);
+}
+
+// ───────────────────────────── actions
+const ACT = {
+  alloc_send: k => { const d = k.data; if (!d.garage || !d.surveyor) return toast('Choose the garage and the surveyor.'); d.sent = 1; d.tlNo = 'AK-TL-2026-' + rn(); T(k, 'Request and transfer letter sent', d.garage + ' · surveyor ' + d.surveyor + ' · ' + d.stype);
+    if (k.kind === 'OD' && ['B1', 'B2', 'D'].includes(k.sc) && k.rec !== 'No' && k.recFrom && !k.recs.length) { T(k, 'Recovery notification letter sent', 'One PDF — letter, policy schedule and police report · to ' + k.recFrom); addRec(k, k.recIns ? '1A' : '1B', k.recFrom, k.recIns ? 'Parked — TPI notified' : 'Registered'); } },
+  alloc_sv: k => { const d = k.data; if (!d.surveyor) return toast('Choose the surveyor.'); d.sent = 1; d.garage = ''; k.path = 'tl'; T(k, 'Surveyor allocated for the total loss report', 'Garage skipped by the Claims Handler · ' + d.surveyor + ' · ' + d.stype);
+    if (k.kind === 'OD' && ['B1', 'B2', 'D'].includes(k.sc) && k.rec !== 'No' && k.recFrom && !k.recs.length) { T(k, 'Recovery notification letter sent', 'One PDF — letter, policy schedule and police report · to ' + k.recFrom); addRec(k, k.recIns ? '1A' : '1B', k.recFrom, k.recIns ? 'Parked — TPI notified' : 'Registered'); }
+    fin(k, 'alloc'); },
+  sv_gar: k => { k.sev = 'Major'; k.path = 'repair'; resetGarage(k, '', 'Surveyor found the vehicle repairable — send to a garage', 'Surveyor'); k.data.decision = null; },
+  alloc_rej: k => { const d = k.data; d.rej = 'Rejected by ' + d.garage + ' — no capacity this week. Choose another garage.'; T(k, 'Garage rejected the job', 'No capacity this week', 'Garage'); d.sent = 0; d.garage = OPT.garage.find(g => g !== d.garage); },
+  alloc_acc: k => { T(k, 'Garage accepted the job', k.data.garage, 'Garage'); fin(k, 'alloc'); },
+  insp: k => { T(k, 'Inspection submitted', 'Live photos with location, date and time', 'Garage'); fin(k, 'insp'); },
+  est: k => { const d = k.data; d.est = estOf(k); T(k, 'Estimate submitted', Q(d.est), 'Garage'); if (stepsOf(k).includes('tpi')) { d.estW = stamp(0); setRecSt(k, 'Parked — awaiting TPI approval'); T(k, 'Estimate shared with the TPI', k.recFrom + ' · reply due in 5 working days', 'System'); } fin(k, 'est'); },
+  tpi_ok: k => { const d = k.data; d.tpiAmt = r10(d.est * 0.95 * (k.sc === 'D' ? 0.5 : 1)); setRecSt(k, 'Parked — TPI approved'); T(k, 'TPI approval received', 'Approval letter and approved estimate · ' + Q(d.tpiAmt), 'TPI'); fin(k, 'tpi'); },
+  tpi_late: k => { T(k, 'Reminders sent to the TPI', 'At 48, 72 and 96 working hours', 'System'); setRecSt(k, 'Parked — overdue'); T(k, 'TPI approval overdue — Al Koot survey goes ahead'); fin(k, 'tpi'); },
+  sv_sub: k => { const d = k.data; d.appr = apprOf(k); if (!ownVeh(k) && !d.decision) d.decision = k.route === 'E' ? 'Cash settlement' : 'Repair';
+    if (d.decision === 'Total loss') { k.path = 'tl'; k.sev = 'Total loss candidate'; d.ts = 1; setRes(k, CF().pol.si, 'Total loss recommended in the survey report'); T(k, 'Survey report submitted — total loss recommended', 'Goes to total loss approval', 'Surveyor'); fin(k, 'survey'); return; }
+    if (d.decision === 'Cash settlement') { k.path = 'cash'; if (k.kind === 'TPV') { k.route = d.route = 'E'; if (k.sc !== 'D') k.sc = 'E'; } T(k, 'Survey report submitted — cash settlement recommended', 'Approved estimate ' + Q(d.appr), 'Surveyor'); fin(k, 'survey'); return; }
+    d.lst = 1; T(k, 'Survey report and LPO 1 submitted', 'Approved estimate ' + Q(d.appr), 'Surveyor'); },
+  sv_cc: k => { k.data.lst = 2; T(k, 'LPO 1 checked', '', 'CC'); },
+  sv_ret: k => { const r = k.data.lst === 1 ? 'CC' : 'HoC'; k.data.lst = 0; T(k, 'Returned for revision', 'Remarks: revise the labour hours', r); },
+  sv_rej: k => { const d = k.data; d.lst = 0; d.lpoCan = (d.lpoCan || 0) + 1; d.lpoCanWhy = 'Rejected by the Claims Controller — parts priced above the agency list. The surveyor raises a new LPO.'; T(k, 'LPO cancelled by the Claims Controller', 'Parts priced above the agency list · Head of Claims notified', 'CC'); },
+  sv_ok: k => { const d = k.data; d.lpoNo = 'AK-LPO-2026-' + rn(); k.amt = d.appr; setRes(k, d.appr, 'LPO 1 issued — reserve set to the approved estimate'); T(k, 'LPO 1 approved and issued', d.lpoNo + ' · LPO 1 and the approved estimate sent to the garage', 'HoC'); fin(k, 'survey'); },
+  lpo_acc: k => { k.data.lpoAcc = 1; T(k, 'LPO 1 accepted', k.data.lpoNo, 'Garage'); },
+  lpo_rej: k => { const d = k.data, g = d.garage; d.lpoCan = (d.lpoCan || 0) + 1; d.lpoCanWhy = 'Rejected by ' + g + ' — labour rate below the garage rate. The garage is reallocated and the surveyor raises a new LPO.'; T(k, 'Garage rejected LPO 1 — LPO cancelled', 'Labour rate below the garage rate · Head of Claims notified', 'Garage'); resetGarage(k, OPT.garage.find(x => x !== g), 'After the LPO was rejected'); },
+  rp_start: k => { if (!k.data.ecd) return toast('Enter the estimated completion date.'); k.data.ecdSet = 1; k.data.ms = 0; T(k, 'Repair started', 'Estimated completion ' + fmtD(k.data.ecd), 'Garage'); },
+  rp_ms: k => { const d = k.data; T(k, MS[d.ms], '', 'Garage'); d.ms++; if (d.ms >= MS.length) fin(k, 'repair'); },
+  rp_sup: k => { k.data.sp = { amt: 1250, parts: 700, st: 0 }; T(k, 'Supplementary raised', Q(1250) + ' with photos and lines', 'Garage'); },
+  sp_next: k => { const d = k.data, sp = d.sp, r = SPCHAIN[sp.st]; T(k, r[1], Q(sp.amt), r[0]); sp.st++;
+    if (sp.st >= SPCHAIN.length) { d.supN = (d.supN || 0) + 1; d.supp = (d.supp || 0) + sp.amt; d.suppParts = (d.suppParts || 0) + sp.parts; k.amt += sp.amt; setRes(k, k.amt, 'Supplementary approved — revised LPO'); d.sp = null; } },
+  sp_ret: k => { T(k, 'Supplementary returned', 'Remarks: photos of the hidden damage needed', SPCHAIN[k.data.sp.st][0]); k.data.sp = null; },
+  dl_cash: k => { const ex = excess(k), p = parts20(k); k.data.exc = 1; k.data.collHow = 'cash'; k.collCash = ex + p; T(k, 'Cash collected at the garage', Q(ex + p) + ' · excess ' + Q(ex) + ' + 20% of parts ' + Q(p) + ' · receipt uploaded', 'Garage'); },
+  dl_link: k => { const ex = excess(k), p = parts20(k); k.data.exc = 1; k.data.collHow = 'link'; T(k, 'Paid by payment link', Q(ex + p) + ' to Al Koot · debit note receipt on the insured', 'Customer'); },
+  dl_del: k => { k.data.del = 1; T(k, 'Vehicle delivered', 'Photos, checklist and signed subrogation ' + (k.kind === 'TPV' ? 'form' : 'letter'), 'Garage'); },
+  dl_inv: k => { k.data.inv = 1; T(k, 'Invoice submitted', Q(k.amt), 'Garage'); fin(k, 'delivery'); },
+  pay_next: k => { const d = k.data, ch = PAYCHAIN(k), st = d.ps || 0, role = ch[st][0];
+    if (role === 'CH') d.cn = 'AK-CN-2026-' + rn();
+    if (role === 'Finance') { if (!d.payrefIn) return toast('Enter the payment reference.'); d.payref = d.payrefIn; d.lastPaid = payable(k); k.paid += d.lastPaid; }
+    T(k, ch[st][1], role === 'CH' ? d.cn + ' · ' + Q(payable(k)) : role === 'Finance' ? d.payref + ' · ' + Q(d.lastPaid) + ' to ' + payee(k) : '', role);
+    d.ps = st + 1;
+    if (d.ps >= ch.length) { fin(k, 'pay'); raiseDNs(k); if (k.dc) { Object.assign(k.dc, { cn: d.cn, amt: k.paid, st: 'Closed – settled' }); T(k, 'Direct claim closed — settled', k.dc.no + ' · ' + d.cn, 'System'); } } },
+  pay_ret: k => { const d = k.data, ch = PAYCHAIN(k); T(k, 'Returned to the Claims Handler', 'Remarks: attach the signed subrogation letter', ch[d.ps][0]); d.ps = ch.findIndex(c => c[0] === 'CH'); d.cn = ''; },
+  rec_no: k => { k.data.recDec = 'No'; T(k, 'Marked not recoverable'); fin(k, 'rec'); },
+  rec_yes: k => { k.data.recDec = 'Yes'; },
+  rec_raise: k => { const from = k.data.recFrom; if (!from) return toast('Choose who to recover from.');
+    const type = from === k.p.insurer || (k.recIns && from === k.recFrom) ? '1A' : /Own insured/.test(from) ? '1C' : '1B';
+    addRec(k, type, type === '1C' ? CF().pol.name : from, 'Registered'); raiseDNs(k); },
+  rec_sent: k => { const r = k.recs.find(x => x.st === 'To send'); r.st = 'Awaiting payment'; T(k, 'Demand and debit note sent', r.dn + ' to ' + r.from + ' · follow-up every 14 days'); fin(k, 'rec'); },
+  rec_cont: k => fin(k, 'rec'),
+  rec_full: k => { const r = activeRec(k), a = r.amt - r.recvd; r.recvd = r.amt; r.st = r.type === '1A' ? 'Recovered – awaiting bulk settlement' : 'Closed – recovered'; T(k, 'Recovery received', Q(a) + ' against ' + r.dn + (r.type === '1A' ? ' · settled in the quarterly bulk UTR' : ' · receipt recorded')); },
+  rec_part: k => { const r = activeRec(k), a = r10((r.amt - r.recvd) / 2); r.recvd += a; r.st = 'Partially recovered'; T(k, 'Part payment received', Q(a) + ' against ' + r.dn); },
+  ri_cat: k => { const tag = S.claim.tag || k.data.catTag; if (!tag) return toast('Choose the catastrophe event.'); S.claim.tag = tag; T(k, 'Added to the catastrophe event aggregate', tag); fin(k, 'ri'); },
+  ri_dn: k => { k.data.riDn = 'AK-RI-DN-2026-' + rn(5); T(k, 'Reinsurance recovery recorded', k.data.riDn + ' · ' + Q(Math.max(0, Math.max(k.paid, k.reserve) - RET))); fin(k, 'ri'); },
+  close: k => { setRes(k, k.paid, 'Child claim closed — outstanding reserve released', 'CH'); k.closed = 1; T(k, k.path === 'norep' ? 'Child claim closed — not repaired' : 'Child claim closed', 'Paid ' + Q(k.paid) + (k.recs.some(openRec) ? ' · recovery continues' : '')); fin(k, 'close'); },
+  police_found: k => { k.path = 'repair'; k.sev = 'Moderate'; setRes(k, BAND.Moderate[1], 'Vehicle found — moved to repair', 'CH'); T(k, 'Vehicle found by the police', 'Repair journey'); fin(k, 'police'); },
+  police_tl: k => { k.path = 'tl'; T(k, 'Vehicle not found', 'Total loss journey'); fin(k, 'police'); },
+  tl_next: k => { const d = k.data, st = d.ts || 0; T(k, TLCHAIN[st][1], st === 0 ? 'Net amount ' + Q(tlc(k).net) : '', TLCHAIN[st][0]); d.ts = st + 1;
+    if (d.ts >= TLCHAIN.length) { k.amt = tlc(k).net; setRes(k, k.amt, 'Total loss approved — reserve set to the net amount'); fin(k, 'tlAppr'); } },
+  tl_ret: k => { T(k, 'Total loss report returned to the surveyor', '', TLCHAIN[k.data.ts][0]); k.data.ts = 0; },
+  yd: (k, i) => { (k.data.y = k.data.y || [])[+i] = 1; },
+  yd_ok: k => { T(k, 'Total loss documents complete', k.theftVeh ? 'Keys, police certificate, registration, ownership' : 'Vehicle at the yard · registration cancelled · ownership transferred'); if (!k.theftVeh) T(k, 'Salvage sold — debit note on the buyer', 'AK-DN-2026-' + rn() + ' · ' + Q(tlc(k).salv), 'System'); fin(k, 'tlYard'); },
+  dc_reg: k => { const d = k.data, r = d.route; if (!r) return toast('Choose what the claim is for.'); k.route = r; if (k.sc !== 'D') k.sc = r;
+    if (r === 'C1') k.dc = { no: 'AK-DC-2026-' + rn(), from: k.p.insurer, ref: 'TPI ref ' + rn(5), st: 'Registered', amt: 0 };
+    T(k, 'Direct claim registered — ' + ROUTES2[r], intakeDocs(k).filter(x => (d.up || {})[x[0]]).map(x => x[1]).join(', ') + (k.dc ? ' · case ' + k.dc.no + ' in the Recovery section' : '')); fin(k, 'dcIntake'); },
+  salloc: k => { if (!k.data.surveyor) return toast('Choose the surveyor.'); T(k, 'Surveyor allocated', k.data.surveyor + ' · ' + k.data.stype); if (k.dc) k.dc.st = 'Survey in progress'; fin(k, 'survAlloc'); },
+  dcs_next: k => { const d = k.data, st = d.dst || 0, r = DCCHAIN[st][0];
+    if (st === 0) { d.appr = r10(estOf(k) * 0.9); if (k.dc) k.dc.st = 'LPO pending CC / HoC'; }
+    if (st === 2) { const a = k.sc === 'D' ? r10(d.appr / 2) : d.appr; k.amt = a; d.lpoNo = 'AK-LPO-2026-' + rn(); setRes(k, a, 'LPO to the insurer approved' + (k.sc === 'D' ? ' — 50% share' : '')); }
+    T(k, DCCHAIN[st][1], st === 0 ? Q(d.appr) : st === 2 ? d.lpoNo + ' · ' + Q(k.amt) : '', r); d.dst = st + 1;
+    if (d.dst >= DCCHAIN.length) { if (k.dc) k.dc.st = 'LPO shared with the TPI'; fin(k, 'dcSurvey'); } },
+  dcs_ret: k => { T(k, 'Returned for revision', 'Remarks: lump sum not supported by the photos', DCCHAIN[k.data.dst][0]); k.data.dst = 0; },
+  dcs_rej: k => { const d = k.data; d.dst = 0; d.lpoCan = (d.lpoCan || 0) + 1; d.lpoCanWhy = 'Rejected by the Claims Controller. The surveyor raises a new LPO to the insurer.'; T(k, 'LPO to the insurer cancelled', 'Head of Claims notified', 'CC'); },
+  dc_sup: k => { k.data.dsp = { amt: k.sc === 'D' ? 450 : 900, st: 0 }; T(k, 'Supplementary received from the TPI', Q(k.data.dsp.amt), 'TPI'); },
+  dsp_next: k => { const d = k.data, sp = d.dsp, r = DSPCHAIN[sp.st]; T(k, r[1], Q(sp.amt), r[0]); sp.st++;
+    if (sp.st >= DSPCHAIN.length) { d.dsupN = (d.dsupN || 0) + 1; d.dsupp = (d.dsupp || 0) + sp.amt; k.amt += sp.amt; setRes(k, k.amt, 'TPI supplementary — revised LPO'); d.dsp = null; } },
+  dsp_ret: k => { T(k, 'Supplementary returned to the surveyor', 'Remarks: photos of the extra damage needed', DSPCHAIN[k.data.dsp.st][0]); k.data.dsp.st = 0; },
+  dc_fin: k => { if (k.dc) Object.assign(k.dc, { st: 'Final invoice received', inv: k.amt }); T(k, 'Final invoice, credit note and documents received from the TPI', 'Mapped to ' + (k.dc ? k.dc.no : 'the direct claim') + ' in the Recovery section', 'TPI'); fin(k, 'dcFinal'); },
+  cash_next: k => { const d = k.data, st = d.cst || 0, c = cashCalc(k), r = CASHCHAIN[st][0];
+    if (st === 2) { d.cashOk = 1; k.amt = c.amt; setRes(k, c.amt, 'Cash settlement approved'); }
+    T(k, CASHCHAIN[st][1], st === 0 || st === 3 ? Q(c.amt) : '', r); d.cst = st + 1; if (d.cst >= CASHCHAIN.length) fin(k, 'cash'); },
+  cash_ret: k => { T(k, 'Cash amount returned', 'Remarks: check the parts deduction', CASHCHAIN[k.data.cst][0]); k.data.cst = 0; },
+  cash_rep: k => { const d = k.data; d.cst = 0; d.cashOk = 0;
+    if (k.kind === 'TPV') { k.route = d.route = 'C3'; if (k.sc !== 'D') k.sc = 'C3'; }
+    k.path = 'repair'; k.done = k.done.filter(x => x !== 'survey'); d.decision = 'Repair'; d.lst = 0;
+    T(k, 'Claimant prefers repair — back to the surveyor', '', 'Claimant'); },
+  kyc: k => { const d = k.data; if (!d.ks) { if (!d.payee || !d.iban) return toast('Enter the payee and the IBAN.'); d.ks = 1; T(k, 'Sent to KYC & AML', d.payee + ' · KYC form, IBAN, discharge voucher'); return; } T(k, 'Payee created', d.payee, 'KYC'); fin(k, 'kyc'); },
+  up: (k, c) => { (k.data.up = k.data.up || {})[c] = c + '.pdf'; },
+  docs_ok: k => { T(k, 'Documents complete', docRows(k).filter(r => (k.data.up || {})[r[0]]).map(r => r[1]).join(', ')); fin(k, 'docs'); },
+  as_bi: k => { const v = Number(k.data.settle); if (!v) return toast('Enter the settlement amount.'); k.amt = v; setRes(k, v, 'Settlement amount agreed', 'CH'); T(k, 'Settlement amount saved', Q(v)); fin(k, 'assess'); },
+  as_pds: k => { k.data.sub = 1; T(k, 'Assessment submitted', Q(r10(PDQ[k.sev] * 0.9)), 'Surveyor'); },
+  as_pd: k => { const v = r10((PDQ[k.sev] || 1800) * 0.9); k.amt = v; setRes(k, v, 'Property damage assessed'); T(k, 'Assessed amount approved', Q(v), k.sev === 'Minor' ? 'CH' : 'Surveyor Manager'); fin(k, 'assess'); },
+};
+
+// ───────────────────────────── mid-journey dialogs
+const MOD = {
+  res: { t: k => 'Revise reserve — ' + k.comp, init: k => ({ sev: k.sev, amt: k.reserve, reason: '' }),
+    f: (m, k) => [['BI', 'PA'].includes(k.kind) ? null : ['sev', 'Severity', 'sel', SEV_OPTS[k.kind]], ['amt', 'New reserve — QAR', 'num', null, Number(m.amt) >= 50000 ? 'Needs Claims Manager or Head of Claims approval' : ''], ['reason', 'Reason', 'area']],
+    chg: (m, key) => { if (key === 'sev') m.amt = bandOf(m.sev)[1]; },
+    save: (m, k) => { if (!m.reason.trim()) return 'Enter the reason.'; const a = Number(m.amt); if (!(a >= 0)) return 'Enter the amount.'; const hv = a >= 50000 && a > k.reserve;
+      if (m.sev !== k.sev) { k.sev = m.sev; T(k, 'Severity changed', m.sev); } setRes(k, a, 'Reserve revised — ' + m.reason.trim(), hv ? 'HoC' : 'CH'); T(k, 'Reserve revised', Q(a) + (hv ? ' · approved by the Head of Claims' : '') + ' · ' + m.reason.trim(), hv ? 'HoC' : 'CH'); } },
+  legal: { t: () => 'Legal case flag', init: () => ({ v: LEGAL[1], btype: '', evid: '', caseNo: '', reason: '' }),
+    f: m => [['v', 'Legal case', 'sel', LEGAL.slice(1)], ...(m.v === LEGAL[1] ? [['btype', 'Breach type', 'sel', ['', ...BREACH]], ['evid', 'Evidence — licence copy, police report or statement', 'file']] : [['caseNo', 'Accident or court case number', 'txt']]), ['reason', 'Remarks', 'area']],
+    save: (m, k) => { if (m.v === LEGAL[1] && (!m.btype || !m.evid)) return 'Choose the breach type and upload the evidence.'; if (m.v === LEGAL[2] && !m.caseNo.trim()) return 'Enter the case number.'; applyLegal(k, m.v, m.btype, m.caseNo.trim(), m.reason.trim(), m.evid); } },
+  verdict: { t: () => 'Record the Legal verdict', init: () => ({ verdict: '', amt: '' }), f: () => [['verdict', 'Final verdict', 'area'], ['amt', 'Amount awarded — QAR, optional', 'num']],
+    save: (m, k) => { if (!m.verdict.trim()) return 'Enter the verdict.'; const a = Number(m.amt) || 0; Object.assign(k.legal, { verdict: m.verdict.trim(), amt: a }); T(k, 'Legal verdict recorded', m.verdict.trim() + (a ? ' · ' + Q(a) : ''));
+      const r = k.recs.filter(openRec).pop(); if (a && r && r.dn && !r.recvd) { r.amt = a; T(k, 'Recovery amount updated from the verdict', r.dn + ' · ' + Q(a)); } } },
+  reopen: { t: k => 'Reopen ' + k.id, init: k => ({ how: repairPath(k) ? 'Same garage — same journey' : '', extra: '', reason: '' }),
+    f: (m, k) => [repairPath(k) ? ['how', 'Reopen with', 'sel', ['Same garage — same journey', 'Another garage — new child claim']] : null, ['extra', m.how && m.how.startsWith('Another') ? 'Reserve for the new child claim — QAR' : 'Additional amount — QAR', 'num'], ['reason', 'Reason', 'area']],
+    save: (m, k) => { if (!m.reason.trim()) return 'Enter the reason.'; reopenKid(k, m.how, m.extra, m.reason.trim()); } },
+  realloc: { t: () => 'Reallocate garage', init: k => ({ garage: OPT.garage.find(g => g !== k.data.garage), reason: '' }), f: (m, k) => [['garage', 'New garage', 'sel', OPT.garage.filter(g => g !== k.data.garage)], ['reason', 'Reason', 'area']],
+    save: (m, k) => { if (!m.reason.trim()) return 'Enter the reason.'; resetGarage(k, m.garage, m.reason.trim(), k.data.lpoNo ? 'HoC' : 'CH'); } },
+  vnr: { t: () => 'Vehicle not received', init: k => ({ act: 'Same garage — fresh transfer letter', garage: OPT.garage.find(g => g !== k.data.garage), reason: 'Vehicle not taken to the garage within the 30 days of the transfer letter' }),
+    f: (m, k) => [['act', 'Claims Handler decision', 'sel', ['Same garage — fresh transfer letter', 'Reallocate to another garage', 'Close the child claim']], m.act.startsWith('Reallocate') ? ['garage', 'New garage', 'sel', OPT.garage.filter(g => g !== k.data.garage)] : null, ['reason', 'Reason', 'area']],
+    save: (m, k) => { if (!m.reason.trim()) return 'Enter the reason.'; T(k, 'Vehicle not received', m.reason.trim(), 'Garage');
+      if (m.act.startsWith('Same')) { k.data.tlNo = 'AK-TL-2026-' + rn(); k.data.vnr = 'Fresh transfer letter ' + k.data.tlNo + ' issued — the vehicle was not received on the first letter.'; T(k, 'Fresh transfer letter sent', k.data.tlNo + ' · same garage'); }
+      else if (m.act.startsWith('Reallocate')) resetGarage(k, m.garage, 'Vehicle not received');
+      else { k.fixed = stepsOf(k).filter(s => k.done.includes(s)).concat('close'); ACT.close(k); } } },
+  decline: { t: () => 'Record TPI decline', init: () => ({ on: isoPlus(0), ref: '', reason: 'Liability disputed', pursue: 'Yes — recover from the third party' }),
+    f: () => [['on', 'Declined on', 'date'], ['ref', 'TPI reference', 'txt'], ['reason', 'Reason', 'sel', ['Liability disputed', 'Their insured not covered', 'Policy not valid', 'Amount disputed', 'No reply after final reminder', 'Other']], ['pursue', 'Pursue the third party?', 'sel', ['Yes — recover from the third party', 'No — write off']]],
+    save: (m, k) => { const r = activeRec(k), out = r.amt - r.recvd, go1b = m.pursue.startsWith('Yes');
+      r.st = go1b ? 'Closed – moved to TP' : 'Closed – balance written off'; if (!go1b) r.wo = out;
+      T(k, 'TPI declined — ' + m.reason, (m.ref ? 'Ref ' + m.ref + ' · ' : '') + fmtD(m.on) + ' · Head of Claims notified');
+      if (go1b) { const nr = { no: 'AK-REC-2026-' + rn(), type: '1B', from: k.tpN || 'Third party', st: 'To send', dn: 'AK-DN-2026-' + rn(), amt: out, recvd: 0, basis: 'outstanding after the TPI declined' }; k.recs.push(nr); T(k, 'Moved to the third party — debit note raised', nr.dn + ' · ' + Q(out) + ' on ' + nr.from, 'System'); } } },
+  wo: { t: () => 'Write off the balance', init: () => ({ reason: '' }), f: () => [['reason', 'Reason', 'area']],
+    save: (m, k) => { if (!m.reason.trim()) return 'Enter the reason.'; const r = activeRec(k); r.wo = r.amt - r.recvd; r.st = 'Closed – balance written off'; T(k, 'Balance written off', Q(r.wo) + ' on ' + r.dn + ' · ' + m.reason.trim()); } },
+  dcrej: { t: () => 'Reject direct claim', init: () => ({ reason: 'Not liable', rem: '' }), f: () => [['reason', 'Reason', 'sel', ['Not liable', 'Duplicate', 'Withdrawn by the TPI']], ['rem', 'Remarks', 'area']],
+    save: (m, k) => { if (!k.dc) k.dc = { no: 'AK-DC-2026-' + rn(), from: k.p.insurer || 'TP insurer', ref: k.data.dcRef, amt: 0 }; k.dc.st = 'Closed – cancelled'; k.fixed = ['dcIntake', 'close']; fin(k, 'dcIntake');
+      T(k, 'Direct claim rejected — ' + m.reason, [m.rem.trim(), 'approved by the Head of Claims', 'rejection advice sent to the TPI'].filter(Boolean).join(' · '), 'HoC'); ACT.close(k); } },
+  add: { t: () => 'Add party', init: () => ({ ptype: 'Bodily injury', name: '', role: 'TP passenger', isev: 'Minor', plate: '', insurer: '', sev: 'Moderate', otype: 'Individual', prop: 'Wall', psev: 'Minor', src: 'Police report updated' }),
+    f: m => [['ptype', 'Party type', 'sel', ['Third-party vehicle', 'Bodily injury', 'Property damage']], ['name', m.ptype === 'Bodily injury' ? 'Injured person' : 'Owner name', 'txt'],
+      ...(m.ptype === 'Bodily injury' ? [['role', 'Role', 'sel', OPT.injRole], ['isev', 'Injury severity', 'sel', OPT.sev]] : m.ptype === 'Third-party vehicle' ? [['plate', 'Plate number', 'txt'], ['insurer', 'TP insurer — leave blank if uninsured', 'txt'], ['sev', 'Severity', 'sel', VSEV.slice(0, 4)]] : [['otype', 'Owner type', 'sel', OPT.ownerType], ['prop', 'Property type', 'sel', OPT.propType], ['psev', 'Damage severity', 'sel', OPT.pdSev]]),
+      ['src', 'Source', 'sel', ['Police report updated', 'Police report reused on another channel', 'TPI notice received', 'Claimant came forward']]],
+    save: m => addPartySave(m) },
+};
+function doPost(hvOk) {
+  const C = S.claim;
+  if (!hvOk && C.kids.some(k => k.sev === 'High-value damage')) { C.hv = true; C.tl.push({ q: ++SEQ, t: 'High-value band sent for approval', s: 'Claims Manager or Head of Claims', w: stamp(0) }); return; }
+  C.posted = true; C.hv = false; C.ver = 1;
+  C.kids.forEach(k => { k.reserve = bandOf(k.sev)[1]; k.log.push({ q: ++SEQ, w: stamp(0), what: 'Reserve posted — ' + bandOf(k.sev)[0] + ' band', old: 0, nw: k.reserve, by: hvOk && k.sev === 'High-value damage' ? 'Head of Claims' : 'Claims Handler' }); T(k, 'Reserve posted', bandOf(k.sev)[0] + ' · ' + Q(k.reserve)); });
+  C.tl.push({ q: ++SEQ, t: 'Reserve posted', s: C.kids.length + ' child claim' + (C.kids.length === 1 ? '' : 's') + ' · total ' + Q(C.kids.reduce((a, k) => a + k.reserve, 0)), w: stamp(0) });
+  C.tl.push({ q: ++SEQ, t: 'Reinsurance case registered', s: (C.tag ? 'Catastrophe event cover · ' : '') + 'Motor XoL 2026 · recoverable only', w: stamp(0) });
+  C.sel = C.kids[0].id; C.view = curStep(C.kids[0]);
+  toast('Reserve posted. The journey continues per child claim — switch with the tabs.');
+}
+// runs the next default action of the current step, the same button a user would press
+function autoOnce(k) {
+  const cur = curStep(k); if (!cur || k.closed) return false;
+  const body = STEP[cur].body(k, false), side = body.match(/data-cact="((?:up|yd):[^"]+)"/);
+  const acts = side ? null : [...STEP[cur].acts(k).matchAll(/<button class="btn sm pri" data-cact="([^"]+)"(?! disabled)/g)];
+  const a = side ? side[1] : acts.length ? acts[acts.length - 1][1] : null;
+  if (!a) return false;
+  const [x, arg] = a.split(':'); ACT[x](k, arg); return true;
+}
+
+// ───────────────────────────── sample claims for every journey
+const ODP = (fault, rec, o = {}) => Object.assign({ ptype: VD, role: 'Own vehicle', fault, rec, damages: 'Front bumper, bonnet, headlights', driven: 'Yes', fire: 'No' }, o);
+const TPP = (fault, owner, plate, make, model, insurer, o = {}) => Object.assign({ ptype: VD, role: 'Third-party vehicle', fault, rec: 'No', owner, dName: owner, plate, make, model, insurer: insurer || '', damages: 'Front and side panels', driven: 'Yes', fire: 'No' }, o);
+const INJ = (name, sev, role, o = {}) => Object.assign({ ptype: BI, name, qid: '29' + rn(9), sev, role, hospital: 'Hamad General Hospital', rec: 'No' }, o);
+const PROP = (ownerType, ownerName, propType, pdSev, location) => ({ ptype: PD, ownerType, ownerName, propType, pdSev, location, rec: 'No' });
+
+const SMP = [
+  { n: 201, pol: 1, ch: 'WhatsApp Business', rep: '2026/44310', d: '2026-12-02', t: '08:15', city: 'Doha', street: 'Al Corniche Street', st: 'Al Dafna Police Station', acc: ['Vehicle collision', 'Rear-end', 'Clear', 'Main road', '551203', 'Not keeping a safe distance'],
+    desc: 'Vehicle 551877 stopped in traffic was hit from behind by vehicle 551203.', parties: [ODP('Not at fault', 'Yes', { damages: 'Rear bumper, boot lid, tail lights' }), TPP('At fault', 'Rajesh Kumar', '551203', 'Nissan', 'Sunny', 'Qatar Insurance Company (QIC)')], ops: { 0: [['to', 'repair'], ['n', 3], ['act', 'rp_sup']] } },
+  { n: 202, pol: 2, ch: 'Phone call', rep: '2026/44512', d: '2026-12-05', t: '18:40', city: 'Al Rayyan', street: 'Al Rayyan Road', st: 'Al Rayyan Police Station', acc: ['Pedestrian hit', 'While turning', 'Clear', 'Intersection / signal', '774512', 'Failure to give way'],
+    desc: 'Vehicle 774512 turning at the signal hit a pedestrian, who was taken to Hamad General Hospital in a serious condition.', parties: [ODP('At fault', 'No'), INJ('Mohammed Salim Hossain', 'Serious', 'Pedestrian')], ops: { 0: [['to', 'delivery'], ['n', 1]], 1: [['mod', 'legal', { v: LEGAL[2], caseNo: 'CC-2026-41877', reason: 'Serious injury — family filed a case' }], ['to', 'assess'], ['death', '2026-12-09'], ['to', 'pay'], ['n', 2]] } },
+  { n: 203, pol: 0, ch: 'WhatsApp Business', rep: '2026/44620', d: '2026-12-08', t: '23:15', city: 'Lusail', street: 'Lusail Expressway', st: 'Lusail Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Highway', '728450', 'Reckless driving'],
+    desc: 'Vehicle 728450 lost control and hit a street light pole. The driver had minor injuries.', parties: [ODP('At fault', 'No'), INJ('@ins', 'Minor', 'Insured driver'), PROP('Government', 'Ashghal (Public Works Authority)', 'Light pole', 'Moderate', 'Lusail Expressway, Lusail')], ops: { 0: [['to', 'survey'], ['n', 1], ['act', 'sv_rej'], ['n', 1]], 1: [['to', 'kyc']], 2: [['to', 'assess'], ['n', 1]] } },
+  { n: 204, pol: 3, ch: 'Walk-in', rep: '2026/44705', d: '2026-12-10', t: '13:20', city: 'Al Wakrah', street: 'Al Wakrah Main Road', st: 'Al Wakrah Police Station / Civil Defence', acc: ['Fire', 'Started in the insured vehicle', 'Sunny', 'Parking area', '', ''],
+    desc: 'Vehicle 662310 caught fire in a parking area from a battery fault; the fire spread to the parked vehicle 662019.', parties: [ODP('At fault', 'No', { driven: 'No', cause: 'Battery failure', totalLoss: 'Yes', damages: 'Engine bay, bonnet and cabin burnt' }), TPP('Not at fault', 'Fatima Ali Al Kuwari', '662019', 'Hyundai', 'Tucson', 'Doha Insurance Group', { driven: 'No', cause: 'Spread from another vehicle' })], ops: { 0: [['to', 'tlAppr'], ['n', 2]], 1: [['to', 'dcSurvey']] } },
+  { n: 205, pol: 4, ch: 'WhatsApp Business', rep: '2026/44788', d: '2026-12-14', t: '21:30', city: 'Doha', street: 'Al Shamal Road underpass', st: 'Al Duhail Police Station', acc: ['Natural disaster', 'Flood', 'Heavy rain', 'Highway', '', ''], tag: CAT_EVENTS[0],
+    desc: 'Heavy rain flooded the underpass; vehicle 118822 was submerged to the roof.', parties: [{ ptype: CAT, driven: 'Yes', dName: '@ins', dQid: '@qid', rec: 'No', totalLoss: 'Yes', towing: 'Yes', cond: ['Submerged', 'Water in engine', 'Not drivable'], damages: 'Submerged to the roof' }], ops: { 0: [['to', 'tlYard'], ['n', 2]] } },
+  { n: 206, pol: 5, ch: 'E-mail', rep: '2026/44791', d: '2026-12-14', t: '22:05', city: 'Doha', street: 'Salwa Road', st: 'Al Duhail Police Station', acc: ['Natural disaster', 'Flood', 'Heavy rain', 'Main road', '', ''], tag: CAT_EVENTS[0],
+    desc: 'Vehicle 450981 drove through flood water; water entered the engine bay.', parties: [{ ptype: CAT, driven: 'Yes', dName: 'Suresh Babu', dQid: '29135678901', rec: 'No', totalLoss: 'No', towing: 'Yes', cond: ['Water in engine'], damages: 'Engine stalled after water entry' }], ops: { 0: [['end']] } },
+  { n: 207, pol: 6, ch: 'WhatsApp Business', rep: '2026/44802', d: '2026-12-16', t: '06:30', city: 'Doha', street: 'Street 840, West Bay', st: 'West Bay Police Station', acc: ['Theft', 'Theft of parts', '', 'Parking area', '', ''],
+    desc: 'All four wheels of vehicle 909090 were stolen overnight. Police identified the offender from CCTV.', parties: [{ ptype: CRM, partsYN: 'Yes', parts: ['Rims', 'Tyres'], driven: 'No', offId: 'Yes', offName: 'Khalid Omar Saeed', rec: 'Yes', totalLoss: 'No', damages: 'Four rims and tyres missing' }], ops: { 0: [['to', 'close']] } },
+  { n: 208, pol: 7, ch: 'Phone call', rep: '2026/44866', d: '2026-12-22', t: '02:10', city: 'Al Rayyan', street: 'Al Waab Street', st: 'Al Rayyan Police Station', acc: ['Theft', 'Theft of vehicle', '', 'Residential road', '', ''],
+    desc: 'Vehicle 300145 was stolen from outside the owner\'s house overnight.', parties: [{ ptype: CRM, recovered: 'Not known yet', keys: 'Both keys', offId: 'Not yet', rec: 'Not known yet', totalLoss: 'Yes' }], ops: {} },
+  { n: 209, pol: 8, ch: 'Walk-in', rep: '2026/44410', d: '2026-11-18', t: '23:45', city: 'Al Khor', street: 'Al Khor Coastal Road', st: 'Al Khor Police Station', acc: ['Theft', 'Theft of vehicle', '', 'Parking area', '', ''],
+    desc: 'Vehicle 223344 was stolen from a beach car park. Not found after the police search.', parties: [{ ptype: CRM, recovered: 'No', keys: 'One key', offId: 'No', rec: 'No', totalLoss: 'Yes' }], ops: { 0: [['to', 'tlYard'], ['n', 2]] } },
+  { n: 210, pol: 9, ch: 'WhatsApp Business', rep: '2026/44730', d: '2026-12-11', t: '17:25', city: 'Doha', street: 'C Ring Road', st: 'Al Sadd Police Station', acc: ['Vehicle collision', 'Side impact', 'Clear', 'Roundabout', '', 'Entering a roundabout without priority'],
+    desc: 'Vehicles 881203 and 470022 collided at a roundabout; both drivers share the fault.', parties: [ODP('Shared fault', 'Yes'), TPP('Shared fault', 'Joseph Mathew', '470022', 'Toyota', 'Corolla', 'Qatar General Insurance')], ops: { 0: [['to', 'insp']], 1: [['to', 'dcIntake']] } },
+  { n: 211, pol: 10, ch: 'Phone call', rep: '2026/44690', d: '2026-12-09', t: '09:50', city: 'Al Wakrah', street: 'Al Wukair Road', st: 'Al Wakrah Police Station', acc: ['Vehicle collision', 'Lane change', 'Clear', 'Main road', '512090', 'Improper lane change'],
+    desc: 'Uninsured vehicle 512090 changed lane into vehicle 640118.', parties: [ODP('Not at fault', 'Yes', { damages: 'Left doors and mirror' }), TPP('At fault', 'Imran Sheikh', '512090', 'Nissan', 'Sunny', '')], ops: { 0: [['mod', 'legal', { v: LEGAL[2], caseNo: 'CC-2026-40552', reason: 'Third party filed a traffic court case' }], ['to', 'rec'], ['n', 1]] } },
+  { n: 212, pol: 11, ch: 'WhatsApp Business', rep: '2026/44840', d: '2026-12-19', t: '19:05', city: 'Lusail', street: 'Al Khor Expressway exit 12', st: 'Lusail Police Station', acc: ['Vehicle collision', 'Intersection / signal', 'Clear', 'Intersection / signal', '100777', 'Running a red light'],
+    desc: 'Vehicle 100777 ran a red light and hit vehicle 389001. The third party is uninsured and wants Al Koot to repair the vehicle.', parties: [ODP('At fault', 'No'), TPP('Not at fault', 'Ravi Pillai', '389001', 'Toyota', 'Camry', '')], ops: { 0: [['to', 'est']], 1: [['to', 'alloc'], ['n', 1]] } },
+  { n: 213, pol: 12, ch: 'Walk-in', rep: '2026/44752', d: '2026-12-12', t: '12:40', city: 'Doha', street: 'Villaggio car park', st: 'Al Waab Police Station', acc: ['Parking damage', 'Reversing', 'Clear', 'Parking area', '330912', 'Reversing without care'],
+    desc: 'Vehicle 330912 reversed into parked vehicle 621455. The owner asked for cash instead of repair.', parties: [ODP('At fault', 'No', { damages: 'Rear bumper' }), TPP('Not at fault', 'Hessa Al Sulaiti', '621455', 'Kia', 'Sorento', 'Damaan Islamic Insurance')], ops: { 0: [['to', 'repair'], ['n', 1]], 1: [['set', 'route', 'E'], ['to', 'kyc']] } },
+  { n: 214, pol: 13, ch: 'E-mail', rep: '2026/44205', d: '2026-11-06', t: '05:55', city: 'Al Shahaniya', street: 'Dukhan Road', st: 'Al Shahaniya Police Station', acc: ['Collision with animal', 'Animal crossed the road', 'Fog', 'Highway', '', ''],
+    desc: 'A camel crossed Dukhan Road in fog and was hit by vehicle 507733.', parties: [ODP('At fault', 'No', { damages: 'Bonnet, windscreen, roof' })], ops: { 0: [['end']] } },
+  { n: 215, pol: 14, ch: 'WhatsApp Business', rep: '2026/44910', d: '2026-12-26', t: '20:10', city: 'Umm Salal', street: 'Umm Salal Main Road', st: 'Umm Salal Police Station', acc: ['Skid / run off the road', 'Wet or sandy road', 'Rain', 'Main road', '612044', ''],
+    desc: 'Vehicle 612044 skidded on a wet road and hit a private boundary fence.', parties: [ODP('At fault', 'No'), PROP('Individual', 'Hassan Al Obaidli', 'Fence', 'Minor', 'Umm Salal Main Road, Umm Salal')], post: false },
+  { n: 216, pol: 15, ch: 'Phone call', rep: '2026/44925', d: '2026-12-27', t: '15:30', city: 'Doha', street: 'The Pearl, Porto Arabia', st: 'The Pearl Police Station', acc: ['Hit and run', 'Hit while parked', 'Clear', 'Parking area', '', ''],
+    desc: 'Parked vehicle 777001 was hit by an unknown vehicle that left the scene.', parties: [ODP('Not at fault', 'Not known yet', { driven: 'No', damages: 'Right side doors, rear quarter panel, wheel' })], sev: { 0: 'High-value damage' } },
+  { n: 219, pol: 18, ch: 'Phone call', rep: '2026/44955', d: '2026-12-20', t: '22:40', city: 'Doha', street: 'Salwa Road', st: 'Al Sadd Police Station', acc: ['Vehicle collision', 'Rear-end', 'Clear', 'Main road', '245501', 'Not keeping a safe distance'],
+    desc: "Vehicle 245501 hit vehicle 671230 from behind. The police found the driver's licence had expired.", parties: [ODP('At fault', 'No'), TPP('Not at fault', 'Anil Menon', '671230', 'Honda', 'Civic', '')],
+    ops: { 0: [['to', 'survey'], ['mod', 'legal', { v: LEGAL[1], btype: BREACH[0], evid: 'licence_copy.pdf', reason: 'Police report shows the licence expired in October' }], ['end']], 1: [['end']] } },
+  { n: 220, pol: 19, ch: 'WhatsApp Business', rep: '2026/44610', d: '2026-12-07', t: '08:05', city: 'Doha', street: 'Al Waab Street', st: 'Al Rayyan Police Station', acc: ['Vehicle collision', 'Side impact', 'Clear', 'Intersection / signal', '520144', 'Running a red light'],
+    desc: 'Vehicle 520144 ran a red light and hit vehicle 734100 on the side.', parties: [ODP('Not at fault', 'Yes', { damages: 'Right doors and B-pillar' }), TPP('At fault', 'Khalid Nasser', '520144', 'Toyota', 'Prado', 'Al Khaleej Takaful')],
+    ops: { 0: [['to', 'tpi'], ['act', 'tpi_late'], ['end'], ['mod', 'decline', { reason: 'No reply after final reminder' }], ['act', 'rec_sent'], ['act', 'rec_part']] } },
+  { n: 221, pol: 20, ch: 'E-mail', rep: '2026/44870', d: '2026-12-21', t: '14:15', city: 'Al Khor', street: 'Al Khor Coastal Road', st: 'Al Khor Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Main road', '458812', ''],
+    desc: 'Vehicle 458812 lost control and hit a road barrier.', parties: [ODP('At fault', 'No', { damages: 'Front bumper, radiator, right headlight' })], ops: { 0: [['to', 'repair'], ['act', 'lpo_rej'], ['to', 'est']] } },
+  { n: 222, pol: 21, ch: 'WhatsApp Business', rep: '2026/44415', d: '2026-11-20', t: '19:30', city: 'Al Rayyan', street: 'Mall of Qatar car park', st: 'Al Rayyan Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Parking area', '902233', ''],
+    desc: 'Vehicle 902233 hit a parking barrier while leaving the car park.', parties: [ODP('At fault', 'No', { damages: 'Front bumper and bonnet' })],
+    ops: { 0: [['end'], ['mod', 'reopen', { how: 'Another garage — new child claim', extra: 4000, reason: 'Paint defect found after delivery; the customer refuses the same garage' }]], 1: [['to', 'insp']] } },
+  { n: 223, pol: 22, ch: 'Phone call', rep: '2026/44880', d: '2026-12-22', t: '07:50', city: 'Doha', street: 'Al Shamal Road', st: 'Al Duhail Police Station', acc: ['Vehicle collision', 'Lane change', 'Clear', 'Highway', '612900', 'Improper lane change'],
+    desc: 'Vehicle 612900 changed lane into vehicle 733019. A passenger in vehicle 733019 was hurt.', parties: [ODP('At fault', 'No'), TPP('Not at fault', 'Saeed Al Hajri', '733019', 'Nissan', 'Patrol', 'Qatar Insurance Company (QIC)')],
+    ops: { 0: [['to', 'repair'], ['n', 2]], 1: [['to', 'dcFinal'], ['act', 'dc_sup']] }, cops: [['add', { ptype: 'Bodily injury', name: 'Ramesh Kumar', role: 'TP passenger', isev: 'Moderate', src: 'Police report reused on another channel' }]] },
+  { n: 224, pol: 23, ch: 'Walk-in', rep: '2026/44890', d: '2026-12-23', t: '16:20', city: 'Al Wakrah', street: 'Al Wakrah Main Road', st: 'Al Wakrah Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Rain', 'Main road', '377410', ''],
+    desc: 'Vehicle 377410 skidded in the rain and hit a kerb and a sign post.', parties: [ODP('At fault', 'No', { damages: 'Front left wheel, bumper and wing' })], ops: { 0: [['to', 'survey'], ['set', 'decision', 'Cash settlement'], ['n', 1], ['n', 2]] } },
+  { n: 225, pol: 24, ch: 'E-mail', rep: '2026/44900', d: '2026-11-24', t: '11:05', city: 'Umm Salal', street: 'Umm Salal Main Road', st: 'Umm Salal Police Station', acc: ['Skid / run off the road', 'Wet or sandy road', 'Rain', 'Main road', '556677', ''],
+    desc: 'Vehicle 556677 skidded off the road onto sand.', parties: [ODP('At fault', 'No', { damages: 'Underbody and front bumper' })], ops: { 0: [['to', 'insp'], ['mod', 'vnr', {}]] } },
+  { n: 226, pol: 25, ch: 'Phone call', rep: '2026/44960', d: '2026-12-26', t: '05:40', city: 'Dukhan', street: 'Dukhan Highway', st: 'Dukhan Police Station', acc: ['Skid / run off the road', 'Rollover', 'Clear', 'Highway', '811204', 'Tyre burst'],
+    desc: 'Vehicle 811204 rolled over on the Dukhan Highway after a tyre burst. The roof and pillars were crushed.', parties: [ODP('At fault', 'No', { totalLoss: 'Yes', towing: 'Yes', damages: 'Roof, pillars and both sides crushed' })], ops: { 0: [['to', 'alloc']] } },
+  { n: 227, pol: 26, ch: 'WhatsApp Business', rep: '2026/44935', d: '2026-12-18', t: '23:10', city: 'Doha', street: 'Salwa Road', st: 'Industrial Area Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Highway', '129087', 'Over speeding'],
+    desc: 'Vehicle 129087 left Salwa Road at speed and hit a concrete barrier. The front end and engine were destroyed.', parties: [ODP('At fault', 'No', { totalLoss: 'Yes', towing: 'Yes', damages: 'Front end, engine and airbags' })], ops: { 0: [['to', 'alloc'], ['set', 'tlGar', 'skip'], ['to', 'tlAppr'], ['n', 1]] } },
+];
+const DRAFTS = [
+  { n: 217, pol: 16, ch: 'E-mail', rep: '', inc: { date: '2026-12-27', city: 'Doha' }, acc: {}, parties: [{}, {}] },
+  { n: 218, pol: 17, ch: 'Phone call', rep: '2026/44950', file: 'police_report_2026_44950.pdf', sum: { regDate: '2026-12-28', status: 'Final', station: 'Al Gharrafa Police Station' }, inc: { date: '2026-12-28', time: '07:45', city: 'Al Rayyan', street: 'Al Luqta Street', desc: 'A stone from a truck cracked the windscreen of vehicle 268834.' }, acc: { accType: 'Glass damage', nature: 'Stone or debris hit' }, parties: [{}] },
+];
+function runOps(k, ops) {
+  ops.forEach(([op, a, b]) => {
+    if (op === 'set') k.data[a] = b;
+    else if (op === 'death') deathConvert(k, a, 'death_certificate.pdf');
+    else if (op === 'act') ACT[a](k, b);
+    else if (op === 'mod') MOD[a].save(Object.assign(MOD[a].init(k), b || {}), k);
+    else if (op === 'n') { for (let i = 0; i < a; i++) if (!autoOnce(k)) break; }
+    else { let g = 0; while (!k.closed && !(op === 'to' && curStep(k) === a) && g++ < 150) if (!autoOnce(k)) break; }
+  });
+}
+function genSamples() {
+  SILENT = true;
+  SMP.forEach(sm => {
+    const pol = JSON.parse(JSON.stringify(POLS[sm.pol])), fix = v => v === '@ins' ? pol.name : v === '@qid' ? pol.qid : v;
+    const parties = sm.parties.map(p => Object.fromEntries(Object.entries(p).map(([a, b]) => [a, fix(b)])));
+    const [accType, nature, weather, road, atFaultPlate, charge] = sm.acc;
+    const f = { pol, channel: sm.ch, rep: { number: sm.rep, file: 'police_report_' + sm.rep.replace('/', '_') + '.pdf' }, sum: { regDate: sm.d, status: 'Final', station: sm.st }, inc: { date: sm.d, time: sm.t, city: sm.city, street: sm.street, desc: sm.desc }, acc: { accType, nature, weather, road, atFaultPlate, charge }, tag: sm.tag || '', parties };
+    CLK = new Date(sm.d + 'T' + sm.t + ':00').getTime() + 2 * 3600e3;
+    const n = String(sm.n).padStart(8, '0'), C = buildClaim(n, f);
+    S.claims.push(C); S.claim = C; USED[sm.rep] = C.fnol;
+    S.fnols.push({ id: C.fnol, n, status: 'FNOL Accepted', claim: C.no, snap: f, received: C.tl[0].w });
+    Object.entries(sm.sev || {}).forEach(([i, v]) => { C.kids[i].sev = v; });
+    if (sm.post !== false) { stamp(2); doPost(false); }
+    Object.entries(sm.ops || {}).forEach(([i, ops]) => runOps(C.kids[i], ops));
+    (sm.cops || []).forEach(([op, b]) => { if (op === 'add') addPartySave(Object.assign(MOD.add.init(), b)); });
+    if (C.posted) { C.sel = C.kids[0].id; C.view = curStep(C.kids[0]) || 'close'; }
+  });
+  DRAFTS.forEach(dr => {
+    const pol = JSON.parse(JSON.stringify(POLS[dr.pol])); CLK = new Date((dr.inc.date || '2026-12-28') + 'T10:00:00').getTime();
+    const n = String(dr.n).padStart(8, '0');
+    S.fnols.push({ id: 'AK-FNL-2026-' + n, n, status: 'Draft', claim: '', received: stamp(0), snap: { pol, channel: dr.ch, rep: { number: dr.rep, file: dr.file || '' }, sum: dr.sum || {}, inc: dr.inc, acc: dr.acc, tag: '', parties: dr.parties } });
+  });
+  NO = 300; SILENT = false; CLK = Date.now(); S.claim = null;
+}
+
+// ───────────────────────────── FNOL form ↔ queue
+function snapshot() { return { pol: JSON.parse(JSON.stringify(POLICY)), channel: S.search.channel, rep: { number: S.rep.number, file: S.rep.file }, sum: Object.assign({}, S.sum), inc: Object.assign({}, S.inc), acc: Object.assign({}, S.acc), tag: isCat() ? S.tag.event : '', parties: JSON.parse(JSON.stringify(S.parties)) }; }
+function resetFnol() {
+  Object.assign(S, { search: { by: 'Policy No', value: '', channel: 'WhatsApp Business' }, verified: false, notCovered: false, rep: { file: '', reading: false, number: '' }, sum: {}, inc: {}, acc: {}, tag: { event: '', adding: false, nw: {} }, parties: [{}, {}], docs: [], ocr: new Set(), err: false, drawer: null, fnolId: null, fnolN: null });
+  Object.assign(POLICY, JSON.parse(JSON.stringify(POLS[0])));
+}
+function newFnol() { document.getElementById('modal').innerHTML = ''; resetFnol(); go('fnol'); }
+function loadDraft(e) {
+  resetFnol(); const f = e.snap;
+  Object.assign(POLICY, JSON.parse(JSON.stringify(f.pol)));
+  Object.assign(S, { verified: true, rep: { file: f.rep.file || '', reading: false, number: f.rep.number || '' }, sum: Object.assign({}, f.sum), inc: Object.assign({}, f.inc), acc: Object.assign({}, f.acc), parties: JSON.parse(JSON.stringify(f.parties)), fnolId: e.id, fnolN: e.n });
+  S.search.value = f.pol.number; S.search.channel = f.channel; if (f.tag) S.tag.event = f.tag;
+  go('fnol');
+}
+function saveDraft() {
+  if (!S.verified) return;
+  if (!S.fnolN) S.fnolN = nextNo();
+  const id = 'AK-FNL-2026-' + S.fnolN; let e = S.fnols.find(x => x.id === id);
+  if (!e) { e = { id, n: S.fnolN, received: stamp(0) }; S.fnols.unshift(e); }
+  S.fnolId = id; Object.assign(e, { status: 'Draft', snap: snapshot(), claim: '' });
+  toast('Draft saved — ' + id + '. It stays in the FNOL queue until submitted.');
+}
+function submitClaim(n) {
+  const f = snapshot(), C = buildClaim(n, f);
+  S.claims.unshift(C); S.claim = C;
+  let e = S.fnols.find(x => x.id === S.fnolId);
+  if (!e) { e = { id: C.fnol, received: C.tl[0].w }; S.fnols.unshift(e); } else C.fnol = e.id;
+  Object.assign(e, { n, status: 'FNOL Accepted', claim: C.no, snap: f });
+  USED[S.rep.number] = C.fnol; S.fnolId = null; S.fnolN = null;
+}
+
+// ───────────────────────────── shell: sidebar, tabs, navigation
+const RAIL0 = document.querySelector('.rail').innerHTML;
+const ICONS = [...document.querySelectorAll('.rail .ic')].map(x => x.innerHTML);
+const LOGO = document.querySelector('.rail .logo').innerHTML;
+const NAV = [['Dashboard', 0], ['Data Master', 1], ['Underwriting & Pricing', 1], ['Reinsurance', 1], ['Facultative Reinsurance', 1], ['Claims Operation', 2], ['Policy Administration', 1], ['Reports', 0], ['Administration', 1]];
+const SUBNAV = [['Total Loss Configuration', ''], ['FNOL (First Notice of Loss)', 'fnolq'], ['Claims', 'claimq'], ['Recovery', '']];
+const TABL = { fnolq: 'FNOL', fnol: 'Create FNOL', claimq: 'Claims', claim: 'Claim' };
+const IC1 = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4"/></svg>';
+const IC2 = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>';
+Object.assign(S, { claims: [], fnols: [], tabs: ['fnolq', 'claimq'], mode: 'claimq', sbWide: true, sbClaims: true, cq: { b: 'all', s: '', type: '', flag: '', more: false }, fq: { b: 'all', s: '' }, fnolId: null, fnolN: null });
+function renderSidebar() {
+  const r = document.querySelector('.rail'), act = ['fnolq', 'fnol'].includes(S.mode) ? 'fnolq' : 'claimq';
+  r.classList.toggle('wide', S.sbWide);
+  if (!S.sbWide) { r.innerHTML = RAIL0; r.querySelectorAll('.ic').forEach((el, i) => { el.dataset.nav = i === 5 ? 'claimq' : 'x'; el.style.cursor = 'pointer'; if (i === 5) el.style.background = '#eef4fb'; }); return; }
+  r.innerHTML = `<div class="sb-brand"><div class="logo">${LOGO}</div><div><b>AlKoot</b><small>Insurance &amp; Reinsurance</small></div></div><div class="sb-h">Fleet</div>`
+    + NAV.map(([l, ex], i) => `<div class="sb-i" data-nav="${ex === 2 ? 'claimsgrp' : 'x'}">${ICONS[i]}<span>${l}</span>${ex ? `<span class="chev">${ex === 2 && S.sbClaims ? '⌄' : '›'}</span>` : ''}</div>`
+      + (ex === 2 && S.sbClaims ? SUBNAV.map(([sl, key]) => `<div class="sb-i sb-sub${key === act ? ' on' : ''}" data-nav="${key || 'x'}">${sl}</div>`).join('') : '')).join('')
+    + '<div class="sb-me"><span class="av">SD</span>Sentinel DEV User</div>';
+}
+function renderTabs() {
+  document.querySelector('.tabs').innerHTML = `<div class="tab" data-nav="x" style="cursor:pointer">${IC1}Risk and Segme...<span class="x">✕</span></div>`
+    + S.tabs.map(t => `<div class="tab${S.mode === t ? ' on' : ''}" data-tab="${t}" style="cursor:pointer">${t === 'fnol' || t === 'claim' ? IC2 : IC1}${TABL[t]}<span class="x" data-tabx="${t}">✕</span></div>`).join('');
+}
+function go(m) {
+  if (!S.tabs.includes(m)) S.tabs.push(m);
+  S.mode = m; renderTabs(); renderSidebar();
+  document.getElementById('steps').style.display = m === 'fnol' || m === 'claim' ? '' : 'none';
+  document.getElementById('steps').classList.toggle('cmp', m === 'claim'); document.getElementById('content').classList.toggle('cwm', m === 'claim');
+  if (m === 'fnol') { renderSteps(); render(); } else if (m === 'claim') renderClaim(); else if (m === 'claimq') renderClaimQ(); else renderFnolQ();
+  document.getElementById('content').scrollTop = 0;
+}
+function closeTab(t) { S.tabs = S.tabs.filter(x => x !== t); if (S.mode === t) go(S.tabs[S.tabs.length - 1] || 'claimq'); else renderTabs(); }
+function openClaimNo(no) { S.claim = S.claims.find(c => c.no === no); if (S.claim) go('claim'); }
+
+// ───────────────────────────── claim workspace v4 — compact layout (Figma Volaris)
+const CAR_SVG = '<svg class="car" viewBox="0 0 320 110" fill="#fff"><path d="M18 78c0-9 6-15 15-17l40-6 34-24c7-5 15-7 24-7h70c10 0 19 4 26 11l23 22 38 6c9 2 15 9 15 18v12c0 4-3 7-7 7h-18a26 26 0 0 0-51 0H105a26 26 0 0 0-51 0H25c-4 0-7-3-7-7z"/><circle cx="80" cy="92" r="18"/><circle cx="247" cy="92" r="18"/></svg>';
+const sumK = (C, f) => C.kids.reduce((a, k) => a + (f(k) || 0), 0);
+const recGot = C => C.kids.flatMap(k => k.recs).reduce((a, r) => a + (r.recvd || 0), 0);
+const polIdx = C => +String(C.f.pol.number).slice(-6) - 810;
+// facultative reinsurance (FAC) and FAC Outward co-insurance, by policy
+const FACP = {
+  22: { kind: 'fac', slip: 'FAC/RI/2026/0031', re: [['Swiss Re', 20], ['Munich Re', 10]] },
+  25: { kind: 'co', slip: 'FAC/OUT/2026/0012', lead: 60, fol: [['Qatar Insurance Company (QIC)', 10], ['Doha Insurance Group', 10], ['Al Khaleej Takaful', 10], ['Qatar General Insurance', 10]] },
+};
+const HVN = 100000;
+function stepPill(k, v) {
+  if (k.done.includes(v)) return ['Completed', 'g'];
+  if (k.closed || v !== curStep(k)) return ['Not started', 'n'];
+  const r = waitRole(k, S.claim); return !r || r === ROLE.CH ? ['Action required', 'a'] : ['With ' + r, 'b'];
+}
+function heroHtml(C) {
+  const f = C.f, st = parentStatus(C), tot = C.posted ? sumK(C, k => k.reserve) : C.kids.reduce((a, k) => a + bandOf(k.sev)[1], 0);
+  return `<div class="hero">${CAR_SVG}<div><div class="hn">${C.no} ${tagH(st)}</div><div class="hm">${esc(f.pol.name)} · ${esc(f.pol.make + ' ' + f.pol.model + ' ' + f.pol.year)} · ${esc(f.pol.plate)} · ${esc(f.pol.number)}</div><div class="hm">${C.fnol} · Police report ${esc(f.rep.number)} · Loss ${f.inc.date ? fmtD(f.inc.date) : '—'}</div></div>
+    <div class="hs"><div><span>Reserve</span><b>${Q(tot)}</b></div><div><span>Paid</span><b>${Q(sumK(C, k => k.paid))}</b></div><div><span>Recovered</span><b>${Q(recGot(C))}</b></div></div></div>`;
+}
+function kidChips(C) {
+  return `<div class="kchips">${C.kids.map(x => { const t = !C.posted ? (C.hv ? ['HoC approval', 'a'] : ['Reserve pending', 'a']) : x.closed ? [x.movedTo ? 'Reopened as -' + x.movedTo.slice(-2) : x.path === 'norep' ? (ownVeh(x) ? 'Not repaired' : 'Not paid') : 'Closed', x.path === 'norep' ? 'r' : 'g'] : [stT(curStep(x), x), 'b'];
+    return `<button class="kc${C.posted && C.sel === x.id ? ' on' : ''}" data-ctab="${x.id}"${C.posted ? '' : ' disabled title="Post the reserve first"'}><span class="kn">-${x.id.slice(-2)}</span><b>${esc(x.comp)}</b>${tagH(t)}</button>`; }).join('')}</div>`;
+}
+function midLinks(k) {
+  const b = [];
+  if (!k.closed) {
+    if ((k.kind === 'BI' || k.kind === 'PA') && !k.paid) b.push(['inj', 'Update injury severity']);
+    b.push(['res:' + k.id, 'Revise reserve']);
+    if (repairPath(k) && k.data.sent && !k.data.ecdSet) b.push(['realloc:' + k.id, 'Reallocate garage']);
+    if (!legalYes(k)) b.push(['legal:' + k.id, 'Legal case flag', 'r']);
+  } else if (!k.movedTo && k.path !== 'norep' && !k.fixed) b.push(['reopen:' + k.id, 'Reopen — Head of Claims']);
+  return b.length ? `<div class="lnks">${b.map(([m, l, c]) => `<button class="lk${c ? ' ' + c : ''}" data-cmod="${m}">${l}</button>`).join('')}</div>` : '';
+}
+function recMini(k) {
+  if (!k.recs.length && !k.dc) return '';
+  const rows = k.recs.concat(k.dc ? [dcRow(k)] : []), r = activeRec(k); let a = '';
+  if (k.recs.some(x => x.st === 'To send') && k.done.includes('rec')) a = RA('CH', 'Send demand and debit note', 'rec_sent');
+  else if (r && r.st !== 'To send') a = (r.type === '1A' ? RM('CH', 'Record TPI decline', 'decline:' + k.id) : '') + RM('CH', 'Write off balance', 'wo:' + k.id) + RA('CH', 'Record part payment', 'rec_part', { sec: 1 }) + RA('CH', 'Record full payment', 'rec_full');
+  return `<div class="card"><div class="rlbl">Recovery · ${rows.length}</div>${rows.map(x => `<div class="rrow"><div><b>${esc(x.tl || RTYPE[x.type])}</b><span>${esc(x.from || '—')}</span></div><div class="r"><b>${x.amt ? Q(x.amt - (x.recvd || 0)) : '—'}</b><span>${esc(x.st)}</span></div></div>`).join('')}${a ? `<div class="act2">${a}</div>` : ''}<button class="linkb" data-cmod="details:rec">All recoveries →</button></div>`;
+}
+function legalMini(k) {
+  if (!legalYes(k)) return ''; const L = k.legal;
+  return `<div class="card"><div class="rlbl">Legal case</div><div style="margin:6px 0 4px">${tagH([L.v === LEGAL[1] ? 'Policy breach' : 'Legal case exists', 'r'])}</div>${KV([L.type ? ['Breach', esc(L.type)] : null, L.caseNo ? ['Case', esc(L.caseNo)] : null, L.from ? ['Applied from', esc(L.from.slice(-2) === k.id.slice(-2) ? L.from : '-' + L.from.slice(-2))] : null, ['Verdict', L.verdict ? esc(L.verdict) : 'Awaiting Legal']])}${L.verdict ? '' : `<div class="act2">${RM('CH', 'Record verdict', 'verdict:' + k.id)}</div>`}</div>`;
+}
+function railHtml(k) {
+  const fl = flagsOf(k);
+  const last = k.tl.slice(-3).reverse();
+  return `<aside class="crail"><div class="card"><div class="rlbl">Child claim -${k.id.slice(-2)} · ${esc(k.party)}</div><div class="hi"><span class="rlbl" style="font-size:10.5px">Reserve · ${esc(bandOf(k.sev)[0])}</span><div class="big">${Q(k.reserve)}</div></div>${KV([['Paid', Q(k.paid)], ['Severity', esc(sevText(k))], ['Journey', esc(journey(k))]])}${fl.length ? `<div style="margin-top:10px">${fl.map(tagH).join(' ')}</div>` : ''}${midLinks(k)}</div>
+    ${legalMini(k)}${recMini(k)}
+    <div class="card"><div class="rlbl">Latest activity</div><ul class="tl mini">${last.map(e => `<li><span class="ok">✓</span><div><b>${esc(e.t)}</b><div class="help">${e.w}</div></div></li>`).join('')}</ul><button class="linkb" data-ktab="tl">Full timeline →</button></div></aside>`;
+}
+function legalCard(k) {
+  if (!legalYes(k)) return ''; const L = k.legal;
+  return `<div class="card"><div class="cap">Legal case</div>${KV([['Flag', L.v === LEGAL[1] ? 'Policy Breach' : 'Legal Case Exists'], L.type ? ['Breach', esc(L.type)] : null, L.caseNo ? ['Case number', esc(L.caseNo)] : null, L.evid ? ['Evidence', esc(L.evid)] : null, L.from ? ['Applied from', esc(L.from)] : null, L.reason ? ['Remarks', esc(L.reason)] : null, ['Referral', (L.from ? 'Same referral as ' + esc(L.from) : 'E-mailed to the Legal team') + ' · ' + esc(L.w)], ['Verdict', L.verdict ? esc(L.verdict) + (L.amt ? ' · ' + Q(L.amt) : '') : 'Awaiting the Legal team']])}</div>`;
+}
+function kidSummary(k) {
+  const fl = flagsOf(k);
+  return `<div class="card"><div class="cap">Child claim ${k.id}</div><div class="two">${KV([['Component', esc(k.comp)], ['Party', esc(k.party)], ['Journey', esc(journey(k))], ['Recoverable', esc(k.rec1c ? 'Yes — own insured' : k.rec)], k.from ? ['Reopened from', k.from] : null, k.movedTo ? ['Reopened as', k.movedTo] : null])}${KV([['Severity', esc(sevText(k))], ['Band', esc(bandOf(k.sev)[0])], ['Reserve', Q(k.reserve)], ['Paid', Q(k.paid)]])}</div>${fl.length ? `<div style="margin-top:10px">${fl.map(tagH).join(' ')}</div>` : ''}</div>`
+    + legalCard(k) + (k.recs.length || k.dc ? `<div class="card"><div class="cap">Recovery</div>${recTable(k.recs.concat(k.dc ? [dcRow(k)] : []))}</div>` : '')
+    + `<div class="card"><div class="cap">Reserve change log</div>${logTable(k.log, false)}</div>`;
+}
+function kidView(k, v) {
+  const C = S.claim, tab = C.ktab || 'step', dn = k.done.includes(v), S1 = STEP[v];
+  const tabs = `<div class="ktabs">${[['step', stT(v, k)], ['sum', 'Child claim summary'], ['tl', 'Timeline']].map(([t, l]) => `<button class="${tab === t ? 'on' : ''}" data-ktab="${t}">${esc(l)}</button>`).join('')}</div>`;
+  let main;
+  if (tab === 'sum') main = kidSummary(k);
+  else if (tab === 'tl') main = `<div class="card"><div class="cap">Timeline · ${k.id}</div>${tlList(k.tl)}</div>`;
+  else {
+    const showActs = !dn && v === curStep(k) && !k.closed;
+    main = `<div class="card"><div class="sch"><div><div class="st">${stT(v, k)}</div><div class="ss2">${dn ? esc(doneText(k, v)) : esc(journey(k))}</div></div>${tagH(stepPill(k, v))}</div>${S1.body(k, dn)}</div>` + (showActs ? `<div class="act2 abar"><span class="al">Next action</span>${S1.acts(k)}</div>` : '<div class="spacer"></div>');
+  }
+  return tabs + `<div class="cwg"><div class="mainc">${main}</div>${railHtml(k)}</div>`;
+}
+function fnolView(C) {
+  const f = C.f, od = f.parties.find(p => p.ptype === VD && odV(p)), inj = f.parties.filter(p => p.ptype === BI).length;
+  const sum = KV([['FNOL ID', C.fnol], ['Claim number', C.no], ['Policy ID', f.pol.number], ['Intimation channel', esc(f.channel)], ['Accident type', esc(f.acc.accType || '—')], ['Date of loss', f.inc.date ? fmtD(f.inc.date) : '—'], ['Current status', esc(parentStatus(C)[0])]]);
+  const snap = KV([['Location', esc([f.inc.street, f.inc.city].filter(Boolean).join(' / ') || '—')], ['Accident nature', esc(f.acc.nature || '—')], ['Insured fault', esc(od ? od.fault || '—' : '—')], ['Parties', String(f.parties.length)], ['Injuries', inj ? inj + ' reported' : 'None reported'], C.tag ? ['Catastrophe event', esc(C.tag)] : null]);
+  return `<div class="cwg"><div class="mainc"><div class="card"><div class="cap">FNOL summary</div><div class="two">${sum}${snap}</div></div><div class="card"><div class="cap">FNOL history</div>${tlList(C.tl)}</div></div><aside class="crail"><div class="card"><div class="rlbl">Incident</div><p style="margin:8px 0 0;font-size:12.5px;line-height:1.5">${esc(f.inc.desc || '—')}</p><button class="linkb" data-cmod="details">View claim details →</button></div></aside></div>`;
+}
+function reserveView(C) {
+  const f = C.f;
+  const rows = C.kids.map(k => `<tr><td><b>${esc(k.comp)}</b><div class="help">-${k.id.slice(-2)}</div></td><td>${esc(k.party)}</td>
+    <td>${C.posted ? esc(sevText(k)) : `<select data-csev="${k.id}" style="height:32px;font-size:12.5px">${SEV_OPTS[k.kind].map(o => `<option${o === k.sev ? ' selected' : ''}>${o}</option>`).join('')}</select>`}</td>
+    <td><span class="tag">${bandOf(k.sev)[0]}</span></td><td style="text-align:right;white-space:nowrap">${Q(C.posted ? k.reserve : bandOf(k.sev)[1])}</td>
+    <td style="text-align:right;white-space:nowrap">${C.posted ? `${k.closed ? '' : `<button class="link" style="font-size:12.5px" data-cmod="res:${k.id}">Revise</button> &nbsp; `}<button class="link" style="font-size:12.5px" data-ctab="${k.id}">Open →</button>` : ''}</td></tr>`).join('');
+  const tot = C.kids.reduce((a, k) => a + (C.posted ? k.reserve : bandOf(k.sev)[1]), 0);
+  let m = `<div class="card"><div class="cap">${C.posted ? 'Reserve posted · version ' + C.ver : 'Severity and reserve per child claim'}</div><table class="hist"><tr><th>Component</th><th>Party</th><th>Severity</th><th>Band</th><th style="text-align:right">Reserve</th><th></th></tr>${rows}<tr><td colspan="4"><b>Total reserve</b></td><td style="text-align:right;white-space:nowrap"><b>${Q(tot)}</b></td><td></td></tr></table>`;
+  m += C.posted ? '' : C.hv ? `<div class="banner a"><div><b>High-value damage band needs approval</b><p>The Claims Manager or the Head of Claims approves the 50,000 band before the reserve is posted.</p></div></div>` : '';
+  m += '</div>';
+  const fault = f.parties.map((p, i) => { const pct = p.ptype === VD ? { 'At fault': '100%', 'Not at fault': '0%', 'Shared fault': '50%' }[p.fault] || '—' : '—';
+    const nm = p.ptype === VD ? (odV(p) ? f.pol.name : tpName(p)) : p.ptype === BI ? p.name : p.ptype === PD ? p.ownerName : f.pol.name;
+    const role = p.ptype === VD ? (odV(p) ? 'Insured vehicle' : 'Third-party vehicle') : p.ptype === BI ? (p.role || 'Injured person') : p.ptype === PD ? 'Property owner' : p.ptype;
+    return `<tr><td>Party ${i + 1}</td><td>${esc(nm || '—')}</td><td>${esc(role)}</td><td style="text-align:right">${pct}</td></tr>`; }).join('');
+  m += `<div class="card"><div class="cap">Parties and fault</div><table class="hist"><tr><th>Party</th><th>Name</th><th>Role</th><th style="text-align:right">Fault</th></tr>${fault}</table></div>`;
+  const all = C.kids.flatMap(k => k.log.map(r => Object.assign({ id: '-' + k.id.slice(-2) + ' · ' + k.comp }, r))).sort((a, b) => a.q - b.q);
+  m += `<details class="card"><summary>Reserve change log · ${all.length}</summary>${logTable(all, true)}</details>`;
+  const act = C.posted ? '<div class="spacer"></div>' : `<div class="act2 abar"><span class="al">Next action</span>${C.hv ? RA('HoC', 'Approve and post reserve', 'post_hv') : RA('CH', 'Post reserve for all child claims', 'post')}</div>`;
+  const paid = sumK(C, k => k.paid), got = recGot(C), rr = C.kids.flatMap(k => k.recs).filter(r => r.dn), out = rr.filter(openRec).reduce((a, r) => a + r.amt - r.recvd, 0);
+  const rail = `<aside class="crail"><div class="card"><div class="rlbl">Total reserve</div><div class="big">${Q(tot)}</div><div class="rsub">${C.kids.length} child claim${C.kids.length > 1 ? 's' : ''}</div>${C.posted ? KV([['Paid', Q(paid)], ['Recovered', Q(got)], ['Recovery outstanding', Q(out)], ['Al Koot net payout', Q(paid - got)]]) : ''}${C.posted ? '<div class="lnks"><button class="lk" data-cmod="add">+ Add party</button><button class="lk" data-cmod="details:rec">Recovery</button><button class="lk" data-cmod="details:ri">Reinsurance</button></div>' : ''}</div></aside>`;
+  return `<div class="cwg"><div class="mainc">${m}${act}</div>${rail}</div>`;
+}
+function renderClaim() {
+  const C = S.claim; if (!C) return go('claimq');
+  const sc = document.getElementById('content'), top = sc.scrollTop, k = curKid();
+  if (!['fnol', 'res'].includes(C.view) && (!C.posted || !stepsOf(k).includes(C.view))) C.view = C.posted ? (curStep(k) || 'close') : 'res';
+  document.getElementById('steps').innerHTML = navHtml(C, k);
+  sc.classList.add('cwm');
+  let h = `<div class="ctop"><div class="crumb"><span class="link" data-nav="claimq">Claims</span> › <b>${C.no}</b></div><div class="chd"><button class="btn sm" data-cmod="details">View claim details</button>${C.posted ? '<button class="btn sm" data-cmod="add">+ Add party</button>' : ''}<button class="btn sm dng" data-toast="Exception close is not part of this prototype.">Exception close</button></div></div>`;
+  h += heroHtml(C) + kidChips(C);
+  h += C.view === 'fnol' ? fnolView(C) : C.view === 'res' ? reserveView(C) : kidView(k, C.view);
+  sc.innerHTML = `<div class="cw">${h}</div>`; sc.scrollTop = top;
+}
+
+// ───────────────────────────── claim details drawer — tabs
+const COVERS = ['Own Damage – Accidental Damage', 'Own Damage – Fire, Explosion & Lightning', 'Own Damage – Theft', 'Third Party Liability – Bodily Injury & Death', 'Third Party Liability – Property Damage', 'Unknown Damage (Unidentified Party)', 'GCC Geographical Extension'];
+const kv4 = rows => `<div class="kv4">${rows.filter(Boolean).map(([a, b]) => `<span>${esc(a)}</span><span>${b}</span>`).join('')}</div>`;
+const dsc = (h, body, r = '') => `<div class="dsc"><div class="h">${h}${r ? `<span class="r">${r}</span>` : ''}</div>${body}</div>`;
+function claimDocs(C) {
+  const f = C.f, d0 = f.inc.date ? fmtD(f.inc.date) : '—', out = [['Police report ' + f.rep.number, 'Claim', 'System — fetched at FNOL', d0]];
+  C.kids.forEach(k => { const d = k.data, id = '-' + k.id.slice(-2);
+    if (d.tlNo) out.push(['Transfer letter ' + d.tlNo, id, 'Claims Handler', '']);
+    if (d.est) out.push(['Garage estimate', id, d.garage || 'Garage', '']);
+    if (k.done.includes('survey') || k.done.includes('dcSurvey')) out.push(['Survey report', id, d.surveyor || 'Surveyor', '']);
+    if (d.lpoNo) out.push(['LPO ' + d.lpoNo, id, 'System', '']);
+    const lab = (k.kind === 'TPV' ? intakeDocs(k) : ['BI', 'PA', 'PD'].includes(k.kind) ? docRows(k) : []).reduce((m, r) => (m[r[0]] = r[1], m), {}); Object.entries(d.up || {}).forEach(([c, fn]) => out.push([(lab[c] || 'Document') + ' — ' + fn, id, 'Claims Handler', '']));
+    if (d.inv) out.push(['Garage invoice', id, d.garage || 'Garage', '']);
+    if (d.cn) out.push(['Credit note ' + d.cn, id, 'Claims Handler', '']);
+    if (k.legal && k.legal.evid) out.push([k.legal.evid + ' — legal evidence', id, 'Claims Handler', k.legal.w]);
+    k.recs.filter(r => r.dn).forEach(r => out.push(['Debit note ' + r.dn, id, 'Claims Handler', '']));
+    if (k.dc) out.push(['Recovery notification letter — ' + k.dc.from, id, 'TP insurer', '']); });
+  return out;
+}
+function riBlock(C) {
+  const fp = FACP[polIdx(C)], paid = sumK(C, k => k.paid), resv = sumK(C, k => k.closed ? 0 : Math.max(0, k.reserve - k.paid)), gross = Math.max(paid, sumK(C, k => k.reserve));
+  const co = fp && fp.kind === 'co' ? fp.lead / 100 : 1, facPct = fp && fp.kind === 'fac' ? fp.re.reduce((a, r) => a + r[1], 0) / 100 : 0;
+  const net = gross * co * (1 - facPct), xol = C.tag ? 0 : Math.max(0, Math.round(net - RET));
+  const open = C.kids.some(k => !k.closed);
+  let h = paid ? (xol || facPct || co < 1 ? `<div class="dinfo a"><div><b>Reinsurance recovery due</b>Paid ${Q(paid)} — shares below are invoiced to the reinsurers and co-insurers.</div></div>` : `<div class="dinfo g"><div><b>Within retention</b>Nothing to invoice to the reinsurers on this claim.</div></div>`)
+    : `<div class="dinfo"><div><b>Reinsurance recovery not due yet</b>The claim has not been paid, so there is nothing to invoice to the reinsurers.</div><span class="x2 help">Read only</span></div>`;
+  h += dsc('Details', kv4([['Claim', C.no], ['Claim status', tagH(open ? ['Outstanding', 'a'] : ['Closed', 'g'])], ['Loss date', C.f.inc.date ? fmtD(C.f.inc.date) : '—'], ['Policy inception', esc(C.f.pol.start)], ['Paid to date', paid ? Q(paid) : '—'], ['Outstanding reserve', Q(resv)], ['Treaties applicable', C.tag ? 'Catastrophe XoL 2026' : 'Motor XoL 2026'], ['FAC', fp ? esc(fp.slip) : 'None']]) + `<div class="sub">Covers</div><ul class="covers">${COVERS.slice(0, 5).map(c => `<li>${c}</li>`).join('')}</ul>`);
+  h += dsc('Treaty', C.tag ? kv4([['Treaty', 'Catastrophe XoL 2026'], ['Basis', 'Event aggregate'], ['Event', esc(C.tag.split(' · ')[0])], ['Recovery', 'At event level']])
+    : kv4([['Treaty', 'Motor XoL 2026'], ['Per-risk retention', Q(RET)], ['Al Koot net loss', Q(Math.round(net))], ['Recoverable', xol ? Q(xol) : 'Not reached']]));
+  if (fp && fp.kind === 'fac') h += dsc('Facultative reinsurance · ' + fp.slip, `<table class="hist"><tr><th>Reinsurer</th><th style="text-align:right">Ceded share</th><th style="text-align:right">Recoverable</th><th>Status</th></tr>${fp.re.map(([n, s]) => `<tr><td>${n}</td><td style="text-align:right">${s}%</td><td style="text-align:right">${paid ? Q(Math.round(paid * co * s / 100)) : '—'}</td><td>${paid ? tagH(['Debit note to raise', 'a']) : tagH(['Not due', 'n'])}</td></tr>`).join('')}</table>`, 'Al Koot retains ' + Math.round((1 - facPct) * 100) + '%');
+  else h += dsc('Facultative reinsurance', '<div class="help">No facultative placement on this policy.</div>');
+  if (fp && fp.kind === 'co') {
+    const big = gross >= HVN;
+    const note = big ? (C.facNotice ? `<div class="dinfo g"><div><b>Notice sent to co-insurers</b>${esc(C.facNotice)}</div></div>` : `<div class="dinfo a"><div><b>Notice to co-insurers due</b>Claims of ${Q(HVN)} or more need a notice to every follower before Al Koot settles.</div><button class="btn sm pri x2" data-fac="notice">Mark notice sent</button></div>`) : '';
+    h += dsc('FAC Outward — co-insurers · ' + fp.slip, note + `<table class="hist"><tr><th>Party</th><th>Role</th><th style="text-align:right">Share</th><th style="text-align:right">${paid ? 'Their share of paid' : 'Their share of reserve'}</th><th>Follower case</th></tr><tr><td>Al Koot Insurance</td><td>Leader — pays the claim</td><td style="text-align:right">${fp.lead}%</td><td style="text-align:right">${Q(Math.round((paid || gross) * fp.lead / 100))}</td><td>—</td></tr>${fp.fol.map(([n, s]) => `<tr><td>${n}</td><td>Follower</td><td style="text-align:right">${s}%</td><td style="text-align:right">${Q(Math.round((paid || gross) * s / 100))}</td><td>${paid ? tagH(['To send', 'a']) : tagH(['On settlement', 'n'])}</td></tr>`).join('')}</table>`, 'Total 100%');
+  } else h += dsc('FAC Outward — co-insurers', '<div class="help">Al Koot holds 100% of this policy — no co-insurers.</div>');
+  const led = C.kids.filter(k => k.data.riDn).map(k => [k.data.riDn, 'Motor XoL 2026', Q(Math.max(0, Math.max(k.paid, k.reserve) - RET)), 'Debit note raised']);
+  h += dsc('Ledger', led.length ? `<table class="hist"><tr><th>Entry</th><th>Treaty</th><th style="text-align:right">Amount</th><th>Status</th></tr>${led.map(r => `<tr>${r.map((x, i) => `<td${i === 2 ? ' style="text-align:right"' : ''}>${esc(x)}</td>`).join('')}</tr>`).join('')}</table>` : '<div class="help">No reinsurance entries yet.</div>');
+  return h;
+}
+function facFollowerRows(C) {
+  const fp = FACP[polIdx(C)], paid = sumK(C, k => k.paid); if (!fp || fp.kind !== 'co' || !paid) return [];
+  return fp.fol.map(([n, s], i) => ({ no: 'AK-REC-2026-' + C.no.slice(-5) + '-0' + (i + 2), kid: C.kids[0].id.slice(-2), tl: 'FAC Outward — follower share ' + s + '%', from: n, dn: '', amt: Math.round(paid * s / 100), recvd: 0, st: 'To send' }));
+}
+function recBlock(C) {
+  const all = claimRecRows(C).filter(r => !String(r.no).startsWith('AK-RI')), inb = all.filter(r => String(r.no).startsWith('AK-DC')), outb = all.filter(r => !String(r.no).startsWith('AK-DC')).concat(facFollowerRows(C));
+  const exp = outb.reduce((a, r) => a + (r.st === 'Closed – moved to TP' ? 0 : r.amt || 0), 0), got = outb.reduce((a, r) => a + (r.recvd || 0), 0), paid = sumK(C, k => k.paid);
+  let h = `<div class="tiles"><div><span>Recoverable</span><b>${Q(exp)}</b></div><div><span>Recovered</span><b class="g">${Q(got)}</b></div><div><span>Outstanding</span><b class="r">${Q(Math.max(0, exp - got))}</b></div><div><span>Al Koot net payout</span><b>${Q(paid - got)}</b></div></div>`;
+  h += dsc('Recover from others · ' + outb.length, outb.length ? recTable(outb, true) : '<div class="help">No outbound recovery on this claim.</div>');
+  h += dsc('Claims against Al Koot · ' + inb.length, inb.length ? recTable(inb, true) : '<div class="help">No direct claim or demand received from another insurer.</div>');
+  return h;
+}
+function renderCDrawer() {
+  const C = S.claim, f = C.f, p = f.pol, t = S.dtab || 'ov', docs = claimDocs(C), recN = claimRecRows(C).length + facFollowerRows(C).length;
+  const tabs = [['ov', 'Overview'], ['pt', 'Parties · ' + f.parties.length], ['doc', 'Documents (' + docs.length + ')'], ['tl', 'Timeline'], ['ri', 'Reinsurance'], ['rec', 'Recovery' + (recN ? ' · ' + recN : '')]];
+  let b = '';
+  if (t === 'ov') {
+    b = dsc('Policy details', kv4([['Policy number', esc(p.number)], ['Policy start date', esc(p.start)], ['Policy expiry date', esc(p.expiry)], ['Policy type', esc(p.type)], ['Deductibles', esc(p.excess)], ['Sum insured', esc(p.sumInsured)], ['Named driver', esc(p.name)], ['Cover', esc(p.cover)]]))
+      + dsc('Vehicle details', kv4([['Vehicle make', esc(p.make)], ['Vehicle model', esc(p.model)], ['Model year', esc(p.year)], ['Plate number', esc(p.plate)], ['Chassis number', esc(p.chassis)], ['Engine number', esc(p.engine)], ['Plate type', esc(p.plateType)], ['Usage type', esc(p.usage)]]))
+      + dsc('Insured details', kv4([['Insured name', esc(p.name)], ['Insured mobile', esc(p.mobile)], ['Insured QID', esc(p.qid)], ['Insured email', esc(p.email)], ['Insured address', esc(p.address)], ['Nationality', '—']]))
+      + dsc('Financing', kv4([['Financing type', esc(p.finance || '—')], ['Hypothecated', p.mortgagee ? 'Yes' : '—'], ['Mortgagee', esc(p.mortgagee || '—')], ['', '']]))
+      + dsc('Incident details', kv4([['Police report number', esc(f.rep.number)], ['Intimation channel', esc(f.channel)], ['Accident date', f.inc.date ? fmtD(f.inc.date) : '—'], ['Accident time', esc(f.inc.time || '—')], ['City', esc(f.inc.city || '—')], ['Location', esc(f.inc.street || '—')], ['Accident', esc(evText(C))], C.tag ? ['Catastrophe event', esc(C.tag)] : ['', '']]) + (f.inc.desc ? `<p class="help" style="margin:12px 0 0;line-height:1.5">${esc(f.inc.desc)}</p>` : ''));
+  } else if (t === 'pt') b = f.parties.map((x, i) => dsc('Party ' + (i + 1) + ' · ' + esc(x.ptype || ''), `<div style="font-size:13px">${esc(partyLine(x, C))}</div>`)).join('');
+  else if (t === 'doc') b = dsc('Documents · ' + docs.length, `<table class="hist"><tr><th>Document</th><th>Child claim</th><th>Added by</th><th></th></tr>${docs.map(([n, k, by]) => `<tr><td>📄 ${esc(n)}</td><td>${esc(k)}</td><td>${esc(by)}</td><td style="text-align:right"><button class="link" style="font-size:12.5px" data-toast="Opens the document.">View</button></td></tr>`).join('')}</table>`);
+  else if (t === 'tl') { const all = C.tl.map(e => Object.assign({ k: 'Claim' }, e)).concat(C.kids.flatMap(k => k.tl.map(e => Object.assign({ k: '-' + k.id.slice(-2) }, e)))).sort((a, b2) => a.q - b2.q);
+    b = dsc('Timeline · all child claims', `<ul class="tl">${all.reverse().map(e => `<li><span class="ok">✓</span><div><b>${esc(e.t)}</b><div class="help">${esc(e.k)} · ${esc(e.s || '')}${e.by ? ' · ' + esc(e.by) : ''}</div></div><span class="w">${e.w}</span></li>`).join('')}</ul>`); }
+  else if (t === 'ri') b = riBlock(C);
+  else b = recBlock(C);
+  document.getElementById('drawer').innerHTML = `<div class="ov" data-close="1"></div><div class="drawer dv2"><div class="dh"><h3>Claim details</h3><p>${C.no} · ${C.fnol}</p><button class="x" data-close="1">✕</button></div><div class="dtabs">${tabs.map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-dtab="${k}">${esc(l)}</button>`).join('')}</div><div class="db">${b}</div><div class="df"><button class="btn sm pri" data-close="1">Close</button></div></div>`;
+}
+
+// ───────────────────────────── queues
+const kidOf = (id, C = S.claim) => C.kids.find(k => k.id === id);
+const curKid = () => kidOf(S.claim.sel);
+function waitRole(k, C) {
+  const cur = curStep(k); if (!cur || k.closed) return '';
+  const sv = S.claim; S.claim = C; let h = ''; try { h = STEP[cur].acts(k); } finally { S.claim = sv; }
+  const m = [...h.matchAll(/<span class="role">([^<]+)<\/span><button class="btn sm pri"/g)].pop(); return m ? m[1] : '';
+}
+function kidStage(C, k) { if (!C.posted) return C.hv ? 'High-value band — HoC approval' : 'Reserve pending'; if (k.closed) return k.movedTo ? 'Reopened as -' + k.movedTo.slice(-2) : 'Closed'; const r = waitRole(k, C); return stT(curStep(k), k) + (r && r !== ROLE.CH ? ' · ' + r : ''); }
+function parentStatus(C) { if (!C.posted) return C.hv ? ['HoC approval', 'a'] : ['Reserve pending', 'a']; const open = C.kids.filter(k => !k.closed).length; return open ? [open + ' of ' + C.kids.length + ' open', 'b'] : ['Closed', 'g']; }
+function flagsOf(k) {
+  const d = k.data, f = [];
+  if (legalYes(k)) f.push(['Legal case', 'r']);
+  if (k.kind === 'OD' && k.recIns && ['B1', 'D'].includes(k.sc)) f.push(['Recovery claim (TPI)', 'b']);
+  if (d.cashOk) f.push(['Cash settlement', 'a']);
+  if (d.lpoCan) f.push(['LPO cancelled', 'r']);
+  if (k.reopened || k.from || k.movedTo) f.push(['Reopened', 'a']);
+  if (k.path === 'norep') f.push([ownVeh(k) ? 'Not repaired' : 'Not paid', 'r']);
+  return f;
+}
+const claimFlags = C => [...new Map(C.kids.flatMap(flagsOf).map(x => [x[0], x])).values()];
+const FLAGS = ['Legal case', 'Recovery claim (TPI)', 'Cash settlement', 'LPO cancelled', 'Reopened', 'Not repaired', 'Not paid'];
+const APPROVERS = [ROLE.CC, ROLE.HoC, ROLE.Committee, ROLE['Surveyor Manager']];
+function inBucket(C, b) {
+  if (b === 'pending') return !C.posted;
+  if (b === 'appr') return (!C.posted && C.hv) || (C.posted && C.kids.some(k => APPROVERS.includes(waitRole(k, C))));
+  if (b === 'prog') return C.posted && C.kids.some(k => !k.closed);
+  if (b === 'tl') return C.kids.some(k => k.path === 'tl' || k.path === 'police');
+  if (b === 'rec') return C.kids.some(k => k.recs.some(openRec) || (k.dc && !/^Closed/.test(k.dc.st)));
+  if (b === 'closed') return C.posted && C.kids.every(k => k.closed);
+  return true;
+}
+const lastW = C => [...C.tl, ...C.kids.flatMap(k => k.tl)].sort((a, b) => b.q - a.q)[0].w;
+const qMatch = (s, arr) => !s || arr.some(x => String(x || '').toLowerCase().includes(s.toLowerCase()));
+function qHead(title, key, q, extra = '') { return `<div class="crumb">Claims Operation &nbsp;›&nbsp; <b>${title}</b></div><div class="qhd"><h1>${title}</h1><div class="qs"><input type="text" data-q="${key}" value="${esc(q.s)}" placeholder="Search ${key === 'cq' ? 'claim, insured, plate or police report' : 'FNOL, insured, plate or police report'}"></div>${extra}</div>`; }
+const chipsRow = (key, q, B, cnt, right = '') => `<div class="qbar"><div class="chips">${B.map(([b, l]) => `<button class="chip${q.b === b ? ' on' : ''}" data-qb="${key}:${b}">${l} · ${cnt(b)}</button>`).join('')}</div>${right}</div>`;
+function renderClaimQ() {
+  const q = S.cq, B = [['all', 'All'], ['pending', 'Reserve pending'], ['appr', 'Awaiting approval'], ['prog', 'In progress'], ['tl', 'Total loss'], ['rec', 'Recovery'], ['closed', 'Closed']];
+  document.getElementById('content').innerHTML = qHead('Claims', 'cq', q)
+    + chipsRow('cq', q, B, b => S.claims.filter(c => inBucket(c, b)).length, `<button class="link" style="margin-left:auto;font-size:14px" data-qmore="1">${q.more ? 'Fewer filters' : 'More filters'}</button>`)
+    + (q.more ? `<div class="grid3" style="margin:4px 0 16px"><div class="fld"><label>Party type</label><select data-qt="1"><option value="">All party types</option>${OPT.types.map(t => `<option${t === q.type ? ' selected' : ''}>${t}</option>`).join('')}</select></div><div class="fld"><label>Flag</label><select data-qf="1"><option value="">All flags</option>${FLAGS.map(t => `<option${t === q.flag ? ' selected' : ''}>${t}</option>`).join('')}</select></div></div>` : '')
+    + '<div class="card" style="padding:6px 18px" id="qbody"></div>';
+  renderCQBody();
+}
+function renderCQBody() {
+  const q = S.cq, rows = S.claims.filter(c => inBucket(c, q.b) && (!q.type || c.f.parties.some(p => p.ptype === q.type)) && (!q.flag || claimFlags(c).some(x => x[0] === q.flag)) && qMatch(q.s, [c.no, c.fnol, c.f.pol.name, c.f.pol.plate, c.f.rep.number])).sort((a, b) => b.n.localeCompare(a.n));
+  document.getElementById('qbody').innerHTML = rows.length ? `<table class="hist qt"><tr><th>Claim</th><th>Insured · vehicle</th><th>Accident</th><th>Child claims · current step</th><th style="text-align:right">Reserve</th><th>Status</th><th>Updated</th></tr>${rows.map(c => `<tr class="r" data-oc="${c.no}">
+    <td><b class="qlk">${c.no}</b><div class="help">${c.fnol}</div></td>
+    <td>${esc(c.f.pol.name)}<div class="help">${esc(c.f.pol.make + ' ' + c.f.pol.model)} · ${c.f.pol.plate}</div></td>
+    <td>${esc(c.f.acc.accType || '—')}<div class="help">${esc(c.f.acc.nature || '')}${c.tag ? ' · ' + esc(c.tag.split(' · ')[0]) : ''}</div></td>
+    <td>${c.kids.map(k => `<div class="kq"><span class="tag ${!c.posted ? 'a' : k.closed ? 'g' : 'b'}">-${k.id.slice(-2)} ${KSHORT[k.kind]}</span><span class="help">${esc(kidStage(c, k))}</span></div>`).join('')}</td>
+    <td style="text-align:right">${Q(c.kids.reduce((a, k) => a + (c.posted ? k.reserve : bandOf(k.sev, c)[1]), 0))}</td>
+    <td>${tagH(parentStatus(c))}<div>${claimFlags(c).map(tagH).join(' ')}</div></td><td class="help">${lastW(c)}</td></tr>`).join('')}</table>` : '<div class="note" style="padding:20px 4px">No claims match.</div>';
+}
+function renderFnolQ() {
+  const q = S.fq, B = [['all', 'All'], ['Draft', 'Draft'], ['FNOL Accepted', 'Accepted']];
+  document.getElementById('content').innerHTML = qHead('FNOL', 'fq', q, '<button class="btn pri" data-newfnol="1">+ Create FNOL</button>')
+    + chipsRow('fq', q, B, b => S.fnols.filter(e => b === 'all' || e.status === b).length)
+    + '<div class="card" style="padding:6px 18px" id="qbody"></div>';
+  renderFQBody();
+}
+function renderFQBody() {
+  const q = S.fq, rows = S.fnols.filter(e => (q.b === 'all' || e.status === q.b) && qMatch(q.s, [e.id, e.snap.pol.name, e.snap.pol.plate, e.snap.rep.number])).sort((a, b) => b.n.localeCompare(a.n));
+  document.getElementById('qbody').innerHTML = rows.length ? `<table class="hist qt"><tr><th>FNOL</th><th>Police report</th><th>Insured · vehicle</th><th>Accident type</th><th>Channel</th><th>Received</th><th>Status</th><th>Claim</th></tr>${rows.map(e => { const C = e.claim && S.claims.find(c => c.no === e.claim), re = C && C.tl.some(x => x.t.startsWith('FNOL reopened'));
+    return `<tr class="r" data-of="${e.id}">
+    <td><b class="qlk">${e.id}</b></td><td>${esc(e.snap.rep.number || '—')}</td><td>${esc(e.snap.pol.name)}<div class="help">${esc(e.snap.pol.make + ' ' + e.snap.pol.model)} · ${e.snap.pol.plate}</div></td>
+    <td>${esc(e.snap.acc.accType || '—')}</td><td>${esc(e.snap.channel)}</td><td class="help">${e.received}</td>
+    <td>${tagH(e.status === 'Draft' ? ['Draft', 'a'] : re ? ['FNOL Reopened', 'b'] : ['FNOL Accepted', 'g'])}</td><td>${e.claim ? `<span class="qlk">${e.claim}</span>` : '—'}</td></tr>`; }).join('')}</table>` : '<div class="note" style="padding:20px 4px">No FNOLs match.</div>';
+}
+
+// ───────────────────────────── claim workspace
+function navHtml(C, k) {
+  const one = (key, i, t, ss, dn, lock) => { const on = C.view === key; return `<div class="step${on ? ' on' : dn ? ' done' : ''}${lock ? ' lock' : ''}" data-cstep="${key}"><div class="n">${dn && !on ? '✓' : i}</div><div><div class="t">${t}</div><span class="ss">${ss}</span></div></div>`; };
+  let h = one('fnol', 1, 'FNOL', C.tl.some(x => x.t.startsWith('FNOL reopened')) ? 'Reopened' : 'Completed', true, false) + one('res', 2, 'Claim &amp; Reserve', C.posted ? 'Reserve Posted' : C.hv ? 'Pending HoC Approval' : 'Parties &amp; Reserve', C.posted, false);
+  const kk = k || C.kids[0]; if (!kk) return h;
+  const cur = curStep(kk);
+  return h + stepsOf(kk).map((s, i) => { const dn = C.posted && kk.done.includes(s), now = C.posted && s === cur && !kk.closed; return one(s, i + 3, stT(s, kk), dn ? esc(doneText(kk, s)) : now ? 'In progress' : '', dn, !dn && !now); }).join('');
+}
+const tlList = arr => `<ul class="tl">${arr.slice().reverse().map(e => `<li><span class="ok">✓</span><div><b>${esc(e.t)}</b><div class="help">${esc(e.s || '')}${e.by ? ' · ' + esc(e.by) : ''}</div></div><span class="w">${e.w}</span></li>`).join('')}</ul>`;
+function logTable(rows, withComp) {
+  if (!rows.length) return '<div class="note">No reserve changes yet.</div>';
+  return `<table class="hist"><tr><th>When</th>${withComp ? '<th>Child claim</th>' : ''}<th>Change</th><th style="text-align:right">Old</th><th style="text-align:right">New</th><th>By</th></tr>${rows.map(r => `<tr><td style="white-space:nowrap">${r.w}</td>${withComp ? `<td>${esc(r.id)}</td>` : ''}<td>${esc(r.what)}</td><td style="text-align:right;white-space:nowrap">${Q(r.old)}</td><td style="text-align:right;white-space:nowrap">${Q(r.nw)}</td><td>${esc(r.by)}</td></tr>`).join('')}</table>`;
+}
+function claimRecRows(C) {
+  const rows = [];
+  C.kids.forEach(k => { const kid = k.id.slice(-2);
+    k.recs.forEach(r => rows.push(Object.assign({ kid }, r)));
+    if (k.dc) rows.push(Object.assign({ kid }, dcRow(k)));
+    if (k.data.riDn) rows.push({ kid, no: k.data.riDn, tl: 'Reinsurance — Motor XoL 2026', from: 'Treaty panel', dn: k.data.riDn, amt: Math.max(0, Math.max(k.paid, k.reserve) - RET), recvd: 0, st: 'Debit note raised' }); });
+  return rows;
+}
+function recSummary(C) {
+  const rows = claimRecRows(C), paid = C.kids.reduce((a, k) => a + k.paid, 0); if (!rows.length && !paid) return '';
+  const rr = C.kids.flatMap(k => k.recs).filter(r => r.dn), exp = rr.reduce((a, r) => a + (r.st === 'Closed – moved to TP' ? 0 : r.amt), 0), got = rr.reduce((a, r) => a + r.recvd, 0), out = rr.filter(openRec).reduce((a, r) => a + r.amt - r.recvd, 0);
+  const chips = [...new Set(C.kids.flatMap(k => k.recs.map(r => RTYPE[r.type]).concat(k.dc ? ['Direct claim'] : [], k.data.riDn || (k.kind === 'CAT' && k.done.includes('ri')) ? ['Reinsurance'] : [])))];
+  const kd = C.kids.find(k => k.kind === 'OD' && k.sc === 'D'), kt = C.kids.find(k => k.kind === 'TPV' && k.dc && k.dc.cn), r1 = kd && kd.recs.find(r => r.type === '1A' && r.dn);
+  const lines2 = [r1 && kt ? ['Netted with ' + r1.from, 'DN ' + Q(r1.amt) + ' − CN ' + Q(kt.dc.amt) + ' = ' + Q(r1.amt - kt.dc.amt)] : null,
+    C.kids.some(k => k.data.riDn) ? null : C.tag ? ['Reinsurance', 'Catastrophe event aggregate — ' + esc(C.tag.split(' · ')[0])] : ['Reinsurance', 'Motor XoL 2026 — not reached (retention ' + Q(RET) + ')']];
+  return `<div class="card"><div class="cap">Recovery summary</div>${KV([['Total claim paid', Q(paid)], ['Recoveries expected', Q(exp)], ['Received', Q(got)], ['Outstanding', Q(out)], ['Al Koot net payout', Q(paid - got)]])}${chips.length ? `<div style="margin:10px 0 4px">${chips.map(c => tagH([c, 'b'])).join(' ')}</div>` : ''}${KV(lines2)}${rows.length ? `<div style="margin-top:14px">${recTable(rows, true)}</div>` : ''}</div>`;
+}
+// ───────────────────────────── dialogs
+function partyLine(p, C) {
+  const f = C.f;
+  switch (p.ptype) {
+    case VD: return odV(p) ? `Own vehicle · ${f.pol.plate} ${f.pol.make} ${f.pol.model} · ${p.fault || ''}` : `Third-party vehicle · ${[p.plate, p.make, p.model].filter(Boolean).join(' ')} · ${p.insurer || 'uninsured'} · ${p.fault || ''}`;
+    case BI: return [p.name, p.role, p.sev, p.hospital].filter(Boolean).join(' · ');
+    case PD: return [p.ownerName, p.propType, p.pdSev, p.location].filter(Boolean).join(' · ');
+    case CAT: return `Own vehicle · ${f.pol.plate} · ${evText(C)}` + (p.totalLoss ? ' · total loss suspected: ' + p.totalLoss : '');
+    case CRM: return `Own vehicle · ${f.pol.plate} · ${evText(C)}` + (p.offId === 'Yes' ? ' · offender ' + (p.offName || '') : '');
+  }
+  return '';
+}
+function openCModal(m) {
+  const C = S.claim;
+  if (m === 'details' || m.startsWith('details:')) { S.dtab = m.split(':')[1] || 'ov'; renderCDrawer(); return; }
+  if (m === 'inj') { const k = curKid(); S.cm = { type: 'inj', id: k.id, sev: k.injSev, dod: '', cert: '' }; }
+  else if (m === 'cert') S.cm.cert = 'death_certificate.pdf';
+  else { const [type, id] = m.split(':'), k = id ? kidOf(id) : null; S.cm = Object.assign({ type, id: id || '' }, MOD[type].init(k)); }
+  renderCModal();
+}
+function mField([key, label, type, opts, help]) {
+  const v = S.cm[key] ?? '', full = type === 'area' ? ' full' : '';
+  const input = type === 'sel' ? `<select data-mf="${key}">${opts.map(o => `<option${o === v ? ' selected' : ''}>${esc(o)}</option>`).join('')}</select>`
+    : type === 'area' ? `<textarea data-mf="${key}">${esc(v)}</textarea>`
+    : type === 'file' ? `<div style="display:flex;gap:10px;align-items:center"><button class="btn sm" data-mfile="${key}">⇪ Upload</button>${v ? `<span class="file">📄 ${esc(v)}</span>` : ''}</div>`
+    : `<input type="${type === 'num' ? 'number' : type === 'date' ? 'date' : 'text'}" data-mf="${key}" value="${esc(v)}">`;
+  return `<div class="fld${full}"><label>${esc(label)}</label>${input}${help ? `<div class="help">${esc(help)}</div>` : ''}</div>`;
+}
+function renderCModal() {
+  const m = S.cm, k = m.id ? kidOf(m.id) : null, el = document.getElementById('modal');
+  let body;
+  if (m.type === 'inj') {
+    const death = m.sev === 'Death';
+    body = `<h2>Update injury severity — ${esc(k.party)}</h2><div class="m">${k.id} · current ${esc(k.injSev)} · reserve ${Q(k.reserve)}</div><div class="grid2">
+      <div class="fld"><label>Injury severity <i>*</i></label><select data-mf="sev">${OPT.sev.map(o => `<option${o === m.sev ? ' selected' : ''}>${o}</option>`).join('')}</select>${death ? `<div class="help">Reserve moves to the Death band · ${Q(BAND.Death[1])}</div>` : ''}</div>
+      ${death ? `<div class="fld"><label>Date of death <i>*</i></label><input type="date" data-mf="dod" value="${esc(m.dod)}"></div>
+      <div class="fld full"><label>Death certificate <i>*</i></label><div style="display:flex;gap:10px;align-items:center"><button class="btn sm" data-cmod="cert">⇪ Upload</button>${m.cert ? `<span class="file">📄 ${esc(m.cert)}</span>` : ''}</div></div>` : ''}</div>`;
+  } else {
+    const sp = MOD[m.type];
+    body = `<h2>${esc(sp.t(k))}</h2>${k ? `<div class="m">${k.id} · ${esc(k.comp)} · reserve ${Q(k.reserve)}</div>` : `<div class="m">${S.claim.no} · ${S.claim.fnol}</div>`}<div class="grid2">${sp.f(m, k).filter(Boolean).map(mField).join('')}</div>`;
+  }
+  el.innerHTML = `<div class="mov"><div class="modal" style="width:640px">${body}<div class="actions" style="margin-top:20px"><button class="btn" data-mclose="1">Cancel</button><button class="btn pri" data-msave="1">Save</button></div></div></div>`;
+}
+function saveCModal() {
+  const m = S.cm, k = m.id ? kidOf(m.id) : null, C = S.claim, view0 = C.view;
+  if (m.type === 'inj') {
+    if (m.sev === 'Death') { if (!m.dod || !m.cert) return toast('Enter the date of death and upload the death certificate.'); deathConvert(k, m.dod, m.cert); }
+    else if (m.sev !== k.injSev) { k.injSev = m.sev; if (!k.done.includes('assess')) k.data.settle = undefined; T(k, 'Injury severity updated', m.sev); }
+  } else { const err = MOD[m.type].save(m, k); if (typeof err === 'string') return toast(err); }
+  document.getElementById('modal').innerHTML = '';
+  if (!(view0 === 'res' && m.type === 'res')) { const kk = curKid(); C.view = kk.closed ? (stepsOf(kk).includes(C.view) ? C.view : 'close') : curStep(kk) || 'close'; }
+  renderClaim(); document.getElementById('content').scrollTop = 0; toast('Saved.');
+}
+
+// ───────────────────────────── events
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-tabx],[data-tab],[data-nav],[data-qb],[data-qmore],[data-oc],[data-of],[data-newfnol],[data-dupopen],[data-cact],[data-ctab],[data-cstep],[data-openclaim],[data-cmod],[data-msave],[data-mfile],[data-ktab],[data-dtab],[data-fac]');
+  if (!t || t.disabled) return;
+  const d = t.dataset;
+  if (d.tabx) { e.stopPropagation(); closeTab(d.tabx); return; }
+  if (d.tab) { go(d.tab); return; }
+  if (d.nav) {
+    if (d.nav === 'sb') { S.sbWide = !S.sbWide; renderSidebar(); }
+    else if (d.nav === 'claimsgrp') { S.sbClaims = !S.sbClaims; renderSidebar(); }
+    else if (d.nav === 'x') toast('Not part of this prototype.');
+    else go(d.nav);
+    return;
+  }
+  if (d.qb) { const [key, b] = d.qb.split(':'); S[key].b = b; key === 'cq' ? renderClaimQ() : renderFnolQ(); return; }
+  if (d.qmore) { S.cq.more = !S.cq.more; if (!S.cq.more) { S.cq.type = ''; S.cq.flag = ''; } renderClaimQ(); return; }
+  if (d.oc) { openClaimNo(d.oc); return; }
+  if (d.of) { const fe = S.fnols.find(x => x.id === d.of); if (fe.status === 'Draft') loadDraft(fe); else openClaimNo(fe.claim); return; }
+  if (d.newfnol) { newFnol(); return; }
+  if (d.dupopen) { const C = S.claims.find(c => c.fnol === d.dupopen); if (!C) { toast('Opens ' + d.dupopen + ' with a reopen entry in its history.'); return; } openClaimNo(C.no); if (C.posted) { openCModal('add'); S.cm.src = 'Police report reused on another channel'; renderCModal(); } return; }
+  if (d.openclaim != null) { document.getElementById('modal').innerHTML = ''; openClaimNo(S.claim.no); return; }
+  if (S.mode !== 'claim') return;
+  const C = S.claim;
+  if (d.dtab) { S.dtab = d.dtab; renderCDrawer(); return; }
+  if (d.fac) { C.facNotice = 'Sent to 4 followers · ' + stamp(0); T(C.kids[0], 'Notice sent to co-insurers', 'FAC Outward — claim of ' + Q(HVN) + ' or more'); renderCDrawer(); renderClaim(); return; }
+  if (d.ktab) { C.ktab = d.ktab; renderClaim(); document.getElementById('content').scrollTop = 0; return; }
+  if (d.ctab) { if (!C.posted) return; C.sel = d.ctab; C.ktab = 'step'; const k = curKid(); C.view = curStep(k) && !k.closed ? curStep(k) : 'close'; renderClaim(); document.getElementById('content').scrollTop = 0; return; }
+  if (d.cstep) { C.ktab = 'step'; const s = d.cstep, k = curKid(); if (s === 'fnol' || s === 'res') C.view = s; else if (C.posted && (k.done.includes(s) || s === curStep(k))) C.view = s; else return; renderClaim(); document.getElementById('content').scrollTop = 0; return; }
+  if (d.cmod) { openCModal(d.cmod); return; }
+  if (d.msave) { saveCModal(); return; }
+  if (d.mfile) { S.cm[d.mfile] = d.mfile === 'evid' ? 'evidence.pdf' : d.mfile + '.pdf'; renderCModal(); return; }
+  if (d.cact) {
+    const [a, arg] = d.cact.split(':');
+    if (a === 'post' || a === 'post_hv') { doPost(a === 'post_hv'); renderClaim(); document.getElementById('content').scrollTop = 0; return; }
+    const k = curKid(), before = curStep(k);
+    ACT[a](k, arg);
+    const after = curStep(k);
+    if (C.view === before && after !== before) { C.view = after || before; renderClaim(); document.getElementById('content').scrollTop = 0; } else renderClaim();
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target, d = t.dataset;
+  if (d.qt) { S.cq.type = t.value; renderCQBody(); return; }
+  if (d.qf) { S.cq.flag = t.value; renderCQBody(); return; }
+  if (S.mode !== 'claim') return;
+  if (d.csev) { kidOf(d.csev).sev = t.value; renderClaim(); return; }
+  if (d.mf) { S.cm[d.mf] = t.value; const sp = MOD[S.cm.type]; if (sp && sp.chg) sp.chg(S.cm, d.mf); if (t.tagName === 'SELECT') renderCModal(); return; }
+  if (d.cf) { curKid().data[d.cf] = t.value; if (d.crr || t.type === 'radio') renderClaim(); }
+});
+document.addEventListener('input', e => {
+  const t = e.target, d = t.dataset;
+  if (d.q) { S[d.q].s = t.value; d.q === 'cq' ? renderCQBody() : renderFQBody(); return; }
+  if (S.mode !== 'claim') return;
+  if (d.mf) S.cm[d.mf] = t.value;
+  else if (d.cf && t.type !== 'radio') curKid().data[d.cf] = t.value;
+});
+
+// ───────────────────────────── start
+(() => { const tg = document.querySelector('.top > svg'); tg.dataset.nav = 'sb'; tg.style.cursor = 'pointer'; })();
+genSamples();
+go('claimq');
 </script>
 </body>
 </html>
