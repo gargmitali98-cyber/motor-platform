@@ -1312,6 +1312,10 @@ const POLS = [JSON.parse(JSON.stringify(POLICY)),
   mkPol(30, 'Noura Al Mannai', 'Lexus', 'RX 350', '2024', '730918', 215000, '2026-01-15'),
   mkPol(31, 'Yousef Al Khulaifi', 'GMC', 'Yukon', '2022', '614470', 160000, '2026-04-02'),
   mkPol(32, 'Aisha Al Sada', 'Honda', 'Accord', '2021', '288316', 64000, '2026-06-21'),
+  mkPol(33, 'Khalifa Al Marri', 'Toyota', 'Land Cruiser', '2023', '845120', 240000, '2026-02-11'),
+  mkPol(34, 'Reem Al Suwaidi', 'Mercedes', 'C 200', '2022', '390274', 120000, '2026-03-30'),
+  mkPol(35, 'Hassan Al Jaber', 'Nissan', 'Sunny', '2021', '207761', 38000, '2026-05-14'),
+  mkPol(36, 'Maryam Al Kubaisi', 'Kia', 'Sorento', '2023', '512908', 98000, '2026-01-27'),
 ];
 function selectPolicy(v) {
   const s = String(v || '').trim().toLowerCase();
@@ -1978,6 +1982,14 @@ const SMP = [
     desc: 'Vehicle 614470 left the road and hit a lamp post. The blood test in the police report arrived after the repair had started.', parties: [ODP('At fault', 'No', { damages: 'Front bumper, bonnet, radiator' })], ops: { 0: [['to', 'delivery'], ['mod', 'legal', { btype: 'Driving under the influence', evid: 'police_blood_test.pdf', reason: 'Police report — driver under the influence; repair already under way' }], ['to', 'rec']] } },
   { n: 233, pol: 32, ch: 'E-mail', rep: '2026/44993', d: '2026-12-26', t: '17:05', city: 'Doha', street: 'C Ring Road', st: 'Doha Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Main road', '288316', ''],
     desc: 'Vehicle 288316 scraped a barrier. Cash was offered; the insured later chose a repair.', parties: [ODP('At fault', 'No', { damages: 'Left doors and rear wing' })], ops: { 0: [['to', 'survey'], ['set', 'decision', 'Cash settlement'], ['n', 1], ['act', 'cash_next'], ['act', 'cash_next'], ['act', 'cash_next'], ['act', 'cash_next'], ['act', 'cash_rep']] } },
+  { n: 234, pol: 33, ch: 'Phone call', rep: '2026/44622', d: '2026-12-02', t: '10:20', city: 'Doha', street: 'Corniche Street', st: 'Doha Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Main road', '845120', ''],
+    desc: 'Vehicle 845120 hit a roundabout kerb. Repaired and closed; two days later the engine overheated.', parties: [ODP('At fault', 'No', { damages: 'Front bumper, radiator, cooling fan' })], ops: { 0: [['to', 'close'], ['act', 'close'], ['mod', 'ropReq', { code: 'R1 · Repair comeback / rework', sub: 'Vehicle broke down after delivery', narr: 'Engine overheated two days after delivery; the radiator and fan replaced in the repair are suspected', evid: 'evid.pdf', exp: '3500', gar: 'Same garage' }]] } },
+  { n: 235, pol: 34, ch: 'Phone call', rep: '2026/44630', d: '2026-12-03', t: '10:20', city: 'Doha', street: 'Salwa Road', st: 'Doha Police Station', acc: ['Vehicle collision', 'Rear-end', 'Clear', 'Main road', '661820', 'Not keeping a safe distance'],
+    desc: 'Vehicle 390274 was hit from behind by vehicle 661820. Repaired, recovered from the TPI and closed; an amended police report later showed the insured driver was under the influence.', parties: [ODP('Not at fault', 'Yes', { damages: 'Rear bumper and boot' }), TPP('At fault', 'Nasser Al Hajri', '661820', 'Hyundai', 'Elantra', 'Qatar General Insurance')], ops: { 0: [['to', 'rec'], ['act', 'rec_sent'], ['act', 'rec_full'], ['to', 'close'], ['act', 'close'], ['mod', 'ropReq', { code: 'R6 · Policy breach or fault change', sub: 'Policy breach found after closure', narr: 'Amended police report — blood test shows the insured driver was under the influence', evid: 'evid.pdf', exp: '0' }]] } },
+  { n: 236, pol: 35, ch: 'Phone call', rep: '2026/44641', d: '2026-12-04', t: '10:20', city: 'Al Rayyan', street: 'Al Gharrafa Street', st: 'Al Rayyan Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Parking area', '207761', ''],
+    desc: 'Vehicle 207761 scraped a pillar. Repaired and closed; the door started leaking water after a week.', parties: [ODP('At fault', 'No', { damages: 'Right doors and sill' })], ops: { 0: [['to', 'close'], ['act', 'close'], ['mod', 'ropReq', { code: 'R1 · Repair comeback / rework', sub: 'Noise or leak after the repair', narr: 'Water leak through the repaired right rear door', evid: 'evid.pdf', exp: '2200', gar: 'Another garage' }], ['act', 'rop_ok']] } },
+  { n: 237, pol: 36, ch: 'Phone call', rep: '2026/44655', d: '2026-12-05', t: '10:20', city: 'Doha', street: 'Al Sadd Street', st: 'Doha Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Main road', '512908', ''],
+    desc: 'Vehicle 512908 hit a barrier. Closed after payment; the excess was deducted twice from the garage payment.', parties: [ODP('At fault', 'No', { damages: 'Front bumper and grille' })], ops: { 0: [['to', 'close'], ['act', 'close'], ['mod', 'ropReq', { code: 'R4 · Payment correction', sub: 'Underpaid', narr: 'Excess deducted twice in the credit note', evid: 'evid.pdf', exp: '500' }], ['act', 'rop_ok']] } },
 ];
 const DRAFTS = [
   { n: 217, pol: 16, ch: 'E-mail', rep: '', inc: { date: '2026-12-27', city: 'Doha' }, acc: {}, parties: [{}, {}] },
@@ -3559,6 +3571,280 @@ function rxSeed() {
 
 // drawer tab label counts every recovery case on the claim
 (() => { const p = renderCDrawer; renderCDrawer = function () { p.apply(this, arguments); const C = S.claim, n = ['out', 'dc', 'fo', 'ri'].reduce((a, t) => a + rxRows(t, C).length, 0), b = document.querySelector('#drawer [data-dtab="rec"]'); if (b) b.textContent = 'Recovery' + (n ? ' · ' + n : ''); }; })();
+
+// ───────────────────────────── steps10 — Claims reopen (US-ROP-01): CH request → Claims Manager / Head of Claims approval → journey by reason
+ROLE.CM = 'Claims Manager';
+const CM_LIM = 50000; // prototype Claims Manager authority on the original settlement (to be confirmed by Al Koot)
+// code, label, sub-reasons, evidence required, permitted reopen age in days (0 = no limit), exposure label
+const ROPR = [
+  ['R1', 'Repair comeback / rework', ['Vehicle broke down after delivery', 'Repair failed — same part', 'Noise or leak after the repair'], 1, 90, 'Rework estimate'],
+  ['R2', 'Supplementary cost after closure', ['Hidden damage found', 'Part on back order fitted after closure'], 1, 180, 'Extra cost'],
+  ['R3', 'Disputed settlement', ['Customer contests the amount', 'Third party contests the amount', 'Garage contests the amount'], 1, 180, 'Amount in dispute'],
+  ['R4', 'Payment correction', ['Payment failed or returned', 'Wrong IBAN or payee', 'Underpaid', 'Overpaid or paid twice'], 1, 0, 'Amount to correct'],
+  ['R5', 'Court order or legal case', ['Legal case filed after closure', 'Court order', 'Regulatory direction'], 1, 0, 'Amount claimed + costs'],
+  ['R6', 'Policy breach or fault change', ['Policy breach found after closure', 'Amended police report', 'Court changed the fault split'], 1, 0, 'Revised exposure'],
+  ['R7', 'Injury worsened or further treatment', ['Severity increased', 'Death after closure', 'Further medical bills'], 1, 730, 'Additional amount'],
+  ['R8', 'Vehicle found after total loss / salvage', ['Stolen vehicle found', 'Salvage sale fell through', 'Salvage value changed'], 1, 0, 'Expected salvage value'],
+  ['R9', 'Fraud identified', ['FWA referral', 'Investigation after closure'], 1, 0, 'Amount at risk'],
+  ['R10', 'Closed in error', ['Closed with open items', 'Wrongly included in a bulk closure'], 0, 30, 'Outstanding reserve'],
+];
+const ropR = c => ROPR.find(r => r[0] === c);
+const ropL = c => { const r = ropR(c); return r ? r[0] + ' · ' + r[1] : ''; };
+const ROPS = ['ropRev', 'ropLeg', 'ropBr', 'ropSlv', 'ropFr', 'ropPay'];
+Object.assign(RTYPE, { '1P': 'Recovery from the payee (overpayment)', '1G': 'Recovery from the garage (workmanship)', '1S': 'Salvage — debit note on the buyer' });
+CLOSEWHY.push('Reopen work completed', 'Dispute reviewed — no change', 'Not related to the original loss', 'Warranty rework — garage cost');
+setTimeout(() => { if (typeof FLAGS !== 'undefined' && !FLAGS.includes('Reopen requested')) FLAGS.push('Reopen requested'); });
+const closedW = k => { const e = tlE(k, 'Child claim closed') || tlE(k, 'Child claim closed — not repaired'); return e ? e.w : ''; };
+const closedDays = k => { const w = closedW(k); const t = w ? Date.parse(w.replace(',', '')) : NaN; return isNaN(t) ? 0 : Math.max(0, Math.floor((CLK - t) / 864e5)); };
+function ropReasons(k) {
+  const rp = stepsOf(k).includes('repair') || k.path === 'rework', paid = k.paid > 0, own = ownVeh(k) || k.kind === 'CAT' || k.kind === 'CRM';
+  return ROPR.filter(([c]) => ({ R1: rp && !k.rw, R2: rp, R3: paid, R4: paid, R5: true, R6: own && k.kind !== 'PA', R7: ['BI', 'PA'].includes(k.kind), R8: k.path === 'tl', R9: true, R10: true })[c]);
+}
+const ropApprover = (k, c) => ['R6', 'R9'].includes(c) || (ropR(c)[4] && closedDays(k) > ropR(c)[4]) || k.paid > CM_LIM ? 'HoC' : 'CM';
+
+// ── request dialog
+MOD.ropReq = {
+  t: k => 'Request a reopen — ' + k.id,
+  init: k => ({ code: '', sub: '', narr: '', evid: '', exp: '', gar: k.data.garage ? 'Same garage — ' + k.data.garage : 'Another garage' }),
+  f: (m, k) => { const c = (m.code || '').split(' · ')[0], R = ropR(c);
+    return [['code', 'Reason', 'sel', [''].concat(ropReasons(k).map(r => ropL(r[0]))), 'Paid ' + Q(k.paid) + ' · closed ' + (closedW(k) || '—') + ' (' + closedDays(k) + ' days ago)'],
+      R ? ['sub', 'Sub-reason', 'sel', [''].concat(R[2])] : null,
+      R ? ['exp', R[5] + ' — QAR (revised exposure)', 'num', null, c === 'R10' ? 'Default: the reserve outstanding before closure' : 'The fresh reserve is raised on this amount'] : null,
+      c === 'R1' && k.data.garage ? ['gar', 'Garage for the rework', 'sel', ['Same garage — ' + k.data.garage, 'Another garage']] : null,
+      R && R[3] ? ['evid', 'Evidence', 'file'] : null,
+      ['narr', 'Narrative', 'area'],
+      R ? ['apr', 'Approval', 'ro', null] : null].filter(Boolean).map(f => f[2] === 'ro' ? ['apr', 'Goes to', 'txt', null, ROLE[ropApprover(k, c)] + (ropApprover(k, c) === 'HoC' ? (['R6', 'R9'].includes(c) ? ' — always for this reason' : closedDays(k) > (R[4] || 1e9) ? ' — outside the ' + R[4] + '-day reopen window' : ' — settlement above the Claims Manager limit') : '')] : f); },
+  chg: (m, f) => { if (f === 'code') { m.sub = ''; const c = m.code.split(' · ')[0]; if (c === 'R10') { const k = kidOf(m.id); m.exp = String(Math.max(0, (k.log.find(x => /^Child claim closed/.test(x.what)) || {}).old - k.paid || 0)); } } },
+  save: (m, k) => { const c = (m.code || '').split(' · ')[0], R = ropR(c);
+    if (!R) return 'Choose the reason.'; if (!m.sub) return 'Choose the sub-reason.'; if (!m.narr.trim()) return 'Enter the narrative.'; if (R[3] && !m.evid) return 'Evidence is required for this reason.';
+    if (m.exp === '' || !(Number(m.exp) >= 0)) return 'Enter the revised exposure.';
+    const app = ropApprover(k, c);
+    k.rop = { code: c, sub: m.sub, narr: m.narr.trim(), evid: m.evid, exp: Number(m.exp), gar: m.gar, app, st: 'Requested', w: stamp(0), n: (k.rops || []).length + 1 };
+    (k.rops = k.rops || []).push(k.rop);
+    T(k, 'Reopen requested — ' + ropL(c), m.sub + ' · ' + m.narr.trim() + ' · revised exposure ' + Q(Number(m.exp)) + ' · to the ' + ROLE[app], 'CH'); } };
+MOD.ropRej = { t: k => 'Reject the reopen — ' + k.id, init: () => ({ rem: '' }), f: () => [['rem', 'Remarks', 'area']],
+  save: (m, k) => { if (!m.rem.trim()) return 'Enter the remarks.'; Object.assign(k.rop, { st: 'Rejected', rem: m.rem.trim(), by: ROLE[k.rop.app], aw: stamp(0) }); T(k, 'Reopen rejected', m.rem.trim(), k.rop.app); } };
+// read-only text field in the dialog
+(() => { const p = mField; mField = function (f) { if (f[0] === 'apr') return `<div class="fld"><label>${esc(f[1])}</label><input type="text" value="${esc(f[4])}" readonly></div>`; return p.apply(this, arguments); }; })();
+
+// ── approval and the journey for each reason
+const ropSteps = (k, J) => { k.ropSteps = [...new Set((k.ropSteps || []).concat(J))]; k.done = k.done.filter(x => !J.includes(x)); };
+Object.assign(ACT, {
+  rop_ok: k => {
+    const C = S.claim, R = k.rop, app = R.app, d = k.data;
+    Object.assign(R, { st: 'Approved', by: ROLE[app], aw: stamp(0) }); k.reopened = (k.reopened || 0) + 1;
+    T(k, 'Reopen approved — ' + ropL(R.code), R.sub + ' · reopen ×' + k.reopened + ' · fresh reserve on ' + Q(R.exp), app);
+    if (R.code === 'R1') {
+      const own = k.kind !== 'TPV', n = C.kids.filter(x => x.rw && x.rw.from === k.id).length + 1, same = /^Same/.test(R.gar || '');
+      const nk = mkKid({ kind: own ? 'OD' : 'TPV', comp: k.comp + ' — rework', party: k.party, p: k.p, sc: own ? 'RW' : k.sc, sev: 'Moderate', rec: 'No', route: k.route, from: k.id });
+      nk.id = k.id + '-R' + n; nk.rw = { from: k.id, gar: same ? d.garage : '', orig: d.garage, n }; if (own) nk.path = 'rework';
+      if (!own) { nk.data.route = k.route; nk.done.push('dcIntake'); }
+      nk.data.decision = 'Repair'; nk.data.garage = same ? d.garage : (OPT.garage.find(g => g !== d.garage) || '');
+      C.kids.splice(C.kids.indexOf(k) + 1, 0, nk); k.movedTo = nk.id; R.sub2 = nk.id;
+      setRes(nk, R.exp, 'Reopened from ' + k.id + ' — rework', app);
+      T(k, 'Rework moved to sub-child claim ' + nk.id, 'This child claim stays closed and read-only', 'System');
+      T(nk, 'Sub-child claim created — rework', 'Reopened from ' + k.id + ' · ' + R.sub + ' · ' + (same ? 'same garage ' + d.garage : 'another garage') + ' · no excess', 'System');
+      C.sel = nk.id; C.view = curStep(nk); return;
+    }
+    k.closed = 0; k.done = k.done.filter(x => x !== 'close'); d.closeWhy = '';
+    const res = a => setRes(k, k.paid + a, 'Reopened — ' + ropL(R.code), app);
+    switch (R.code) {
+      case 'R2': { ropSteps(k, []); const back = ['lpo', 'repair', 'delivery', 'invoice', 'flpo', 'pay'];
+        k.done = k.done.filter(x => !back.includes(x)); Object.assign(d, { ps: 0, cn: '', payref: '', payrefIn: undefined, lpoAcc: 0, del: 0, inv: 0, ms: MS.length - 2 });
+        k.amt += R.exp; res(R.exp); T(k, 'Revised LPO for the extra scope', Q(R.exp) + ' · LPO → CC → HoC, then repair, invoice and the difference paid', 'System'); break; }
+      case 'R3': ropSteps(k, ['ropRev', 'ropPay']); d.rvOut = d.rvOut || ''; d.rvAmt = R.exp; res(R.exp); break;
+      case 'R4': {
+        const s = R.sub; d.rpKyc = /IBAN|payee/.test(s) ? 1 : 0;
+        if (/Overpaid/.test(s)) { const r = addRec(k, '1P', payee(k), 'Registered'); Object.assign(r, { dn: 'AK-DN-2026-' + rn(), amt: R.exp, basis: 'Overpayment', st: 'To send' }); T(k, 'Debit note raised on the payee — overpayment', r.dn + ' · ' + Q(R.exp), 'System'); setRes(k, k.paid, 'Overpayment — no new exposure', app); ropSteps(k, []); break; }
+        if (/failed|IBAN|payee/.test(s)) { const a = d.lastPaid || k.paid; k.paid -= a; d.ropAmt = a; T(k, /failed/.test(s) ? 'Payment returned by the bank — reversed' : 'Payment to the wrong account — reversed', Q(a), 'Finance'); d.rp = /failed/.test(s) ? 3 : 0; }
+        else { d.ropAmt = R.exp; d.rp = 0; }
+        ropSteps(k, ['ropPay']); res(d.ropAmt); break; }
+      case 'R5': k.legal = Object.assign({}, k.legal || {}, { v: LEGAL[2], caseNo: 'CC-2026-' + rn(5), w: stamp(0), reason: R.narr, verdict: '', amt: 0 });
+        T(k, 'Legal case flagged — legal case exists', k.legal.caseNo + ' · ' + R.sub, 'CH'); T(k, 'Legal referral e-mailed to the Legal team', '11 fields, police report and policy schedule · reminder after 2 working days', 'System');
+        ropSteps(k, ['ropLeg', 'ropPay']); res(R.exp); break;
+      case 'R6': ropSteps(k, ['ropBr']); d.newFault = d.newFault || 'Unchanged'; res(R.exp); break;
+      case 'R7': k.done = k.done.filter(x => !['bcase', 'bpay'].includes(x)); Object.assign(d, { settleV: 0, bp: 0, cn: '', payrefIn: undefined, settle: k.amt + R.exp, nil: 0 }); res(R.exp);
+        T(k, 'Case file reopened', 'Update the severity and documents; only the additional amount is paid', 'System'); break;
+      case 'R8': ropSteps(k, ['ropSlv']); d.slvWay = d.slvWay || 'Salvage sale'; d.slvAmt = R.exp; res(0); break;
+      case 'R9': ropSteps(k, ['ropFr']); k.fraudHold = 1; res(R.exp); T(k, 'Fraud hold set', 'Payments and closure only by the Head of Claims', 'HoC'); break;
+      case 'R10': res(R.exp); T(k, 'Restored to the step it was closed from', 'Close step', 'System'); break;
+    }
+    C.view = curStep(k) || 'close';
+  },
+});
+// steps: reopen steps sit before recovery / reinsurance / close; rework gets the surveyor decision after the survey
+(() => { const ps = stepsOf; stepsOf = k => {
+  let s = ps(k);
+  if (k.rw) { const i = s.indexOf('survey'); if (i >= 0) s.splice(i + 1, 0, 'rwk');
+    if (k.done.includes('rwk')) { if (k.data.rwLiab === 'Not related') s = s.slice(0, s.indexOf('rwk') + 1).concat('close'); else if (k.data.rwFree) s = s.filter(x => !['invoice', 'flpo', 'pay'].includes(x)); } }
+  const J = (k.ropSteps || []).filter(x => !(x === 'ropPay' && k.data.noPay)); if (J.length) { s = s.filter(x => !J.includes(x)); let i = s.findIndex(x => ['rec', 'ri', 'close'].includes(x)); if (i < 0) i = s.length; s.splice(i, 0, ...J); }
+  return s; }; })();
+(() => { const pj = journey; journey = k => k.rw ? 'Rework — reopened from -' + k.rw.from.slice(-2) + (k.data.rwLiab ? ' · ' + k.data.rwLiab : '') : pj(k) + (k.rop && k.rop.st === 'Approved' && !k.closed ? ' · reopened — ' + ropR(k.rop.code)[1].toLowerCase() : ''); })();
+(() => { const pf = flagsOf; flagsOf = k => { const f = pf(k); if (k.rop && k.rop.st === 'Requested') f.push(['Reopen requested', 'a']); return f; }; })();
+// allocation letter on rework: no excess
+(() => { const p = STEP.alloc.body; STEP.alloc.body = (k, dn) => { const h = p(k, dn); return k.rw ? h.replace(/Excess QAR 0\.00 collected at delivery/g, 'Rework — no excess').replace(/excess QAR 0\.00/g, 'no excess (rework)') : h; }; })();
+
+// ── rework decision (surveyor)
+const tlE2 = (k, t) => tlE(k, t) || {};
+STEP.rwk = {
+  t: 'Rework decision', d: k => k.data.rwLiab || 'Decided',
+  body: (k, dn) => { const d = k.data, o = kidOf(k.rw.from) || {}, od = o.data || {};
+    const top = MONEY('Rework reserve', Q(k.reserve), dn ? [d.rwLiab, d.rwLiab === 'Not related' ? 'n' : 'g'] : ['Surveyor decision', 'a'], 'Reopened from ' + esc(k.rw.from) + ' · ' + esc(d.garage || 'garage') + (k.rw.gar ? ' (same garage)' : ' (another garage)'), META([['Original garage', esc(k.rw.orig || '—')], ['Original paid', Q(o.paid || 0)], ['Closed', esc(closedW(o) || '—')]]));
+    const left = C2('Who pays for the rework', dn ? KV([['Decision', esc(d.rwLiab)], ['Effect', esc(d.rwLiab === 'Workmanship' ? (d.rwFree ? 'Warranty rework at the same garage — LPO at QAR 0, no payment' : 'Al Koot pays this garage; debit note on ' + (k.rw.orig || 'the original garage')) : d.rwLiab === 'Accident-related' ? 'Al Koot pays as normal' : 'Sub-child closes — not related to the original loss')]])
+      : radios(k, 'rwLiab', [['Workmanship', 'Workmanship — the original repair was faulty'], ['Accident-related', 'Accident-related — damage linked to the original loss'], ['Not related', 'Not related — wear and tear or a new incident']]));
+    const right = C2('Original repair', KV([['Child claim', esc(k.rw.from)], ['Garage', esc(k.rw.orig || '—')], ['Final LPO', esc(od.flpo || '—')], ['Paid', Q(o.paid || 0)]]) + `<button class="btn sm" style="width:100%;margin-top:10px" data-ctab="${esc(k.rw.from)}">Open original child claim</button>`);
+    return top + L2(left, right); },
+  acts: k => RA('Surveyor', 'Record decision', 'rwk_ok', { dis: !k.data.rwLiab }),
+};
+STEP.ropRev = {
+  t: 'Dispute review', d: k => k.data.rvOut === 'No change' ? 'No change' : 'Revised amount · ' + Q(k.data.ropAmt || 0),
+  body: (k, dn) => { const d = k.data, R = k.rop || {};
+    const top = MONEY('Settled amount under dispute', Q(k.paid), dn ? ['Reviewed', 'g'] : ['Action required', 'a'], esc(R.sub || '') + ' · reopen ×' + (k.reopened || 1));
+    const left = C2('Review outcome', dn ? KV([['Outcome', esc(d.rvOut)], d.rvOut === 'Revised amount' ? ['Difference to pay', Q(d.ropAmt)] : null]) : radios(k, 'rvOut', [['Revised amount', 'Revised amount — pay the difference'], ['No change', 'No change — close again']]) + (d.rvOut === 'Revised amount' ? `<div class="grid3" style="margin-top:12px">${cIn(k, 'rvAmt', 'Difference to pay (QAR)', 'number', { req: 1 })}</div>` : ''));
+    return top + L2(left, ropInfo(k)); },
+  acts: k => RA('CH', 'Record outcome', 'rv_ok', { dis: !k.data.rvOut }),
+};
+const RPCH = k => (k.data.rpKyc ? [['KYC & AML team', 'Payee updated by KYC & AML']] : []).concat([['CH', 'Credit note created'], ['CC', 'Checked by the Claims Controller'], ['HoC', 'Approved by the Head of Claims'], ['Finance', 'Payment made']]);
+STEP.ropPay = {
+  t: 'Additional payment', d: k => 'Paid · ' + Q(k.data.ropPaid || 0),
+  body: (k, dn) => { const d = k.data, ch = RPCH(k), st = dn ? ch.length : d.rp || 0;
+    const top = MONEY(dn ? 'Paid on reopen' : 'To pay on reopen', Q(d.ropAmt || 0), dn ? ['Paid', 'g'] : ['In approval', 'b'], 'Payee ' + esc(d.rpPayee || payee(k)) + (d.rpRef ? ' · reference ' + esc(d.rpRef) : ''));
+    const form = !dn && ch[st] && ch[st][0] === 'KYC & AML team' ? `<div class="grid3">${cIn(k, 'rpPayee', 'Correct payee', 'text', { req: 1, def: payee(k) })}${cIn(k, 'rpIban', 'Correct IBAN', 'text', { req: 1, def: 'QA' + rn(2) + 'QNBA' + rn(8) + rn(8) })}</div>` : !dn && ch[st] && ch[st][0] === 'Finance' ? `<div class="grid3">${cIn(k, 'rpRefIn', 'Payment reference', 'text', { req: 1, def: 'FT26' + rn(8) })}</div>` : '';
+    return top + L2(C2('Approval chain', CHAIN(ch, st) + form), C2('Amounts', KV([['Paid before', Q(k.paid - (dn ? d.ropAmt || 0 : 0))], ['This payment', Q(d.ropAmt || 0)], ['Total after', Q(k.paid + (dn ? 0 : d.ropAmt || 0))]])) + ropInfo(k)); },
+  acts: k => { const ch = RPCH(k), st = k.data.rp || 0, r = ch[st][0], lbl = { 'KYC & AML team': 'Update payee', CH: 'Create credit note', CC: 'Check', HoC: 'Approve', Finance: 'Record payment' }[r];
+    return (['CC', 'HoC'].includes(r) ? RA(r, 'Return', 'rp_ret', { sec: 1 }) : '') + RA(r, lbl, 'rp_next'); },
+};
+STEP.ropLeg = {
+  t: 'Legal case', d: k => k.legal && k.legal.amt ? 'Verdict · ' + Q(k.legal.amt) : 'Verdict · nothing payable',
+  body: (k, dn) => { const L = k.legal || {}, vd = !!L.verdict;
+    const top = MONEY('Reserve — legal case', Q(k.reserve), vd ? ['Verdict recorded', 'g'] : ['Awaiting the court verdict', 'b'], 'Case ' + esc(L.caseNo || '—') + ' · ' + esc((k.rop || {}).sub || ''));
+    const left = C2('Legal case', KV([['Case number', esc(L.caseNo || '—')], ['Referred to Legal', esc(L.w || '—')], ['Verdict', vd ? esc(L.verdict) : 'Awaiting'], ['Amount awarded', vd ? (L.amt ? Q(L.amt) : 'Nothing payable') : '—']]) + (!vd && !dn ? `<button class="btn sm" data-cmod="verdict:${k.id}" style="margin-top:12px">Record court verdict</button>` : ''));
+    return top + L2(left, ropInfo(k)); },
+  acts: k => { const L = k.legal || {}; return RA('CH', !L.verdict ? 'Proceed' : L.amt ? 'Proceed to payout' : 'Nothing payable — close again', 'lg_go', { dis: !L.verdict }); },
+};
+STEP.ropBr = {
+  t: 'Breach & fault change', d: 'Applied',
+  body: (k, dn) => { const d = k.data, C = S.claim, pv = brPreview(k);
+    const top = MONEY('Paid on this child claim', Q(k.paid), dn ? ['Applied', 'g'] : ['Action required', 'a'], 'Fault at closure: ' + esc((odParty(C).fault) || '—') + ' · ' + esc((k.rop || {}).sub || ''));
+    const left = dn ? C2('Applied', KV(pv.map(([a, b]) => [a, esc(b)]))) : C2('Breach and fault', `<div class="grid3">${cSel(k, 'brType', 'Breach type', BREACH, { req: 1 })}</div>` + upRow(k, 'brEv', 'Evidence — police report, blood test or court order', 1)
+      + `<div class="sub" style="margin-top:14px">Fault after the change</div>` + radios(k, 'newFault', [['Unchanged', 'Unchanged — breach only'], ['At fault', 'Now at fault'], ['Shared fault', 'Now shared (50 / 50)']]))
+      + (dn ? '' : C2('What will change', KV(pv.map(([a, b]) => [a, esc(b)]))));
+    return top + L2(left, ropInfo(k)); },
+  acts: k => RA('CH', 'Apply changes', 'br_apply', { dis: !k.data.brType || !(k.data.up || {}).brEv }),
+};
+STEP.ropSlv = {
+  t: 'Salvage', d: 'Debit note raised',
+  body: (k, dn) => { const d = k.data;
+    const top = MONEY('Total loss paid', Q(k.paid), dn ? ['Debit note raised', 'g'] : ['Action required', 'a'], esc((k.rop || {}).sub || '') + ' · ownership transferred to Al Koot at total loss');
+    const left = C2('Salvage', dn ? KV([['Route', esc(d.slvWay)], ['Debit note on', esc(d.slvWay === 'Buy-back' ? CF().pol.name : d.slvBuyer)], ['Amount', Q(d.slvAmt)]]) : radios(k, 'slvWay', [['Salvage sale', 'Salvage sale to a buyer'], ['Buy-back', 'Insured buys the vehicle back']])
+      + `<div class="grid3" style="margin-top:12px">${d.slvWay === 'Buy-back' ? '' : cSel(k, 'slvBuyer', 'Buyer', ['', 'Doha Auto Salvage', 'Gulf Salvage Auctions', 'Al Attiya Scrap Yard'], { req: 1 })}${cIn(k, 'slvAmt', 'Amount (QAR)', 'number', { req: 1 })}</div>`);
+    return top + L2(left, ropInfo(k)); },
+  acts: k => RA('CH', 'Raise debit note', 'slv_ok', { dis: !(Number(k.data.slvAmt) > 0) || (k.data.slvWay !== 'Buy-back' && !k.data.slvBuyer) }),
+};
+STEP.ropFr = {
+  t: 'Fraud review', d: k => k.data.frOut || 'Reviewed',
+  body: (k, dn) => { const d = k.data;
+    const top = MONEY('Paid on this child claim', Q(k.paid), dn ? [d.frOut, d.frOut === 'Confirmed' ? 'r' : 'g'] : ['Fraud hold', 'r'], 'Payments and closure only by the Head of Claims while the hold is on');
+    const left = C2('Investigation', dn ? KV([['FWA case', esc(d.fwaNo)], ['Outcome', esc(d.frOut)]]) : `<div class="grid3">${cIn(k, 'fwaNo', 'FWA case number', 'text', { req: 1 })}</div><div class="sub" style="margin-top:12px">Outcome</div>` + radios(k, 'frOut', [['Confirmed', 'Fraud confirmed — recover the amount paid'], ['Not confirmed', 'Not confirmed — release the hold']]));
+    return top + L2(left, ropInfo(k)); },
+  acts: k => RA('HoC', 'Record outcome', 'fr_ok', { dis: !(k.data.fwaNo || '').trim() || !k.data.frOut }),
+};
+// right rail on every reopen step
+const ropInfo = k => { const R = k.rop || {}; return C2('Reopen', KV([['Reason', esc(ropL(R.code))], ['Sub-reason', esc(R.sub || '')], ['Narrative', esc(R.narr || '')], R.evid ? ['Evidence', esc(R.evid)] : null, ['Revised exposure', Q(R.exp || 0)], ['Approved by', esc((R.by || '') + (R.aw ? ' · ' + R.aw : ''))], ['Reopen', '×' + (k.reopened || 1)]])); };
+function brPreview(k) {
+  const d = k.data, nf = d.newFault || 'Unchanged', C = S.claim, tp = k.recs.filter(r => ['1A', '1B'].includes(r.type) && !/moved to TP|fault changed/.test(r.st)), got = tp.reduce((a, r) => a + (r.recvd || 0), 0), half = r10(k.paid * 0.5);
+  const tps = C.f.parties.filter(p => p.role === 'Third-party vehicle' && !C.kids.some(x => x.kind === 'TPV' && x.p === p));
+  const own = nf === 'At fault' ? k.paid : nf === 'Shared fault' ? Math.max(0, k.paid - half) : Math.max(0, k.paid - got);
+  return [['Recovery from own insured', Q(own) + (nf === 'Unchanged' && got ? ' (paid ' + Q(k.paid) + ' less ' + Q(got) + ' from the TPI)' : '')],
+    ['Recovery from the TPI', !tp.length ? 'None open' : nf === 'At fault' ? 'Withdrawn' + (got ? ' · refund ' + Q(got) + ' by credit note' : '') : nf === 'Shared fault' ? 'Re-based to ' + Q(half) + (got > half ? ' · refund ' + Q(got - half) : '') : 'Continues'],
+    ['Third-party child claims', nf === 'Unchanged' ? 'No change' : tps.length ? tps.length + ' added' + (nf === 'Shared fault' ? ' at 50%' : '') + ' — ' + tps.map(p => p.owner || p.dName || 'TP').join(', ') : 'None — no TP vehicle on the police report'],
+    ['Reinsurance', nf === 'At fault' && got ? 'Refund reverses the earlier credit notes' : 'Credit notes on recoveries received']];
+}
+Object.assign(ACT, {
+  rwk_ok: k => { const d = k.data, L = d.rwLiab; if (!L) return toast('Choose the decision.');
+    if (L === 'Not related') { setRes(k, 0, 'Rework not related to the original loss — reserve released', 'Surveyor'); d.closeWhy = 'Not related to the original loss'; }
+    else if (L === 'Workmanship' && k.rw.gar) { d.rwFree = 1; k.amt = 0; d.closeWhy = 'Warranty rework — garage cost'; setRes(k, 0, 'Warranty rework — garage bears the cost', 'Surveyor'); }
+    else if (L === 'Workmanship') addRec(k, '1G', k.rw.orig || 'Original garage', 'Registered');
+    T(k, 'Rework decision — ' + L, L === 'Workmanship' ? (d.rwFree ? 'Warranty rework at ' + d.garage + ' · LPO at QAR 0' : 'Debit note on ' + k.rw.orig + ' after this garage is paid') : L === 'Not related' ? 'Register a new FNOL if this is a new incident' : 'Al Koot pays the rework', 'Surveyor');
+    fin(k, 'rwk'); },
+  rv_ok: k => { const d = k.data; if (!d.rvOut) return toast('Choose the outcome.');
+    if (d.rvOut === 'No change') { d.noPay = 1; setRes(k, k.paid, 'Dispute reviewed — no change', 'CH'); d.closeWhy = 'Dispute reviewed — no change'; T(k, 'Dispute reviewed — no change', 'Claimant informed'); }
+    else { const a = Number(d.rvAmt) || 0; if (!(a > 0)) return toast('Enter the difference to pay.'); d.ropAmt = a; d.rp = 0; setRes(k, k.paid + a, 'Dispute reviewed — revised amount', 'CH'); T(k, 'Dispute reviewed — revised amount', Q(a) + ' to pay'); }
+    fin(k, 'ropRev'); },
+  rp_next: k => { const d = k.data, ch = RPCH(k), st = d.rp || 0, r = ch[st][0];
+    if (r === 'KYC & AML team') { if (!(d.rpPayee || '').trim() || !(d.rpIban || '').trim()) return toast('Enter the payee and the IBAN.'); T(k, 'Payee updated by KYC & AML', d.rpPayee + ' · ' + d.rpIban, 'KYC & AML team'); }
+    else if (r === 'CH') { d.rpCn = 'AK-CN-2026-' + rn(); T(k, 'Credit note created — reopen', d.rpCn + ' · ' + Q(d.ropAmt)); }
+    else if (r === 'Finance') { if (!(d.rpRefIn || '').trim()) return toast('Enter the payment reference.'); d.rpRef = d.rpRefIn; k.paid += d.ropAmt; k.amt = Math.max(k.amt, k.paid); d.ropPaid = d.ropAmt; T(k, 'Payment made — reopen', d.rpRef + ' · ' + Q(d.ropAmt) + ' to ' + (d.rpPayee || payee(k)), 'Finance'); riRaise(k, 'DN', 'Reopen payment ' + d.rpRef, d.ropAmt); d.closeWhy = 'Reopen work completed'; }
+    else T(k, ch[st][1], '', r);
+    d.rp = st + 1; if (d.rp >= ch.length) fin(k, 'ropPay'); },
+  rp_ret: k => { const d = k.data, ch = RPCH(k); T(k, 'Returned to the Claims Handler', 'Remarks: recheck the credit note', ch[d.rp][0]); d.rp = ch.findIndex(c => c[0] === 'CH'); d.rpCn = ''; },
+  lg_go: k => { const L = k.legal || {}, d = k.data; if (!L.verdict) return toast('Record the court verdict first.');
+    if (L.amt) { d.ropAmt = L.amt; d.rp = 0; setRes(k, k.paid + L.amt, 'Court verdict — amount awarded', 'CH'); }
+    else { d.noPay = 1; setRes(k, k.paid, 'Court verdict — nothing payable', 'CH'); d.closeWhy = 'Nothing payable — court verdict'; }
+    fin(k, 'ropLeg'); },
+  br_apply: k => {
+    const d = k.data, C = S.claim, nf = d.newFault || 'Unchanged', od = odParty(C), half = r10(k.paid * 0.5);
+    if (!d.brType || !(d.up || {}).brEv) return toast('Choose the breach type and upload the evidence.');
+    const tp = k.recs.filter(r => ['1A', '1B'].includes(r.type) && !/moved to TP|fault changed/.test(r.st)), got = tp.reduce((a, r) => a + (r.recvd || 0), 0);
+    const tps = C.f.parties.filter(p => p.role === 'Third-party vehicle' && !C.kids.some(x => x.kind === 'TPV' && x.p === p));
+    // TPI recovery first, so the own-insured amount uses the final TPI position
+    tp.forEach(r => {
+      if (nf === 'At fault') { if (r.recvd) { const cn = 'AK-CN-2026-' + rn(); (d.tpiRefund = d.tpiRefund || []).push({ to: r.from, amt: r.recvd, cn }); T(k, 'Credit note to refund ' + r.from, cn + ' · ' + Q(r.recvd) + ' · CC → HoC → Finance', 'System'); riRaise(k, 'DN', 'Refund to ' + r.from, r.recvd); } r.st = 'Closed – fault changed'; }
+      else if (nf === 'Shared fault') { if (r.recvd > half) { const cn = 'AK-CN-2026-' + rn(); (d.tpiRefund = d.tpiRefund || []).push({ to: r.from, amt: r.recvd - half, cn }); T(k, 'Credit note to refund ' + r.from, cn + ' · ' + Q(r.recvd - half), 'System'); riRaise(k, 'DN', 'Refund to ' + r.from, r.recvd - half); r.recvd = half; } r.amt = half; r.basis = '50% of the amount paid — shared fault'; if (r.recvd >= half) r.st = 'Closed – recovered'; }
+    });
+    applyLegal(k, LEGAL[1], d.brType, '', 'Found after closure — ' + ((k.rop || {}).narr || ''), d.up.brEv);
+    const own = nf === 'At fault' ? k.paid : nf === 'Shared fault' ? Math.max(0, k.paid - half) : Math.max(0, k.paid - got);
+    const r1c = k.recs.filter(r => r.type === '1C').pop(); if (r1c) { if (!r1c.dn) r1c.dn = 'AK-DN-2026-' + rn(); Object.assign(r1c, { amt: own, basis: nf === 'Unchanged' ? 'Amount paid less the amount recovered from the TPI' : 'Amount paid — ' + nf.toLowerCase(), st: own ? 'To send' : 'Closed – recovered' }); }
+    if (nf !== 'Unchanged') {
+      if (od) od.fault = nf; C.f.parties.filter(p => p.role === 'Third-party vehicle').forEach(p => p.fault = nf === 'At fault' ? 'Not at fault' : 'Shared fault');
+      k.sc = nf === 'At fault' ? 'A' : 'D';
+      tps.forEach(p => { const nk = mkKid({ kind: 'TPV', comp: 'TP Vehicle Damage', party: p.owner || p.dName || 'Third party', p, sc: nf === 'Shared fault' ? 'D' : '', sev: 'Moderate', rec: 'No' });
+        nk.id = C.no + '-' + String(C.kids.length + 1).padStart(2, '0'); C.kids.push(nk); setRes(nk, bandOf(nk.sev)[1], 'Reserve posted — Al Koot now liable (fault changed after reopen)', 'CH');
+        T(nk, 'Child claim created — fault changed', 'From ' + k.id + ' · ' + nf + (p.insurer ? ' · direct claim expected from ' + p.insurer : ''), 'System');
+        applyLegal(nk, LEGAL[1], d.brType, '', '', '', k.id); });
+    }
+    T(k, 'Breach and fault change applied', d.brType + ' · fault ' + (nf === 'Unchanged' ? 'unchanged' : 'now ' + nf.toLowerCase()) + ' · recovery from own insured ' + Q(own), 'CH');
+    setRes(k, k.paid, 'Breach and fault change applied — no further payment on this child claim', 'CH'); d.closeWhy = 'Reopen work completed';
+    fin(k, 'ropBr'); },
+  slv_ok: k => { const d = k.data, bb = d.slvWay === 'Buy-back', to = bb ? CF().pol.name : d.slvBuyer, a = Number(d.slvAmt) || 0; if (!(a > 0) || !to) return toast('Enter the buyer and the amount.');
+    const r = addRec(k, '1S', to, 'Registered'); Object.assign(r, { dn: 'AK-DN-2026-' + rn(), amt: a, basis: bb ? 'Insured buy-back' : 'Salvage sale', st: 'To send' });
+    T(k, bb ? 'Insured buys the vehicle back — debit note raised' : 'Salvage sold — debit note on the buyer', r.dn + ' · ' + Q(a) + ' · ' + to, 'CH'); setRes(k, k.paid, 'Salvage — no further payment', 'CH'); d.closeWhy = 'Reopen work completed'; fin(k, 'ropSlv'); },
+  fr_ok: k => { const d = k.data; if (!(d.fwaNo || '').trim() || !d.frOut) return toast('Enter the FWA case and the outcome.');
+    if (d.frOut === 'Confirmed') { k.recs.filter(x => ['1A', '1B'].includes(x.type) && openRec(x) && !x.recvd).forEach(x => { x.st = 'Closed – fraud confirmed'; T(k, 'Recovery withdrawn — fraud confirmed', (x.dn || x.type) + ' · ' + x.from, 'HoC'); }); const r = addRec(k, '1C', CF().pol.name, 'Registered'); Object.assign(r, { dn: 'AK-DN-2026-' + rn(), amt: k.paid, basis: 'Fraud confirmed — full amount paid', st: 'To send', fraud: d.fwaNo });
+      T(k, 'Fraud confirmed — recovery from own insured', r.dn + ' · ' + Q(k.paid) + ' · FWA ' + d.fwaNo, 'HoC'); T(k, 'Legal referral e-mailed to the Legal team', 'Fraud — FWA ' + d.fwaNo, 'System'); T(k, 'Policy flagged for Underwriting', CF().pol.number, 'System'); }
+    else T(k, 'Fraud not confirmed — hold released', 'FWA ' + d.fwaNo, 'HoC');
+    k.fraudHold = 0; setRes(k, k.paid, 'Fraud review complete', 'HoC'); d.closeWhy = 'Reopen work completed'; fin(k, 'ropFr'); },
+});
+// recovery pack for the new recovery types
+(() => { const p = outPack; outPack = (C, k, r) => {
+  if (!['1P', '1G', '1S'].includes(r.type) && !r.fraud) return p(C, k, r);
+  const up = rcs(r.no).up, it = (c, label, ok, sub, doc) => ({ c, label, ok: !!(ok || up[c]), sub: ok ? sub : up[c] ? 'Uploaded · ' + up[c] : 'Missing', doc: ok ? doc : '' }), R = k.rop || {};
+  if (r.fraud) return [it('fwa', 'FWA investigation outcome', 1, 'FWA ' + r.fraud + ' · confirmed'), it('pop', 'Proof of payment', k.paid > 0, Q(k.paid), ''), it('dn', 'Al Koot debit note', r.dn, (r.dn || '') + ' · ' + Q(r.amt), 'rdn')];
+  if (r.type === '1P') return [it('pop', 'Payment record', k.paid > 0, (k.data.payref || '') + ' · ' + Q(k.paid), ''), it('calc', 'Calculation note', R.evid, R.evid || '', ''), it('dn', 'Al Koot debit note', r.dn, (r.dn || '') + ' · ' + Q(r.amt), 'rdn')];
+  if (r.type === '1G') return [it('sr', 'Survey report — workmanship finding', k.done.includes('rwk'), 'Rework decision · workmanship', ''), it('pop', 'Proof of payment to the new garage', k.paid > 0, (k.data.cn || '') + ' · ' + Q(k.paid), ''), it('dn', 'Al Koot debit note', r.dn, (r.dn || '') + ' · ' + Q(r.amt), 'rdn')];
+  return [it('rel', 'Police release / salvage note', R.evid, R.evid || '', ''), it('sale', k.data.slvWay === 'Buy-back' ? 'Buy-back agreement' : 'Salvage sale agreement', 1, k.data.slvWay === 'Buy-back' ? 'Signed by the insured' : 'Signed by ' + (k.data.slvBuyer || 'the buyer'), ''), it('dn', 'Al Koot debit note', r.dn, (r.dn || '') + ' · ' + Q(r.amt), 'rdn')];
+}; })();
+
+// ── close step: reopen card (request, pending approval, history) replaces the old single button
+(() => { const p = STEP.close.body; STEP.close.body = (k, dn) => {
+  let h = p(k, dn).replace(/<button class="btn sm" data-cmod="reopen:[^"]*"[^>]*>Request a reopen<\/button>/, '');
+  if (!k.closed && !(k.rops || []).length) return h;
+  return h.replace('<div class="estg"><div>', '<div class="estg"><div>' + ropCard(k)); }; })();
+function ropCard(k) {
+  const R = k.rop, pend = R && R.st === 'Requested', hist = (k.rops || []).filter(x => x.st !== 'Requested');
+  let b = '';
+  if (pend) b += `<div class="dinfo a"><div><b>Reopen requested — ${esc(ropL(R.code))}</b>Pending with the ${esc(ROLE[R.app])}${R.app === 'HoC' && ['R6', 'R9'].includes(R.code) ? ' (always for this reason)' : ''}.</div></div>` + KV([['Sub-reason', esc(R.sub)], ['Narrative', esc(R.narr)], R.evid ? ['Evidence', esc(R.evid)] : null, ['Revised exposure', Q(R.exp)], ['Paid so far', Q(k.paid)], ['Requested', esc(R.w)]]);
+  if (hist.length) b += `<table class="hist" style="margin-top:${pend ? 12 : 0}px"><tr><th>#</th><th>Reason</th><th>Outcome</th><th>By</th><th>When</th></tr>${hist.map(x => `<tr><td>${x.n}</td><td>${esc(ropL(x.code))}<div class="help">${esc(x.sub)}</div></td><td>${tagH([x.st, x.st === 'Approved' ? 'g' : 'n'])}${x.sub2 ? '<div class="help">Rework on -' + esc(x.sub2.slice(-2)) + '</div>' : ''}${x.rem ? '<div class="help">' + esc(x.rem) + '</div>' : ''}</td><td>${esc(x.by || '')}</td><td class="help">${esc(x.aw || '')}</td></tr>`).join('')}</table>`;
+  const can = k.closed && !pend && !k.movedTo;
+  if (can) b += `<button class="btn sm" data-cmod="ropReq:${k.id}" style="margin-top:12px">Request a reopen</button>`;
+  else if (k.closed && k.movedTo) b += `<p class="sts">Rework continues on -${esc(k.movedTo.slice(-2))}.</p>`;
+  return C2('Reopen', b || '<div class="help">No reopen requests.</div>', k.reopened ? 'Reopened ×' + k.reopened : '');
+}
+// approver actions on a closed child claim with a pending request
+(() => { const p = kidView; kidView = function (k, v) { const h = p.apply(this, arguments); const R = k.rop;
+  if (!(k.closed && R && R.st === 'Requested' && v === 'close')) return h;
+  const bar = abarHtml(splitActs(RM(R.app, 'Reject', 'ropRej:' + k.id) + RA(R.app, 'Approve reopen', 'rop_ok')));
+  const i = h.lastIndexOf('<div class="spacer"></div>'); return i < 0 ? h + bar : h.slice(0, i) + bar + h.slice(i + 26); }; })();
 
 // ───────────────────────────── queues
 const kidOf = (id, C = S.claim) => C.kids.find(k => k.id === id);
