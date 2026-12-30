@@ -526,6 +526,23 @@ details.fold3>summary{cursor:pointer;font-weight:600;font-size:14px;text-transfo
 .esrc span{color:#64748b}.esrc b{font-weight:600;flex:1}
 .chipd{margin-left:auto;font-size:11.5px;color:#334155;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:6px;padding:2px 8px;white-space:nowrap}
 .ik{flex-wrap:wrap;row-gap:6px}
+/* steps8 — e-mail with the TPI */
+.tm-ta{width:100%;font:13px/1.55 inherit;font-family:inherit;padding:10px 12px;border:1px solid #d0d5dd;border-radius:8px;resize:vertical;box-sizing:border-box}
+.tm-mail{border:1px solid #eaecf0;border-radius:10px;padding:12px 14px;background:#fff}
+.tm-mail.in{background:#f9fafb}
+.tm-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.tm-h b{font-size:14px}
+.tm-w{margin-left:auto;color:#667085;font-size:12px;white-space:nowrap}
+.tm-dir{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#175cd3}
+.tm-dir.in,.tm-mail.in .tm-dir{color:#067647}
+.tm-meta{display:flex;gap:18px;flex-wrap:wrap;color:#475467;font-size:12px;margin:6px 0 8px}
+.tm-body{white-space:pre-wrap;font:13px/1.55 inherit;font-family:inherit;margin:0 0 8px;color:#344054}
+.tm-att{border-top:1px solid #eaecf0;padding-top:6px}
+.tm-row{border-bottom:1px solid #eaecf0}.tm-row:last-child{border-bottom:0}
+.tm-row>summary{display:flex;gap:10px;align-items:baseline;padding:10px 0;cursor:pointer;list-style:none}.tm-row>summary::-webkit-details-marker{display:none}
+.tm-row[open]>summary{padding-bottom:6px}.tm-row>.tm-mail{margin-bottom:10px}
+.tm-ext{display:flex;justify-content:space-between;border-bottom:2px solid #101828;padding-bottom:8px;margin-bottom:10px}.tm-ext span{color:#667085;font-size:12px}
+.fld textarea.tm-ta{min-height:340px;height:auto}
+.tm-dir{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1280,6 +1297,8 @@ const POLS = [JSON.parse(JSON.stringify(POLICY)),
   mkPol(24, 'Faisal Al Mohannadi', 'Ford', 'Explorer', '2021', '556677', 96000, '2026-01-30'),
   mkPol(25, 'Hamad Al Marri', 'Toyota', 'Land Cruiser', '2021', '811204', 210000, '2026-02-11'),
   mkPol(26, 'Priya Nair', 'Kia', 'Sportage', '2022', '129087', 72000, '2026-04-19'),
+  mkPol(27, 'Abdulla Al Kuwari', 'Toyota', 'Camry', '2023', '300512', 98000, '2026-03-12'),
+  mkPol(28, 'Fatima Al Emadi', 'Hyundai', 'Sonata', '2022', '417733', 76000, '2026-05-08'),
 ];
 function selectPolicy(v) {
   const s = String(v || '').trim().toLowerCase();
@@ -1722,7 +1741,7 @@ function addPartySave(m) {
 // ───────────────────────────── actions
 const ACT = {
   alloc_send: k => { const d = k.data; if (!d.garage || !d.surveyor) return toast('Choose the garage and the surveyor.'); d.sent = 1; d.tlNo = 'AK-TL-2026-' + rn(); T(k, 'Request and transfer letter sent', d.garage + ' · surveyor ' + d.surveyor + ' · ' + d.stype);
-    if (k.kind === 'OD' && ['B1', 'B2', 'D'].includes(k.sc) && k.rec !== 'No' && k.recFrom && !k.recs.length) { T(k, 'Recovery notification letter sent', 'One PDF — letter, policy schedule and police report · to ' + k.recFrom); addRec(k, k.recIns ? '1A' : '1B', k.recFrom, k.recIns ? 'Parked — TPI notified' : 'Registered'); } },
+    if (k.kind === 'OD' && ['B1', 'B2', 'D'].includes(k.sc) && k.rec !== 'No' && k.recFrom && !k.recs.length && !tpiK(k)) { T(k, 'Recovery notification letter sent', 'One PDF — letter, policy schedule and police report · to ' + k.recFrom); addRec(k, k.recIns ? '1A' : '1B', k.recFrom, k.recIns ? 'Parked — TPI notified' : 'Registered'); } },
   alloc_sv: k => { const d = k.data; if (!d.surveyor) return toast('Choose the surveyor.'); d.sent = 1; d.garage = ''; k.path = 'tl'; T(k, 'Surveyor allocated for the total loss report', 'Garage skipped by the Claims Handler · ' + d.surveyor + ' · ' + d.stype);
     if (k.kind === 'OD' && ['B1', 'B2', 'D'].includes(k.sc) && k.rec !== 'No' && k.recFrom && !k.recs.length) { T(k, 'Recovery notification letter sent', 'One PDF — letter, policy schedule and police report · to ' + k.recFrom); addRec(k, k.recIns ? '1A' : '1B', k.recFrom, k.recIns ? 'Parked — TPI notified' : 'Registered'); }
     fin(k, 'alloc'); },
@@ -1934,6 +1953,10 @@ const SMP = [
     desc: 'Vehicle 811204 rolled over on the Dukhan Highway after a tyre burst. The roof and pillars were crushed.', parties: [ODP('At fault', 'No', { totalLoss: 'Yes', towing: 'Yes', damages: 'Roof, pillars and both sides crushed' })], ops: { 0: [['to', 'alloc']] } },
   { n: 227, pol: 26, ch: 'WhatsApp Business', rep: '2026/44935', d: '2026-12-18', t: '23:10', city: 'Doha', street: 'Salwa Road', st: 'Industrial Area Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Highway', '129087', 'Over speeding'],
     desc: 'Vehicle 129087 left Salwa Road at speed and hit a concrete barrier. The front end and engine were destroyed.', parties: [ODP('At fault', 'No', { totalLoss: 'Yes', towing: 'Yes', damages: 'Front end, engine and airbags' })], ops: { 0: [['to', 'alloc'], ['set', 'tlGar', 'skip'], ['to', 'tlAppr'], ['n', 1]] } },
+  { n: 228, pol: 27, ch: 'Phone call', rep: '2026/44970', d: '2026-12-27', t: '09:10', city: 'Doha', street: 'Al Waab Street', st: 'Al Rayyan Police Station', acc: ['Vehicle collision', 'Rear-end', 'Clear', 'Main road', '448190', 'Not keeping a safe distance'],
+    desc: 'Vehicle 300512 waiting at the signal was hit from behind by vehicle 448190.', parties: [ODP('Not at fault', 'Yes', { damages: 'Rear bumper and boot lid' }), TPP('At fault', 'Khalid Al Sulaiti', '448190', 'Toyota', 'Corolla', 'Doha Insurance Group')], ops: { 0: [['to', 'tpiMail']] } },
+  { n: 229, pol: 28, ch: 'E-mail', rep: '2026/44925', d: '2026-12-24', t: '13:35', city: 'Al Rayyan', street: 'Al Luqta Street', st: 'Al Rayyan Police Station', acc: ['Vehicle collision', 'Side impact', 'Clear', 'Intersection / signal', '509921', 'Running a red light'],
+    desc: 'Vehicle 509921 ran a red light and hit vehicle 417733 on the driver side.', parties: [ODP('Not at fault', 'Yes', { damages: 'Driver-side doors and mirror' }), TPP('At fault', 'Omar Haddad', '509921', 'Nissan', 'Altima', 'Al Khaleej Takaful')], ops: { 0: [['to', 'tpi'], ['act', 'tm_ack'], ['act', 'tm_rem'], ['set', 'aeAmt', '6420'], ['act', 'td_ae']] } },
 ];
 const DRAFTS = [
   { n: 217, pol: 16, ch: 'E-mail', rep: '', inc: { date: '2026-12-27', city: 'Doha' }, acc: {}, parties: [{}, {}] },
@@ -2973,6 +2996,118 @@ function riCard(k) {
 (() => { const pr = claimRecRows; claimRecRows = C => pr(C).filter(r => !/^Reinsurance — Motor XoL/.test(r.tl || '')).concat(C.kids.flatMap(k => riNotes(k).map(x => ({ kid: k.id.slice(-2), no: x.no, tl: 'Reinsurance — ' + x.treaty, from: x.party, dn: x.no, amt: Math.abs(x.amt), recvd: 0, st: x.kind === 'DN' ? 'DN Raised' : 'CN Raised' }))));
   const ps = recSummary; recSummary = C => { const net = C.kids.reduce((a, k) => a + riNotes(k).reduce((b, x) => b + x.amt, 0), 0);
     return ps(C).replace(/Motor XoL 2026 — not reached \(retention [^)]*\)/, net ? 'Treaty notes — net ' + Q(net) + ' due from reinsurers' : QS.name + ' — no notes yet'); };
+})();
+
+// ───────────────────────────── steps8 — e-mail with the TPI when our insured is not at fault (B1 / D): recovery notification after allocation, then TPI approval stages
+const tpiK = k => k.kind === 'OD' && ['B1', 'D'].includes(k.sc) && !!k.recIns && k.rec !== 'No' && !!k.recFrom;
+const tpOf = () => CF().parties.find(p => p.role === 'Third-party vehicle') || {};
+const wdPlus = (iso, n) => { const d = new Date(iso); let c = 0; while (c < n) { d.setDate(d.getDate() + 1); if (![5, 6].includes(d.getDay())) c++; } return d.toISOString().slice(0, 10); };
+(() => { const p = stepsOf; stepsOf = k => { const s = p(k); if (!tpiK(k) || !s.includes('tpi') || s.includes('tpiMail')) return s; const i = s.indexOf('alloc'); return i < 0 ? s : [...s.slice(0, i + 1), 'tpiMail', ...s.slice(i + 1)]; }; })();
+function tmDefaults(k) {
+  const d = k.data, f = CF(), tp = tpOf(), pol = f.pol;
+  if (d.msub == null) d.msub = 'Recovery notification — ' + S.claim.no + ' — your insured vehicle ' + (tp.plate || '');
+  if (d.mph == null) d.mph = 'Yes';
+  if (d.mcc == null) d.mcc = (d.surveyor || 'Surveyor') + ' (surveyor)';
+  if (d.mbody == null) d.mbody = [
+    'Dear Claims Team,', '',
+    `Your insured vehicle ${tp.plate || '—'} (${[tp.make, tp.model].filter(Boolean).join(' ') || '—'}), owned by ${tp.owner || '—'}, was involved in an accident with our insured vehicle ${pol.plate} (${pol.make} ${pol.model} ${pol.year}) on ${f.inc.date ? fmtD(f.inc.date) : '—'} at ${f.inc.time || '—'}, ${[f.inc.street, f.inc.city].filter(Boolean).join(', ')}.`,
+    `Police report ${f.rep.number} (${f.sum.station || '—'}) holds your insured at fault${f.acc.charge ? ' — ' + f.acc.charge : ''}.`, '',
+    `Accident: ${[f.acc.accType, f.acc.nature].filter(Boolean).join(' — ')}. ${f.inc.desc || ''}`,
+    `Our claim: ${S.claim.no} · Our policy: ${pol.number} · Our insured: ${pol.name}`, '',
+    'The vehicle is at our garage for inspection and repair:',
+    `${d.garage || '—'}${d.spoc ? ' · SPOC ' + d.spoc : ''} · Transfer letter ${d.tlNo || '—'}`,
+    `Al Koot surveyor: ${d.surveyor || '—'}`, '',
+    'Please arrange your survey within 5 working days and send us your approved estimate and repair letter. The Recovery Notification Letter, our policy schedule and the police report are attached as one PDF.', '',
+    'Regards,', 'Claims Handler', 'Al Koot Insurance & Reinsurance'].join('\n');
+}
+const mailTo = k => k.recFrom + ' — recoveries mailbox (party master)';
+const attRow = (name, sub, doc) => doclRow(esc(name), esc(sub), null, doc);
+const mailView = m => `<div class="tm-mail ${m.dir}"><div class="tm-h"><span class="tm-dir">${m.dir === 'out' ? 'Sent' : 'Received'}</span><b>${esc(m.sub)}</b><span class="tm-w">${esc(m.w)}</span></div>`
+  + `<div class="tm-meta"><span>${m.dir === 'out' ? 'To' : 'From'}: <b>${esc(m.dir === 'out' ? m.to : m.from)}</b></span>${m.cc ? `<span>CC: ${esc(m.cc)}</span>` : ''}</div>`
+  + (m.body ? `<pre class="tm-body">${esc(m.body)}</pre>` : '') + (m.att && m.att.length ? `<div class="tm-att">${m.att.map(a => attRow(a[0], a[1], a[2])).join('')}</div>` : '') + '</div>';
+const mailRow = m => `<details class="tm-row"><summary><span class="tm-dir ${m.dir}">${m.dir === 'out' ? '↗ Sent' : '↙ Received'}</span><b>${esc(m.sub)}</b><span class="tm-w">${esc(m.w)}</span></summary>${mailView(m)}</details>`;
+const tmIncident = k => { const f = CF(), tp = tpOf(); return C2('Incident', KV([['Accident date', (f.inc.date ? fmtD(f.inc.date) : '—') + ' · ' + esc(f.inc.time || '')], ['Location', esc([f.inc.street, f.inc.city].filter(Boolean).join(', '))], ['Police report', esc(f.rep.number)], ['Accident', esc([f.acc.accType, f.acc.nature].filter(Boolean).join(' — '))], ['TP vehicle', esc([tp.plate, tp.make, tp.model].filter(Boolean).join(' · ') || '—')], ['TP owner', esc(tp.owner || '—')], ['TP insurer', esc(k.recFrom)], ['Fault', k.sc === 'D' ? 'Shared 50%' : 'TP at fault']])); };
+const tmGarage = k => { const d = k.data; return C2('Garage', KV([['Garage', esc(d.garage || '—')], ['Garage SPOC', esc(d.spoc || '—')], ['Transfer letter', esc(d.tlNo || '—')], ['Surveyor', esc(d.surveyor || '—')]])); };
+const rnlName = k => (k.data.rnlNo || 'RNL-draft') + '.pdf';
+
+STEP.tpiMail = {
+  t: 'Recovery notification', d: 'TPI Notified',
+  body: (k, dn) => {
+    const d = k.data; tmDefaults(k); const sent = (d.mail || []).find(m => m.kind === 'rnl');
+    if (dn && sent) { const r = k.recs.find(x => x.type === '1A');
+      return STAT(['TPI notified', 'g'], 'Recovery notification e-mailed to ' + esc(k.recFrom), 'Sent ' + esc(sent.w) + ' · reply due ' + fmtD(d.tmDue))
+        + L2(C2('Sent e-mail', mailView(sent)), tmIncident(k) + tmGarage(k) + (r ? C2('Recovery case', KV([['Case', esc(r.no)], ['Recover from', esc(r.from)], ['Status', esc(r.st)]])) : '')); }
+    const top = STAT(['Action required', 'a'], 'Recovery notification to ' + esc(k.recFrom), 'Garage ' + esc(d.garage || '—') + ' and surveyor ' + esc(d.surveyor || '—') + ' allocated');
+    const form = `<div class="grid3" style="grid-template-columns:1fr">${cIn(k, 'mto', 'To', 'text', { def: mailTo(k), ro: 1 })}</div>`
+      + `<div class="grid3" style="grid-template-columns:1fr 2fr">${cIn(k, 'mcc', 'CC')}${cIn(k, 'msub', 'Subject', 'text', { req: 1 })}</div>`
+      + `<div class="fld full"><label>Message <i>*</i></label><textarea class="tm-ta" data-cf="mbody" rows="16">${esc(d.mbody)}</textarea></div>`
+      + `<div class="sub" style="margin-top:12px">Attachments</div>` + attRow('Recovery Notification Letter — ' + rnlName(k), 'Letter + policy schedule + police report — one PDF', 'rnl')
+      + `<div class="fld" style="margin-top:10px"><label>Attach the FNOL photos</label>${radios(k, 'mph', [['Yes', 'Yes'], ['No', 'No']])}</div>`;
+    return top + L2(C2('E-mail to the TP insurer', form), tmIncident(k) + tmGarage(k));
+  },
+  acts: () => RA('CH', 'Send e-mail', 'tm_send'),
+};
+// ── TPI approval: every stage between the notification and the approval
+const TD = { ae: 'TPI approved estimate', rl: 'TPI repair letter' };
+const tdShare = k => k.sc === 'D' ? 0.5 : 1;
+STEP.tpi.body = (k, dn) => {
+  const d = k.data, td = d.tdoc || {}, ml = d.mail || [], sent = ml.find(m => m.kind === 'rnl'), rem = d.rem || 0, both = td.ae && td.rl;
+  const late = dn && !d.tpiAmt;
+  const tag = d.tpiAmt ? ['TPI approval received', 'g'] : late ? ['Overdue — Al Koot survey', 'a'] : both ? ['Ready to confirm', 'a'] : ['Awaiting TPI approval', 'b'];
+  const top = d.tpiAmt ? MONEY('TPI-approved amount', Q(d.tpiAmt), tag, 'approved by ' + esc(k.recFrom) + (k.sc === 'D' ? ' · its 50% share' : '') + ' · the surveyor approves this amount or more', META([['Approved estimate', td.ae ? esc(td.ae.src) : '—'], ['Repair letter', td.rl ? esc(td.rl.src) : '—']]))
+    : STAT(tag, late ? 'No reply from ' + esc(k.recFrom) + ' in 5 working days — the Al Koot survey goes ahead' : 'Waiting for ' + esc(k.recFrom) + ' — approved estimate and repair letter', sent ? 'Notified ' + esc(sent.w) + ' · reply due ' + fmtD(d.tmDue) : '');
+  const docRow = c => { const x = td[c];
+    if (x) return doclRow(esc(TD[c]) + ' <i style="color:#dc2626;font-style:normal">*</i>', esc(x.file) + ' · ' + esc(x.src) + ' · ' + esc(x.w) + (x.amt ? ' · ' + Q(x.amt) : ''), null, 't' + c);
+    return doclRow(esc(TD[c]) + ' <i style="color:#dc2626;font-style:normal">*</i>', 'Not received', dn ? tagH(['Not received', 'n']) : `<button class="btn sm" data-cact="td_${c}">Add from e-mail</button>`); };
+  const addAmt = !dn && !td.ae ? `<div class="grid3" style="margin-top:6px">${cIn(k, 'aeAmt', 'Approved amount on the TPI estimate — QAR', 'number', { def: r10((d.est || estOf(k)) * 0.95 * tdShare(k)) })}</div>` : '';
+  const left = C2('Documents from the TP insurer', docRow('ae') + addAmt + docRow('rl'), 'By e-mail or from the garage')
+    + C2('E-mails with ' + esc(k.recFrom), ml.length ? ml.slice().reverse().map(mailRow).join('') : '<p class="sts">No e-mails yet.</p>', ml.length + ' e-mail' + (ml.length === 1 ? '' : 's'));
+  const est = k.done.includes('est'), ex = tlE(k, 'Estimate submitted');
+  const right = C2('TPI tracker', CHL([[!!sent, 'Recovery notification sent', sent ? esc(sent.w) : ''], [est, 'Estimate shared with the TPI by the garage', ex ? esc(ex.w) : ''], [!!d.ack, 'Acknowledged by the TPI', d.ack ? esc(d.ack) : 'Optional'], [rem > 0, 'Reminders', rem + ' of 3 sent · 48, 72, 96 working hours'], [!!td.ae, 'Approved estimate received', td.ae ? esc(td.ae.src) : ''], [!!td.rl, 'Repair letter received', td.rl ? esc(td.rl.src) : ''], [!!d.tpiAmt || late, late ? 'Overdue — Al Koot survey' : 'TPI approval confirmed', d.tpiAmt ? Q(d.tpiAmt) : '']]))
+    + C2('Reply window', KV([['Notified', sent ? esc(sent.w) : '—'], ['Reply due', d.tmDue ? fmtD(d.tmDue) : '—'], ['Reminders sent', rem + ' of 3']]));
+  return top + L2(left, right);
+};
+STEP.tpi.acts = k => { const d = k.data, td = d.tdoc || {};
+  if (td.ae && td.rl) return RA('CH', 'Confirm TPI approval', 'tpi_ok2');
+  return (td.ae ? '' : RA('Garage', 'Upload the TPI approved estimate', 'tg_ae', { sec: 1 })) + (td.rl ? '' : RA('Garage', 'Upload the TPI repair letter', 'tg_rl', { sec: 1 }))
+    + (d.ack ? '' : RA('TPI', 'Simulate: acknowledgement received', 'tm_ack', { sec: 1 }))
+    + RA('TPI', 'Simulate: approved estimate and repair letter e-mailed', 'tm_in')
+    + ((d.rem || 0) < 3 ? RA('CH', 'Send reminder', 'tm_rem', { sec: 1 }) : '') + RA('CH', 'No reply — go ahead with the Al Koot survey', 'tpi_late', { sec: 1 }); };
+const tmPush = (k, m) => (k.data.mail = k.data.mail || []).push(Object.assign({ w: stamp(0) }, m));
+const tdSet = (k, c, src, by) => { const d = k.data, amt = c === 'ae' ? (Number(d.aeAmt) || r10((d.est || estOf(k)) * 0.95 * tdShare(k))) : 0;
+  (d.tdoc = d.tdoc || {})[c] = { file: c === 'ae' ? 'TPI_approved_estimate.pdf' : 'TPI_repair_letter.pdf', src, w: stamp(0), amt };
+  T(k, TD[c][0].toUpperCase() + TD[c].slice(1) + ' added', src + (amt ? ' · ' + Q(amt) : '') + ' · shown on the garage and surveyor portals', by); };
+Object.assign(ACT, {
+  tm_send: k => { const d = k.data; tmDefaults(k); if (!(d.msub || '').trim() || !(d.mbody || '').trim()) return toast('Enter the subject and the message.');
+    d.rnlNo = 'RNL-' + S.claim.no.slice(-4) + '-' + k.id.slice(-2); d.tmDue = wdPlus(isoPlus(0), 5);
+    tmPush(k, { dir: 'out', kind: 'rnl', to: mailTo(k), cc: d.mcc, sub: d.msub, body: d.mbody, att: [['Recovery Notification Letter — ' + rnlName(k), 'Letter + policy schedule + police report', 'rnl']].concat(d.mph === 'No' ? [] : [['FNOL photos', 'Images shared at FNOL', '']]) });
+    T(k, 'Recovery notification e-mailed to the TPI', d.rnlNo + ' · ' + k.recFrom + ' · incident and garage details · reply due ' + fmtD(d.tmDue));
+    if (!k.recs.length) addRec(k, '1A', k.recFrom, 'Parked — TPI notified'); fin(k, 'tpiMail'); },
+  tm_ack: k => { k.data.ack = stamp(0); tmPush(k, { dir: 'in', from: k.recFrom, sub: 'RE: ' + (k.data.msub || 'Recovery notification'), body: 'We acknowledge your notification. Our surveyor will inspect the vehicle at ' + (k.data.garage || 'your garage') + '.' }); T(k, 'Acknowledgement received from the TPI', 'Survey planned at the garage', 'TPI'); },
+  tm_rem: k => { const d = k.data; d.rem = (d.rem || 0) + 1; tmPush(k, { dir: 'out', to: mailTo(k), sub: 'Reminder ' + d.rem + ' — ' + (d.msub || 'Recovery notification'), body: 'Reminder: please send your approved estimate and repair letter for ' + S.claim.no + '.' }); T(k, 'Reminder ' + d.rem + ' e-mailed to the TPI', [48, 72, 96][d.rem - 1] + ' working hours', 'System'); },
+  tm_in: k => { tmPush(k, { dir: 'in', from: k.recFrom, sub: 'RE: ' + (k.data.msub || 'Recovery notification') + ' — approval', body: 'Please find our approved estimate and repair letter attached.', att: [['TPI_approved_estimate.pdf', 'Approved estimate', 'tae'], ['TPI_repair_letter.pdf', 'Repair letter', 'trl']] });
+    tdSet(k, 'ae', 'E-mail from ' + k.recFrom, 'TPI'); tdSet(k, 'rl', 'E-mail from ' + k.recFrom, 'TPI'); },
+  td_ae: k => { if (!(Number(k.data.aeAmt) > 0)) return toast('Enter the approved amount.'); tdSet(k, 'ae', 'Added by the Claims Handler from e-mail', 'CH'); },
+  td_rl: k => tdSet(k, 'rl', 'Added by the Claims Handler from e-mail', 'CH'),
+  tg_ae: k => tdSet(k, 'ae', 'Uploaded by the garage', 'Garage'),
+  tg_rl: k => tdSet(k, 'rl', 'Uploaded by the garage', 'Garage'),
+  tpi_ok2: k => { const d = k.data; d.tpiAmt = d.tdoc.ae.amt; setRecSt(k, 'Parked — TPI approved'); T(k, 'TPI approval received', 'Approved estimate ' + Q(d.tpiAmt) + ' and repair letter · ' + k.recFrom, 'CH'); fin(k, 'tpi'); },
+});
+// documents: recovery notification letter, TPI approved estimate, TPI repair letter
+(() => { const p = docSheet;
+  docSheet = function (kind, k) {
+    const d = k.data, f = CF(), tp = tpOf(), pol = f.pol;
+    if (kind === 'rnl') return `<div class="dsheet">${dhdr()}<h4>RECOVERY NOTIFICATION LETTER</h4><p class="dc">${esc(d.rnlNo || '(draft)')} · ${fmtD(isoPlus(0))}</p>${kv4([['To', esc(k.recFrom)], ['Our claim no.', S.claim.no], ['Our policy no.', esc(pol.number)], ['Our insured', esc(pol.name)], ['Our vehicle', esc(pol.make + ' ' + pol.model + ' · ' + pol.plate)], ['Your insured vehicle', esc([tp.make, tp.model].filter(Boolean).join(' ') + ' · ' + (tp.plate || '—'))], ['Accident date', f.inc.date ? fmtD(f.inc.date) : '—'], ['Police report', esc(f.rep.number)], ['Workshop', esc(d.garage || '—')], ['Surveyor', esc(d.surveyor || '—')]])}
+      <p class="dn2">${esc(f.inc.desc || '')} The police report holds your insured at fault${k.sc === 'D' ? ' for 50% of the loss' : ''}. Al Koot is repairing its insured's vehicle at the workshop above and will recover the cost from you. Please survey the vehicle within 5 working days and send your approved estimate and repair letter.</p>
+      <table class="hist"><tr><th>Enclosed in this PDF</th><th>Pages</th></tr><tr><td>This letter</td><td>1</td></tr><tr><td>Policy schedule — ${esc(pol.number)}</td><td>2</td></tr><tr><td>Police report — ${esc(f.rep.number)}</td><td>3–4</td></tr></table>${((d.mail || []).find(m => m.kind === 'rnl')) ? `<div class="sig"><div>✓ Sent<b>Claims Handler</b><span>${esc(d.mail.find(m => m.kind === 'rnl').w)}</span></div></div>` : ''}</div>`;
+    if (kind === 'tae' || kind === 'trl') { const x = (d.tdoc || {})[kind.slice(1)] || {}, amt = ((d.tdoc || {}).ae || {}).amt || 0, full = r10(amt / tdShare(k));
+      const hd = `<div class="dsheet"><div class="tm-ext"><b>${esc(k.recFrom)}</b><span>${esc(x.src || '')}</span></div>`;
+      if (kind === 'tae') return hd + `<h4>APPROVED ESTIMATE</h4><p class="dc">${esc(x.file || '')} · ${esc(x.w || '')}</p>${kv4([['Your claim', S.claim.no], ['Vehicle', esc(pol.make + ' ' + pol.model + ' · ' + pol.plate)], ['Workshop', esc(d.garage || '—')], ['Liability', k.sc === 'D' ? '50%' : '100%']])}<table class="hist"><tr><th>Item</th><th style="text-align:right">Approved</th></tr>${lines(full).map(([a, b]) => `<tr><td>${a}</td><td style="text-align:right">${Q(b)}</td></tr>`).join('')}<tr><td><b>Total approved</b></td><td style="text-align:right"><b>${Q(full)}</b></td></tr>${k.sc === 'D' ? `<tr><td><b>Our 50% share</b></td><td style="text-align:right"><b>${Q(amt)}</b></td></tr>` : ''}</table></div>`;
+      return hd + `<h4>REPAIR LETTER</h4><p class="dc">${esc(x.file || '')} · ${esc(x.w || '')}</p>${kv4([['To', 'Al Koot Insurance & Reinsurance'], ['Your claim', S.claim.no], ['Vehicle', esc(pol.make + ' ' + pol.model + ' · ' + pol.plate)], ['Workshop', esc(d.garage || '—')]])}<p class="dn2">We accept liability${k.sc === 'D' ? ' for 50%' : ''} and approve the repair of the vehicle above at ${esc(d.garage || 'the workshop')} as per our approved estimate of ${Q(full)}. Please send the final invoice, the LPO and proof of payment for settlement.</p></div>`; }
+    return p(kind, k);
+  };
+  const NM = { rnl: k => rnlName(k), tae: () => 'TPI_approved_estimate.pdf', trl: () => 'TPI_repair_letter.pdf' };
+  document.addEventListener('click', e => { const t = e.target.closest('[data-doc]'); if (!t || !NM[t.dataset.doc]) return; const b = document.querySelector('#evbox .dvh b'); if (b) b.textContent = NM[t.dataset.doc](curKid()); });
 })();
 
 // ───────────────────────────── queues
