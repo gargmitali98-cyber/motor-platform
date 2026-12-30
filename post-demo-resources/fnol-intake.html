@@ -1309,6 +1309,9 @@ const POLS = [JSON.parse(JSON.stringify(POLICY)),
   mkPol(27, 'Abdulla Al Kuwari', 'Toyota', 'Camry', '2023', '300512', 98000, '2026-03-12'),
   mkPol(28, 'Fatima Al Emadi', 'Hyundai', 'Sonata', '2022', '417733', 76000, '2026-05-08'),
   mkPol(29, 'Mohammed Al Hajri', 'Nissan', 'Patrol', '2023', '562201', 185000, '2026-02-03'),
+  mkPol(30, 'Noura Al Mannai', 'Lexus', 'RX 350', '2024', '730918', 215000, '2026-01-15'),
+  mkPol(31, 'Yousef Al Khulaifi', 'GMC', 'Yukon', '2022', '614470', 160000, '2026-04-02'),
+  mkPol(32, 'Aisha Al Sada', 'Honda', 'Accord', '2021', '288316', 64000, '2026-06-21'),
 ];
 function selectPolicy(v) {
   const s = String(v || '').trim().toLowerCase();
@@ -1969,6 +1972,12 @@ const SMP = [
     desc: 'Vehicle 509921 ran a red light and hit vehicle 417733 on the driver side.', parties: [ODP('Not at fault', 'Yes', { damages: 'Driver-side doors and mirror' }), TPP('At fault', 'Omar Haddad', '509921', 'Nissan', 'Altima', 'Al Khaleej Takaful')], ops: { 0: [['to', 'tpi'], ['act', 'tm_ack'], ['act', 'tm_rem'], ['set', 'aeAmt', '6420'], ['act', 'td_ae']] } },
   { n: 230, pol: 29, ch: 'Phone call', rep: '2026/44981', d: '2026-12-28', t: '04:20', city: 'Al Wakrah', street: 'Al Wakrah Main Road', st: 'Al Wakrah Police Station', acc: ['Theft', 'Theft of parts', '', 'Residential road', '', ''],
     desc: 'Both headlamps and the front grille of vehicle 562201 were stolen overnight. Police identified the offender from a neighbour camera.', parties: [{ ptype: CRM, partsYN: 'Yes', parts: ['Headlamps', 'Grille'], driven: 'No', offId: 'Yes', offName: 'Faisal Rashid Al Naimi', rec: 'Yes', totalLoss: 'No', damages: 'Both headlamps and the front grille missing' }], ops: { 0: [['to', 'rec']] } },
+  { n: 231, pol: 30, ch: 'Phone call', rep: '2026/44986', d: '2026-12-28', t: '23:40', city: 'Doha', street: 'Lusail Expressway', st: 'Lusail Police Station', acc: ['Theft', 'Theft of vehicle', '', 'Parking area', '', ''],
+    desc: 'Vehicle 730918 was stolen from a mall car park. The police found it two days later with front-end damage.', parties: [{ ptype: CRM, recovered: 'Not known yet', keys: 'Both keys', offId: 'Not yet', rec: 'Not known yet', totalLoss: 'No' }], ops: { 0: [['to', 'police'], ['act', 'police_found'], ['to', 'est']] } },
+  { n: 232, pol: 31, ch: 'WhatsApp Business', rep: '2026/44990', d: '2026-12-18', t: '01:15', city: 'Al Rayyan', street: 'Al Shamal Road', st: 'Al Rayyan Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Highway', '614470', ''],
+    desc: 'Vehicle 614470 left the road and hit a lamp post. The blood test in the police report arrived after the repair had started.', parties: [ODP('At fault', 'No', { damages: 'Front bumper, bonnet, radiator' })], ops: { 0: [['to', 'delivery'], ['mod', 'legal', { btype: 'Driving under the influence', evid: 'police_blood_test.pdf', reason: 'Police report — driver under the influence; repair already under way' }], ['to', 'rec']] } },
+  { n: 233, pol: 32, ch: 'E-mail', rep: '2026/44993', d: '2026-12-26', t: '17:05', city: 'Doha', street: 'C Ring Road', st: 'Doha Police Station', acc: ['Collision with fixed object', 'Loss of control', 'Clear', 'Main road', '288316', ''],
+    desc: 'Vehicle 288316 scraped a barrier. Cash was offered; the insured later chose a repair.', parties: [ODP('At fault', 'No', { damages: 'Left doors and rear wing' })], ops: { 0: [['to', 'survey'], ['set', 'decision', 'Cash settlement'], ['n', 1], ['act', 'cash_next'], ['act', 'cash_next'], ['act', 'cash_next'], ['act', 'cash_next'], ['act', 'cash_rep']] } },
 ];
 const DRAFTS = [
   { n: 217, pol: 16, ch: 'E-mail', rep: '', inc: { date: '2026-12-27', city: 'Doha' }, acc: {}, parties: [{}, {}] },
