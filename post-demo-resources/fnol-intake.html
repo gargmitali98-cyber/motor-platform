@@ -543,6 +543,15 @@ details.fold3>summary{cursor:pointer;font-weight:600;font-size:14px;text-transfo
 .tm-ext{display:flex;justify-content:space-between;border-bottom:2px solid #101828;padding-bottom:8px;margin-bottom:10px}.tm-ext span{color:#667085;font-size:12px}
 .fld textarea.tm-ta{min-height:340px;height:auto}
 .tm-dir{white-space:nowrap}
+.rxtabs{display:flex;gap:4px;border-bottom:1px solid #eaecf0;margin:4px 0 14px}
+.rxtabs button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:#475467;padding:10px 14px;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;display:flex;gap:8px;align-items:center}
+.rxtabs button span{font-size:12px;font-weight:600;background:#f2f4f7;color:#475467;border-radius:10px;padding:1px 8px}
+.rxtabs button.on{color:#1677c9;border-bottom-color:#1677c9}.rxtabs button.on span{background:#e8f1fb;color:#1677c9}
+.rx .qhd .btn{margin-left:12px}
+.rxh{display:flex;align-items:center;gap:10px;margin:6px 0 14px}.rxh h1{font-size:22px;margin:0}
+.rxacts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end;margin-top:14px}
+.rxrole{font-size:11px;color:#667085;margin:0 8px 0 -4px}
+.rx .crumb .link{font-size:inherit;padding:0}
 </style>
 </head>
 <body>
@@ -1299,6 +1308,7 @@ const POLS = [JSON.parse(JSON.stringify(POLICY)),
   mkPol(26, 'Priya Nair', 'Kia', 'Sportage', '2022', '129087', 72000, '2026-04-19'),
   mkPol(27, 'Abdulla Al Kuwari', 'Toyota', 'Camry', '2023', '300512', 98000, '2026-03-12'),
   mkPol(28, 'Fatima Al Emadi', 'Hyundai', 'Sonata', '2022', '417733', 76000, '2026-05-08'),
+  mkPol(29, 'Mohammed Al Hajri', 'Nissan', 'Patrol', '2023', '562201', 185000, '2026-02-03'),
 ];
 function selectPolicy(v) {
   const s = String(v || '').trim().toLowerCase();
@@ -1741,9 +1751,9 @@ function addPartySave(m) {
 // ───────────────────────────── actions
 const ACT = {
   alloc_send: k => { const d = k.data; if (!d.garage || !d.surveyor) return toast('Choose the garage and the surveyor.'); d.sent = 1; d.tlNo = 'AK-TL-2026-' + rn(); T(k, 'Request and transfer letter sent', d.garage + ' · surveyor ' + d.surveyor + ' · ' + d.stype);
-    if (k.kind === 'OD' && ['B1', 'B2', 'D'].includes(k.sc) && k.rec !== 'No' && k.recFrom && !k.recs.length && !tpiK(k)) { T(k, 'Recovery notification letter sent', 'One PDF — letter, policy schedule and police report · to ' + k.recFrom); addRec(k, k.recIns ? '1A' : '1B', k.recFrom, k.recIns ? 'Parked — TPI notified' : 'Registered'); } },
+    if (k.kind === 'OD' && ['B1', 'B2', 'D'].includes(k.sc) && k.rec !== 'No' && k.recFrom && !rnlDone(k) && !tpiK(k)) { T(k, 'Recovery notification letter sent', 'One PDF — letter, policy schedule and police report · to ' + k.recFrom); recNotified(k); } },
   alloc_sv: k => { const d = k.data; if (!d.surveyor) return toast('Choose the surveyor.'); d.sent = 1; d.garage = ''; k.path = 'tl'; T(k, 'Surveyor allocated for the total loss report', 'Garage skipped by the Claims Handler · ' + d.surveyor + ' · ' + d.stype);
-    if (k.kind === 'OD' && ['B1', 'B2', 'D'].includes(k.sc) && k.rec !== 'No' && k.recFrom && !k.recs.length) { T(k, 'Recovery notification letter sent', 'One PDF — letter, policy schedule and police report · to ' + k.recFrom); addRec(k, k.recIns ? '1A' : '1B', k.recFrom, k.recIns ? 'Parked — TPI notified' : 'Registered'); }
+    if (k.kind === 'OD' && ['B1', 'B2', 'D'].includes(k.sc) && k.rec !== 'No' && k.recFrom && !rnlDone(k)) { T(k, 'Recovery notification letter sent', 'One PDF — letter, policy schedule and police report · to ' + k.recFrom); recNotified(k); }
     fin(k, 'alloc'); },
   sv_gar: k => { k.sev = 'Major'; k.path = 'repair'; resetGarage(k, '', 'Surveyor found the vehicle repairable — send to a garage', 'Surveyor'); k.data.decision = null; },
   alloc_rej: k => { const d = k.data; d.rej = 'Rejected by ' + d.garage + ' — no capacity this week. Choose another garage.'; T(k, 'Garage rejected the job', 'No capacity this week', 'Garage'); d.sent = 0; d.garage = OPT.garage.find(g => g !== d.garage); },
@@ -1957,6 +1967,8 @@ const SMP = [
     desc: 'Vehicle 300512 waiting at the signal was hit from behind by vehicle 448190.', parties: [ODP('Not at fault', 'Yes', { damages: 'Rear bumper and boot lid' }), TPP('At fault', 'Khalid Al Sulaiti', '448190', 'Toyota', 'Corolla', 'Doha Insurance Group')], ops: { 0: [['to', 'tpiMail']] } },
   { n: 229, pol: 28, ch: 'E-mail', rep: '2026/44925', d: '2026-12-24', t: '13:35', city: 'Al Rayyan', street: 'Al Luqta Street', st: 'Al Rayyan Police Station', acc: ['Vehicle collision', 'Side impact', 'Clear', 'Intersection / signal', '509921', 'Running a red light'],
     desc: 'Vehicle 509921 ran a red light and hit vehicle 417733 on the driver side.', parties: [ODP('Not at fault', 'Yes', { damages: 'Driver-side doors and mirror' }), TPP('At fault', 'Omar Haddad', '509921', 'Nissan', 'Altima', 'Al Khaleej Takaful')], ops: { 0: [['to', 'tpi'], ['act', 'tm_ack'], ['act', 'tm_rem'], ['set', 'aeAmt', '6420'], ['act', 'td_ae']] } },
+  { n: 230, pol: 29, ch: 'Phone call', rep: '2026/44981', d: '2026-12-28', t: '04:20', city: 'Al Wakrah', street: 'Al Wakrah Main Road', st: 'Al Wakrah Police Station', acc: ['Theft', 'Theft of parts', '', 'Residential road', '', ''],
+    desc: 'Both headlamps and the front grille of vehicle 562201 were stolen overnight. Police identified the offender from a neighbour camera.', parties: [{ ptype: CRM, partsYN: 'Yes', parts: ['Headlamps', 'Grille'], driven: 'No', offId: 'Yes', offName: 'Faisal Rashid Al Naimi', rec: 'Yes', totalLoss: 'No', damages: 'Both headlamps and the front grille missing' }], ops: { 0: [['to', 'rec']] } },
 ];
 const DRAFTS = [
   { n: 217, pol: 16, ch: 'E-mail', rep: '', inc: { date: '2026-12-27', city: 'Doha' }, acc: {}, parties: [{}, {}] },
@@ -3082,7 +3094,7 @@ Object.assign(ACT, {
     d.rnlNo = 'RNL-' + S.claim.no.slice(-4) + '-' + k.id.slice(-2); d.tmDue = wdPlus(isoPlus(0), 5);
     tmPush(k, { dir: 'out', kind: 'rnl', to: mailTo(k), cc: d.mcc, sub: d.msub, body: d.mbody, att: [['Recovery Notification Letter — ' + rnlName(k), 'Letter + policy schedule + police report', 'rnl']].concat(d.mph === 'No' ? [] : [['FNOL photos', 'Images shared at FNOL', '']]) });
     T(k, 'Recovery notification e-mailed to the TPI', d.rnlNo + ' · ' + k.recFrom + ' · incident and garage details · reply due ' + fmtD(d.tmDue));
-    if (!k.recs.length) addRec(k, '1A', k.recFrom, 'Parked — TPI notified'); fin(k, 'tpiMail'); },
+    recNotified(k); fin(k, 'tpiMail'); },
   tm_ack: k => { k.data.ack = stamp(0); tmPush(k, { dir: 'in', from: k.recFrom, sub: 'RE: ' + (k.data.msub || 'Recovery notification'), body: 'We acknowledge your notification. Our surveyor will inspect the vehicle at ' + (k.data.garage || 'your garage') + '.' }); T(k, 'Acknowledgement received from the TPI', 'Survey planned at the garage', 'TPI'); },
   tm_rem: k => { const d = k.data; d.rem = (d.rem || 0) + 1; tmPush(k, { dir: 'out', to: mailTo(k), sub: 'Reminder ' + d.rem + ' — ' + (d.msub || 'Recovery notification'), body: 'Reminder: please send your approved estimate and repair letter for ' + S.claim.no + '.' }); T(k, 'Reminder ' + d.rem + ' e-mailed to the TPI', [48, 72, 96][d.rem - 1] + ' working hours', 'System'); },
   tm_in: k => { tmPush(k, { dir: 'in', from: k.recFrom, sub: 'RE: ' + (k.data.msub || 'Recovery notification') + ' — approval', body: 'Please find our approved estimate and repair letter attached.', att: [['TPI_approved_estimate.pdf', 'Approved estimate', 'tae'], ['TPI_repair_letter.pdf', 'Repair letter', 'trl']] });
@@ -3109,6 +3121,435 @@ Object.assign(ACT, {
   const NM = { rnl: k => rnlName(k), tae: () => 'TPI_approved_estimate.pdf', trl: () => 'TPI_repair_letter.pdf' };
   document.addEventListener('click', e => { const t = e.target.closest('[data-doc]'); if (!t || !NM[t.dataset.doc]) return; const b = document.querySelector('#evbox .dvh b'); if (b) b.textContent = NM[t.dataset.doc](curKid()); });
 })();
+
+// ───────────────────────────── steps9 — Recovery module: claim drawer tab + Recovery page
+// outbound (1A/1B/1C), direct claim, FAC outward, FAC inward, reinsurance outward.
+// System creates outbound / FAC outward / reinsurance cases the moment they are identified; direct claim and FAC inward are created by hand.
+// A case can exist with missing documents (Incomplete documents flag); every e-mail needs the full pack.
+S.rc = {}; S.rx = { t: 'out', b: 'all', s: '', id: null, nw: null, f: {} }; S.dcIn = []; S.fiIn = [];
+const RXT = [['out', 'Outbound'], ['dc', 'Direct claim'], ['fo', 'FAC outward'], ['fi', 'FAC inward'], ['ri', 'Reinsurance outward']];
+const RX_INS = ['Qatar Insurance Company (QIC)', 'Doha Insurance Group', 'Al Khaleej Takaful', 'Qatar General Insurance', 'Damaan Islamic Insurance', 'Qatar Islamic Insurance'];
+const rcs = id => S.rc[id] || (S.rc[id] = { up: {}, mail: [], log: [] });
+const withC = (C, f) => { const o = S.claim; S.claim = C; try { return f(); } finally { S.claim = o; } };
+const rxDone = s => /^Closed|^Recovered|^Settled|^Paid/.test(s || '');
+const rxTag = s => [s, /written off|Not payable|Rejected/.test(s) ? 'n' : rxDone(s) ? 'g' : /Disputed|overdue/i.test(s) ? 'r' : /To send|Partially|To verify|HoC|CC check|Liability|Ready/.test(s) ? 'a' : 'b'];
+const rxLog = (id, t, s = '', by = 'Claims Handler') => rcs(id).log.push({ t, s, by, w: stamp() });
+const rxMail = (id, m) => rcs(id).mail.push(Object.assign({ w: stamp(0) }, m));
+const odParty = C => C.f.parties.find(p => p.role === 'Own vehicle') || {};
+
+// ── outbound: the system registers the case the moment it is identified (claim registration), not after closure
+function autoRecs(C) {
+  if (!C.posted) return;
+  withC(C, () => C.kids.forEach(k => {
+    const od = k.kind === 'OD' && ['B1', 'B2', 'D'].includes(k.sc) && k.rec !== 'No', crm = k.kind === 'CRM' && k.rec === 'Yes';
+    if ((od || crm) && k.recFrom && !k.recs.length) {
+      const r = addRec(k, k.recIns ? '1A' : '1B', k.recFrom, 'Identified'); r.auto = 1;
+      T(k, 'Recovery identified by the system', (crm ? 'Offender identified by the police' : 'Insured ' + (k.sc === 'D' ? 'partly' : 'not') + ' at fault') + ' · documents pending', 'System');
+    }
+  }));
+}
+(() => { const p = doPost; doPost = function () { const r = p.apply(this, arguments); try { autoRecs(S.claim); } catch (e) { } return r; }; })();
+function recNotified(k) {
+  let r = k.recs.find(x => (x.type === '1A' || x.type === '1B') && openRec(x));
+  if (!r) r = addRec(k, k.recIns ? '1A' : '1B', k.recFrom, 'Registered');
+  r.st = r.type === '1A' ? 'Parked — TPI notified' : 'Registered'; r.rnl = stamp(0); k.data.rnlSent = 1; return r;
+}
+const rnlDone = k => !!k.data.rnlSent;
+
+// recovery pack — read from the claim journey; anything missing can be uploaded on the case (or on the claim step)
+function outPack(C, k, r) {
+  return withC(C, () => {
+    const d = k.data, up = rcs(r.no).up, ku = d.up || {}, steps = stepsOf(k), rp = steps.includes('repair'), td = d.tdoc || {};
+    const U = c => up[c] || ku['rx_' + c], it = (c, label, ok, sub, doc) => ({ c, label, ok: !!(ok || U(c)), sub: ok ? sub : U(c) ? 'Uploaded · ' + U(c) : 'Missing', doc: ok ? doc : '' });
+    const L = [];
+    if (r.type === '1C') L.push(it('lgl', 'Legal verdict / policy breach evidence', k.legal && (k.legal.verdict || k.legal.type), k.legal ? esc(k.legal.verdict || k.legal.type || '') : '', ''));
+    else L.push(it('rnl', 'Recovery notification letter', r.rnl || rnlDone(k), (d.rnlNo || 'Sent') + (r.rnl ? ' · ' + r.rnl : ''), d.rnlNo ? 'rnl' : ''));
+    if (r.type === '1A') { const late = k.done.includes('tpi') && !td.ae && !d.tpiAmt; L.push(Object.assign(it('tpi', 'TPI approval and approved estimate', td.ae || d.tpiAmt || late, late ? 'Not received — Al Koot survey is the basis' : 'Approved estimate ' + Q(d.tpiAmt || (td.ae || {}).amt), td.ae ? 'tae' : ''), late ? { na: 1 } : {})); }
+    if (steps.includes('survey')) L.push(it('sr', 'Survey report', k.done.includes('survey'), 'RPT-' + C.no.slice(-4), 'sr'));
+    if (rp) { L.push(it('lpo', 'LPO 1 and Final LPO', d.flpo, (d.lpoNo || '') + ' · ' + (d.flpo || ''), 'flpo')); L.push(it('inv', 'Approved invoice', d.invNo && d.flpo, d.invNo || '', '')); }
+    else if (r.type !== '1C') L.push(it('stl', 'Settlement approval', k.paid > 0 || d.cofNo || k.done.includes('tlAppr'), d.cofNo ? 'Cash offer ' + d.cofNo : 'Approved', ''));
+    L.push(it('pop', rp ? 'Credit note to the garage (proof of payment)' : 'Proof of payment', d.cn && k.paid > 0, (d.cn || '') + ' · ' + Q(k.paid), 'rcn'));
+    if (r.type !== '1C') L.push(it('sub', 'Approved subrogation letter', k.paid > 0, 'Signed by the insured at payment', 'rsub'));
+    L.push(it('dn', 'Al Koot debit note', r.dn, (r.dn || '') + ' · ' + Q(r.amt), 'rdn'));
+    return L;
+  });
+}
+const packMiss = p => p.filter(x => !x.ok).length;
+function packRows(p, id, ctx, canUp) {
+  return p.map(x => doclRow(esc(x.label), x.sub, x.ok ? tagH([x.na ? 'Not applicable' : 'In pack', x.na ? 'n' : 'g']) : canUp ? `<button class="btn sm" data-rx="up:${id}:${x.c}">Upload</button>` : tagH(['Missing', 'r']), '')
+    .replace('<div class="docl">', x.ok && x.doc ? `<button class="docl" data-doc="${x.doc}" data-rxc="${ctx}" data-rxid="${id}">` : '<div class="docl">')
+    .replace(/<\/div>$/, x.ok && x.doc ? '</button>' : '</div>')).join('');
+}
+
+// ── rows for every type
+function outRow(C, k, r) {
+  const p = outPack(C, k, r), miss = rxDone(r.st) ? 0 : packMiss(p);
+  const next = rxDone(r.st) ? (r.st === 'Recovered – awaiting bulk settlement' ? 'Bulk settlement UTR' : '—') : !r.dn ? 'Debit note after the garage is paid' : r.st === 'To send' ? (miss ? 'Add missing documents' : 'Send demand e-mail') : r.st === 'Disputed' ? 'Resolve dispute' : 'Follow up · record payment';
+  return { id: r.no, t: 'out', C, k, r, claim: C.no, kid: k.id, cp: r.from, sub: RTYPE[r.type], amt: r.amt, got: r.recvd, st: r.st, miss, pack: p, next };
+}
+function foRows(C) {
+  const fp = FACP[polIdx(C)]; if (!fp || !C.posted) return [];
+  const paid = sumK(C, k => k.paid), resv = sumK(C, k => k.reserve), got = C.kids.reduce((a, k) => a + k.recs.reduce((b, r) => b + (r.recvd || 0), 0), 0), hv = Math.max(paid, resv) >= HVN;
+  const L = fp.kind === 'co' ? fp.fol.map(([n, s]) => [n, s, 'Co-insurer (follower)']) : fp.re.map(([n, s]) => [n, s, 'Facultative reinsurer']);
+  return L.map(([n, s, role], i) => {
+    const id = 'AK-FAO-' + C.no.slice(-5) + '-' + (i + 1), rc = rcs(id), dn = r10(paid * s / 100), cn = r10(got * s / 100);
+    if (paid > 0 && !rc.dn) { rc.dn = 'AK-DN-2026-' + rn(); rxLog(id, 'Debit note raised on payment', rc.dn + ' · ' + Q(dn), 'System'); }
+    if (!rc.id) { rc.id = stamp(0); rxLog(id, 'FAC outward recovery identified', fp.slip + ' · ' + n + ' ' + s + '%', 'System'); }
+    const sr = C.kids.some(k => withC(C, () => stepsOf(k).includes('survey')));
+    const pack = [
+      { c: 'adv', label: 'Loss advice to ' + (fp.kind === 'co' ? 'the co-insurer' : 'the reinsurer'), ok: 1, sub: 'Sent by the system at registration · ' + rc.id },
+      fp.kind === 'co' && hv ? { c: 'hvn', label: 'High-value notice (' + Q(HVN) + ' or more)', ok: !!C.facNotice || !!rc.up.hvn, sub: C.facNotice ? esc(C.facNotice) : rc.up.hvn ? 'Uploaded · ' + rc.up.hvn : 'Missing' } : null,
+      sr ? { c: 'sr', label: 'Survey report', ok: C.kids.some(k => k.done.includes('survey')) || !!rc.up.sr, sub: rc.up.sr ? 'Uploaded · ' + rc.up.sr : 'RPT-' + C.no.slice(-4), doc: C.kids.some(k => k.done.includes('survey')) ? 'sr' : '' } : null,
+      { c: 'pop', label: 'Proof of payment', ok: paid > 0 || !!rc.up.pop, sub: paid > 0 ? 'Paid ' + Q(paid) : rc.up.pop ? 'Uploaded · ' + rc.up.pop : 'Missing' },
+      { c: 'dn', label: 'Al Koot debit note', ok: !!rc.dn, sub: rc.dn ? rc.dn + ' · ' + Q(dn) : 'Raised when Al Koot pays', doc: rc.dn ? 'rdn' : '' }].filter(Boolean).map(x => Object.assign({ c: x.c }, x, { ok: !!x.ok }));
+    const due = dn - cn, st = rc.st || (paid > 0 ? 'To send' : 'Identified'), miss = rxDone(st) ? 0 : packMiss(pack);
+    return { id, t: 'fo', C, claim: C.no, kid: C.kids[0].id, cp: n, sub: role + ' · ' + s + '%', share: s, role, slip: fp.slip, amt: due, dnAmt: dn, cnAmt: cn, got: rc.got || 0, st, miss, pack, hv, kind: fp.kind,
+      next: rxDone(st) ? '—' : st === 'Identified' ? 'Debit note when Al Koot pays' : st === 'To send' ? (miss ? 'Add missing documents' : 'Send DN pack') : 'Record receipt' };
+  });
+}
+function riRow(C) {
+  if (!C.posted) return null;
+  const id = 'AK-RIR-' + C.no.slice(-5), rc = rcs(id), n = C.kids.flatMap(k => riNotes(k).map(x => Object.assign({ kid: k.id }, x))), net = n.reduce((a, x) => a + x.amt, 0), paid = sumK(C, k => k.paid);
+  if (!rc.id) { rc.id = stamp(0); rxLog(id, 'Reinsurance recovery identified', QS.name + ' · ' + XOLN, 'System'); }
+  const unsent = n.length - (rc.sentN || 0);
+  const st = rc.closed ? 'Settled' : !n.length ? 'Identified' : unsent > 0 ? 'To send' : rc.got >= net && net > 0 ? 'Settled' : 'Awaiting settlement';
+  const pack = [
+    { c: 'adv', label: 'Loss advice to the reinsurers', ok: true, sub: 'Sent by the system at registration · ' + rc.id },
+    { c: 'pop', label: 'Proof of payment', ok: paid > 0 || !!rc.up.pop, sub: paid > 0 ? 'Paid ' + Q(paid) : rc.up.pop ? 'Uploaded · ' + rc.up.pop : 'Missing' },
+    { c: 'sr', label: 'Survey report / assessment', ok: C.kids.some(k => k.done.includes('survey') || k.done.includes('bcase')) || !!rc.up.sr, sub: rc.up.sr ? 'Uploaded · ' + rc.up.sr : 'On the claim' },
+    { c: 'notes', label: 'Debit / credit notes', ok: n.length > 0, sub: n.length ? n.length + ' notes · net ' + Q(net) : 'Raised on payment / recovery' }];
+  const miss = rxDone(st) ? 0 : packMiss(pack);
+  return { id, t: 'ri', C, claim: C.no, kid: C.kids[0].id, cp: QS.panel.map(p => p[0]).join(', ') + (n.some(x => x.treaty === XOLN) ? ', XoL panel' : ''), sub: QS.name, amt: net, got: rc.got || 0, st, miss, pack, notes: n, unsent,
+    next: st === 'Identified' ? 'Notes raised on payment' : st === 'To send' ? (miss ? 'Add missing documents' : 'Send notes to reinsurers') : st === 'Settled' ? '—' : 'Record settlement' };
+}
+const DCDOCS = [['tcl', 'TPI claim letter'], ['pr', 'Police report'], ['reg', 'TP vehicle registration'], ['est', 'TPI approved estimate / repair invoice'], ['pay', 'TPI proof of payment to the garage'], ['sub', 'Subrogation letter from the TP owner']];
+const FIDOCS = [['adv', 'Leader claim advice'], ['slip', 'FAC slip / placement'], ['sr', 'Survey report'], ['stl', 'Leader settlement proof'], ['ldn', 'Leader debit note']];
+function dcRowM(x) {
+  const pack = DCDOCS.map(([c, l]) => ({ c, label: l, ok: !!x.up[c], sub: x.up[c] ? 'Uploaded · ' + x.up[c] : 'Missing' })), miss = rxDone(x.st) ? 0 : packMiss(pack);
+  return { id: x.no, t: 'dc', x, C: S.claims.find(c => c.no === x.claim), claim: x.claim, cp: x.tpi, sub: 'Claim against Al Koot · ' + x.owner, amt: x.agreed || x.amt, got: x.paidOut || 0, st: x.st, miss, pack,
+    next: { Registered: 'Check liability', 'Liability confirmed': 'Agree amount', 'CC check': 'Claims Controller check', 'HoC approval': 'Head of Claims approval', 'Approved — CN raised': miss ? 'Add missing documents' : 'Send settlement e-mail', 'Awaiting payment': 'Finance records payment' }[x.st] || '—' };
+}
+function dcJourney(C) { return C.kids.filter(k => k.dc).map(k => ({ id: k.dc.no, t: 'dc', C, k, j: 1, claim: C.no, kid: k.id, cp: k.dc.from, sub: 'Direct claim — processed on child claim -' + k.id.slice(-2), amt: k.dc.cn ? k.dc.amt : k.amt, got: /settled/.test(k.dc.st) ? k.dc.amt : 0, st: k.dc.st, miss: 0, pack: [], next: rxDone(k.dc.st) ? '—' : 'On the claim journey' })); }
+function fiRowM(x) {
+  const pack = FIDOCS.map(([c, l]) => ({ c, label: l, ok: !!x.up[c], sub: x.up[c] ? 'Uploaded · ' + x.up[c] : 'Missing' })), miss = rxDone(x.st) || /^Closed/.test(x.st) ? 0 : packMiss(pack);
+  return { id: x.no, t: 'fi', x, claim: '', cp: x.leader, sub: 'Al Koot share ' + x.share + '% · ' + x.slip, amt: x.amt, got: x.paidOut || 0, st: x.st, miss, pack,
+    next: { Registered: 'Verify against the slip', 'HoC approval': 'Head of Claims approval', 'Approved — CN raised': miss ? 'Add missing documents' : 'Send settlement e-mail', 'Awaiting payment': 'Finance records payment', 'Not payable': miss ? 'Add missing documents' : 'Send decline e-mail' }[x.st] || '—' };
+}
+function rxRows(t, C0) {
+  const cl = C0 ? [C0] : S.claims;
+  if (t === 'out') { const o = []; cl.forEach(C => { if (!C.posted) return; autoRecs(C); C.kids.forEach(k => k.recs.forEach(r => o.push(outRow(C, k, r)))); }); return o; }
+  if (t === 'fo') return cl.flatMap(foRows);
+  if (t === 'ri') return cl.map(riRow).filter(Boolean);
+  if (t === 'dc') return S.dcIn.filter(x => !C0 || x.claim === C0.no).map(dcRowM).concat(cl.flatMap(dcJourney));
+  return C0 ? [] : S.fiIn.map(fiRowM);
+}
+const rxFind = id => { for (const [t] of RXT) { const r = rxRows(t).find(x => x.id === id); if (r) return r; } return null; };
+
+// ── journey: recovery step shows the pack; the demand goes only when it is complete
+(() => {
+  const pb = STEP.rec.body, pa = STEP.rec.acts;
+  STEP.rec.body = (k, dn) => { const h = pb(k, dn), r = k.recs.find(x => x.st === 'To send'); if (dn || !r) return h;
+    const p = outPack(S.claim, k, r), m = p.filter(x => !x.ok);
+    return h + `<div class="sub" style="margin-top:16px">Recovery pack · ${p.length - m.length} of ${p.length}</div>` + (m.length ? `<div class="dinfo a"><div><b>Incomplete documents</b>The case is registered; the demand e-mail goes only when every document is in the pack.</div></div>` : '')
+      + p.map(x => x.ok ? doclRow(esc(x.label), x.sub, tagH([x.na ? 'Not applicable' : 'In pack', x.na ? 'n' : 'g'])) : upRow(k, 'rx_' + x.c, x.label, 1)).join(''); };
+  STEP.rec.acts = k => { const r = k.recs.find(x => x.st === 'To send'); if (r && packMiss(outPack(S.claim, k, r))) return RA('CH', 'Send demand and debit note', 'rec_sent', { dis: 1 }); return pa(k); };
+  const rs = ACT.rec_sent;
+  ACT.rec_sent = function (k) { const r = k.recs.find(x => x.st === 'To send'); if (!r) return rs.apply(this, arguments); const p = outPack(S.claim, k, r);
+    if (packMiss(p)) return toast('Recovery pack incomplete — add the missing documents first.');
+    rxMail(r.no, demandMail(S.claim, k, r, p)); rs.apply(this, arguments); r.due = isoPlus(14); };
+})();
+const rxTo = r => r.type === '1C' ? r.from + ' — e-mail on the policy' : r.type === '1B' ? r.from + ' — address on the police report' : r.from + ' — recoveries mailbox (party master)';
+function demandBody(C, k, r) { return withC(C, () => { const v = vehOf(k), f = CF();
+  return ['Dear Sir / Madam,', '', `Our claim ${C.no} — accident on ${f.inc.date ? fmtD(f.inc.date) : '—'}, police report ${f.rep.number}.`, `Our insured: ${f.pol.name} · ${v.name} · ${v.plate}.`, '',
+    `Al Koot has settled this claim. Please pay ${Q(r.amt - (r.recvd || 0))} against debit note ${r.dn} within 14 days.`, r.type === '1A' ? 'The amount follows your approved estimate where received; otherwise our survey report.' : '', '',
+    'The full recovery pack is attached.', '', 'Regards,', 'Recovery team', 'Al Koot Insurance & Reinsurance'].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n'); }); }
+function demandMail(C, k, r, p, body) { return { dir: 'out', to: rxTo(r), sub: 'Recovery demand — ' + C.no + ' — ' + r.dn, body: body || demandBody(C, k, r), att: [['Recovery demand letter', 'Letter on Al Koot letterhead', 'rdl']].concat(p.filter(x => x.ok && !x.na).map(x => [x.label, x.sub.replace(/<[^>]+>/g, ''), x.doc || ''])) }; }
+
+// ── shell: Recovery page in the Claims Operation menu
+TABL.rec = 'Recovery'; SUBNAV[3][1] = 'rec';
+(() => {
+  const pg = go; go = function (m) { if (m !== 'rec') return pg(m); if (!S.tabs.includes(m)) S.tabs.push(m); S.mode = m; renderTabs(); renderSidebar(); document.getElementById('steps').style.display = 'none'; renderRec(); document.getElementById('content').scrollTop = 0; };
+  const ps = renderSidebar; renderSidebar = function () { ps(); if (S.mode === 'rec') document.querySelectorAll('.rail .sb-sub').forEach(el => el.classList.toggle('on', el.dataset.nav === 'rec')); };
+})();
+const rxCnt = t => rxRows(t).length;
+const RXB = {
+  out: [['all', 'All'], ['inc', 'Incomplete documents'], ['send', 'To send'], ['wait', 'Awaiting payment'], ['part', 'Partially recovered'], ['disp', 'Disputed'], ['done', 'Closed']],
+  dc: [['all', 'All'], ['inc', 'Incomplete documents'], ['act', 'In progress'], ['done', 'Closed']],
+  fo: [['all', 'All'], ['inc', 'Incomplete documents'], ['send', 'To send'], ['wait', 'Awaiting payment'], ['done', 'Closed']],
+  fi: [['all', 'All'], ['inc', 'Incomplete documents'], ['act', 'In progress'], ['done', 'Closed']],
+  ri: [['all', 'All'], ['inc', 'Incomplete documents'], ['send', 'To send'], ['wait', 'Awaiting settlement'], ['done', 'Settled']],
+};
+function rxIn(r, b) {
+  if (b === 'inc') return r.miss > 0;
+  if (b === 'send') return r.st === 'To send';
+  if (b === 'wait') return /^Awaiting payment|^Awaiting settlement/.test(r.st);
+  if (b === 'part') return /^Partially/.test(r.st);
+  if (b === 'disp') return r.st === 'Disputed';
+  if (b === 'done') return rxDone(r.st) || /written off|Not payable|Rejected|moved to TP/.test(r.st);
+  if (b === 'act') return !(rxDone(r.st) || /Closed/.test(r.st));
+  return true;
+}
+function renderRec() {
+  const c = document.getElementById('content'), x = S.rx;
+  if (x.nw) c.innerHTML = `<div class="cw rx">${x.nw === 'dc' ? newDc() : newFi()}</div>`;
+  else if (x.id) { const r = rxFind(x.id); c.innerHTML = `<div class="cw rx">${r ? rxCase(r) : '<div class="note">Case not found.</div>'}</div>`; }
+  else { c.innerHTML = `<div class="rx">${rxList()}</div>`; rxBody(); }
+}
+function rxList() {
+  const x = S.rx, B = RXB[x.t], all = rxRows(x.t);
+  const mk = x.t === 'dc' ? `<button class="btn sm pri" data-rx="new:dc">Register direct claim</button>` : x.t === 'fi' ? `<button class="btn sm pri" data-rx="new:fi">Register FAC inward claim</button>` : '';
+  return `<div class="crumb">Claims Operation &nbsp;›&nbsp; <b>Recovery</b></div><div class="qhd"><h1>Recovery</h1><div class="qs"><input type="text" data-rf="s" value="${esc(x.s)}" placeholder="Search case, claim or counterparty"></div>${mk}</div>`
+    + `<div class="rxtabs">${RXT.map(([t, l]) => `<button class="${x.t === t ? 'on' : ''}" data-rx="t:${t}">${l}<span>${rxCnt(t)}</span></button>`).join('')}</div>`
+    + `<div class="qbar"><div class="chips">${B.map(([b, l]) => `<button class="chip${x.b === b ? ' on' : ''}" data-rx="b:${b}">${l} · ${all.filter(r => rxIn(r, b)).length}</button>`).join('')}</div></div><div id="rxbody"></div>`;
+}
+function rxBody() {
+  const x = S.rx, el = document.getElementById('rxbody'); if (!el) return;
+  const rows = rxRows(x.t).filter(r => rxIn(r, x.b) && qMatch(x.s, [r.id, r.claim, r.cp, r.sub]));
+  const cpH = { out: 'Recover from', dc: 'Third-party insurer', fo: 'Co-insurer / reinsurer', fi: 'Leader', ri: 'Reinsurers' }[x.t];
+  el.innerHTML = rows.length ? `<table class="hist qt"><tr><th>Case</th><th>${x.t === 'fi' ? 'Leader ref' : 'Claim'}</th><th>${cpH}</th><th style="text-align:right">${x.t === 'dc' || x.t === 'fi' ? 'Payable' : 'Recoverable'}</th><th style="text-align:right">${x.t === 'dc' || x.t === 'fi' ? 'Paid' : 'Received'}</th><th>Status</th><th>Next</th></tr>${rows.map(r => `<tr class="r" data-rx="open:${r.id}">
+    <td class="nw"><b class="qlk">${esc(r.id)}</b>${r.miss ? `<div class="qst">${tagH(['Incomplete documents', 'r'])}</div>` : ''}</td>
+    <td class="nw">${x.t === 'fi' ? esc(r.x.lref) : esc(r.claim)}${r.kid ? `<div class="help">-${r.kid.slice(-2)}</div>` : ''}</td>
+    <td>${esc(r.cp)}<div class="help">${esc(r.sub)}</div></td>
+    <td class="nw" style="text-align:right">${r.amt ? Q(r.amt) : '—'}</td><td class="nw" style="text-align:right">${r.got ? Q(r.got) : '—'}</td>
+    <td class="nw">${tagH(rxTag(r.st))}</td><td class="help">${esc(r.next)}</td></tr>`).join('')}</table>` : `<div class="note" style="padding:20px 4px">No ${RXT.find(t => t[0] === x.t)[1].toLowerCase()} cases${x.b !== 'all' ? ' in this filter' : ''}.</div>`;
+}
+
+// ── case page
+const rxIn2 = (f, label, o = {}) => `<div class="fld${o.full ? ' full' : ''}"><label>${label}${o.req ? ' <i>*</i>' : ''}</label><input type="${o.type || 'text'}" data-rf="${f}" value="${esc(S.rx.f[f] != null ? S.rx.f[f] : o.def != null ? (S.rx.f[f] = o.def) : '')}"${o.ro ? ' readonly' : ''}></div>`;
+const rxSel = (f, label, opts, o = {}) => { if (S.rx.f[f] == null && o.def != null) S.rx.f[f] = o.def; return `<div class="fld"><label>${label}${o.req ? ' <i>*</i>' : ''}</label><select data-rf="${f}"><option value="">Select</option>${opts.map(v => `<option${S.rx.f[f] === v ? ' selected' : ''}>${esc(v)}</option>`).join('')}</select></div>`; };
+const rxBtn = (role, label, a, o = {}) => `${role && role !== 'Claims Handler' ? `<span class="rxrole">${esc(role)}</span>` : ''}<button class="btn sm${o.sec ? '' : ' pri'}" data-rx="${a}"${o.dis ? ' disabled' : ''}>${label}</button>`;
+const rxActs = h => `<div class="rxacts">${h}</div>`;
+function rxCompose(id, to, sub, body, att, btn, miss) {
+  const f = S.rx.f; if (f._for !== id) { S.rx.f = { _for: id, msub: sub, mbody: body }; }
+  return C2('Compose e-mail', `<div class="grid3">${rxIn2('mto', 'To', { def: to, ro: 1 })}${rxIn2('msub', 'Subject', { def: sub })}</div><div class="fld full" style="margin-top:12px"><label>Message</label><textarea class="tm-ta" data-rf="mbody" rows="12">${esc(S.rx.f.mbody)}</textarea></div>`
+    + `<div class="sub" style="margin-top:12px">Attachments · ${att.length}</div>` + att.map(a => doclRow(esc(a[0]), esc(a[1] || ''), null, '')).join('')
+    + (miss ? `<div class="dinfo a" style="margin-top:12px"><div><b>Incomplete documents</b>${miss} document${miss > 1 ? 's are' : ' is'} missing from the pack. The e-mail can be sent once the pack is complete.</div></div>` : '')
+    + rxActs(rxBtn('Claims Handler', btn, 'send:' + id, { dis: miss })));
+}
+const rxMails = id => { const m = rcs(id).mail; return m.length ? C2('E-mails · ' + m.length, m.slice().reverse().map(mailRow).join('')) : ''; };
+const rxLogCard = id => { const l = rcs(id).log; return l.length ? C2('Case history', `<ul class="tl">${l.slice().reverse().map(e => `<li><span class="ok">✓</span><div><b>${esc(e.t)}</b><div class="help">${esc(e.s || '')}${e.by ? ' · ' + esc(e.by) : ''}</div></div><span class="w">${e.w}</span></li>`).join('')}</ul>`) : ''; };
+const claimCard = (C, k) => C ? withC(C, () => { const f = C.f, v = k ? vehOf(k) : { name: f.pol.make + ' ' + f.pol.model, plate: f.pol.plate };
+  return C2('Claim', KV([['Claim', esc(C.no)], k ? ['Child claim', '-' + k.id.slice(-2) + ' · ' + esc(KSHORT[k.kind] || k.kind)] : null, ['Insured', esc(f.pol.name)], ['Policy', esc(f.pol.number)], ['Vehicle', esc(v.name + ' · ' + v.plate)], ['Police report', esc(f.rep.number)], ['Accident date', f.inc.date ? fmtD(f.inc.date) : '—']]) + `<button class="btn sm" style="width:100%;margin-top:10px" data-oc="${C.no}">Open claim</button>`); }) : '';
+const packCard = (r, canUp) => C2('Recovery pack · ' + (r.pack.length - packMiss(r.pack)) + ' of ' + r.pack.length, (r.miss ? `<div class="dinfo a"><div><b>Incomplete documents</b>The case is open with a flag. Upload what is missing — e-mails need the full pack.</div></div>` : '') + packRows(r.pack, r.id, r.C ? r.C.no + '|' + (r.kid || '') : '', canUp));
+const rxHead = (r, title) => `<div class="crumb">Claims Operation &nbsp;›&nbsp; <button class="link" data-rx="back">Recovery</button> &nbsp;›&nbsp; <b>${esc(r.id)}</b></div><div class="rxh"><h1>${esc(title)}</h1>${tagH(rxTag(r.st))}${r.miss ? tagH(['Incomplete documents', 'r']) : ''}</div>`;
+
+function rxCase(r) { return ({ out: caseOut, fo: caseFo, ri: caseRi, dc: r.j ? caseDcJ : caseDc, fi: caseFi })[r.t](r); }
+function caseOut(r) {
+  const { C, k } = r, R = r.r, rc = rcs(r.id), bal = R.amt - (R.recvd || 0), d = k.data, open = !rxDone(R.st) && !/moved to TP|written off/.test(R.st);
+  let act = '';
+  if (!R.dn) act = STAT(['Waiting for the garage payment', 'b'], 'The debit note is raised automatically once the garage (or payee) is paid.', 'Claim step now: ' + esc(withC(C, () => { const s = curStep(k); return s ? STEP[s].t : 'Closed'; })));
+  else if (R.st === 'To send') act = rxCompose(r.id, rxTo(R), 'Recovery demand — ' + C.no + ' — ' + R.dn, demandBody(C, k, R), demandMail(C, k, R, r.pack).att, 'Send demand e-mail', r.miss);
+  else if (R.st === 'Recovered – awaiting bulk settlement') act = C2('Bulk settlement', `<div class="grid3">${rxIn2('utr', 'Bulk UTR', { def: 'UTR' + rn(8), req: 1 })}</div>` + rxActs(rxBtn('Finance', 'Record bulk settlement', 'bulk:' + r.id)));
+  else if (rc.wo === 'Requested') act = C2('Write-off request', KV([['Balance', Q(bal)], ['Requested by', 'Claims Handler · ' + rc.woW]]) + rxActs(rxBtn('Head of Claims', 'Reject', 'wor:' + r.id, { sec: 1 }) + rxBtn('Head of Claims', 'Approve write-off', 'woa:' + r.id)));
+  else if (open && R.st === 'Disputed') act = C2('Dispute', KV([['Reason', esc(rc.disp || '—')]]) + rxActs(rxBtn('Claims Handler', 'Resolved — back to awaiting payment', 'undisp:' + r.id, { sec: 1 }) + (R.type === '1A' ? rxBtn('Claims Handler', 'TPI declines — recover from the TP', 'to1b:' + r.id, { sec: 1 }) : '') + rxBtn('Claims Handler', 'Write off balance', 'wo:' + r.id, { sec: 1 })));
+  else if (open) act = C2('Record payment', `<div class="grid3">${rxIn2('amt', 'Amount received', { type: 'number', def: bal, req: 1 })}${rxIn2('ref', 'Payment reference', { def: 'FT26' + rn(8) })}</div>`
+    + KV([['Balance', Q(bal)], ['Follow-up', R.due ? 'Every 14 days · next ' + fmtD(R.due) : 'Every 14 days'], ['Reminders sent', String(rc.rem || 0)]])
+    + rxActs(rxBtn('Claims Handler', 'Send reminder', 'rem:' + r.id, { sec: 1 }) + rxBtn('Claims Handler', 'Record dispute', 'disp:' + r.id, { sec: 1 }) + (R.recvd ? rxBtn('Claims Handler', 'Close with balance', 'wo:' + r.id, { sec: 1 }) : '') + rxBtn('Claims Handler', 'Record receipt', 'rcv:' + r.id)));
+  const cn = riNotes(k).filter(x => x.kind === 'CN' && x.ev === 'Recovery from ' + R.from);
+  const track = CHL([[1, 'Identified by the system', R.auto ? 'At claim registration' : 'Registered'], R.type !== '1C' ? [!!(r.pack.find(x => x.c === 'rnl') || {}).ok, 'Notification letter sent', R.rnl || ((r.pack.find(x => x.c === 'rnl') || {}).ok ? 'Uploaded to the case' : '')] : null, R.type === '1A' ? [k.done.includes('tpi'), 'TPI approval', d.tpiAmt ? Q(d.tpiAmt) : k.done.includes('tpi') ? 'Overdue — Al Koot survey' : 'Awaiting'] : null,
+    [!!R.dn, 'Garage paid — debit note raised', R.dn || ''], [!packMiss(r.pack), 'Recovery pack complete', (r.pack.length - packMiss(r.pack)) + ' of ' + r.pack.length], [!!rc.mail.length || !['To send', 'Identified', 'Registered'].includes(R.st) && !!R.dn, 'Demand sent', ''], [R.recvd > 0, 'Payment received', R.recvd ? Q(R.recvd) : ''], [rxDone(R.st) || /Closed/.test(R.st), 'Closed', /Closed/.test(R.st) ? R.st.replace('Closed – ', '') : '']].filter(Boolean));
+  return rxHead(r, RTYPE[R.type]) + MONEY('Recoverable', R.amt ? Q(R.amt) : 'Not raised yet', null, esc(R.from) + (R.basis ? ' · ' + esc(R.basis) : ''), META([['Claim', esc(C.no) + ' · -' + k.id.slice(-2)], ['Debit note', esc(R.dn || '—')], ['Received', Q(R.recvd)], ['Balance', Q(bal)]]))
+    + L2(packCard(r, open) + act + rxMails(r.id) + rxLogCard(r.id), C2('Case tracker', track) + claimCard(C, k) + (cn.length ? C2('Reinsurance credit notes', KV(cn.map(x => [x.party, Q(Math.abs(x.amt))]))) : ''));
+}
+function caseFo(r) {
+  const rc = rcs(r.id), C = r.C, bal = r.amt - r.got;
+  let act = '';
+  if (r.st === 'Identified') act = STAT(['Identified', 'b'], 'The debit note is raised automatically when Al Koot pays the claim.', 'Share of the reserve now: ' + Q(r10(sumK(C, k => k.reserve) * r.share / 100)));
+  else if (r.st === 'To send') act = rxCompose(r.id, r.cp + ' — claims mailbox (party master)', (r.kind === 'co' ? 'Co-insurance' : 'Facultative') + ' recovery — ' + C.no + ' — ' + r.slip,
+    ['Dear Sir / Madam,', '', `Claim ${C.no} on policy ${C.f.pol.number} (${r.slip}) has been paid by Al Koot as ${r.kind === 'co' ? 'leader' : 'cedant'}.`, `Your share ${r.share}%: debit note ${rc.dn} for ${Q(r.dnAmt)}${r.cnAmt ? ', less ' + Q(r.cnAmt) + ' from recoveries received' : ''}.`, `Net due: ${Q(r.amt)}.`, '', 'Regards,', 'Recovery team', 'Al Koot Insurance & Reinsurance'].join('\n'),
+    [['Debit note ' + rc.dn, Q(r.dnAmt)]].concat(r.pack.filter(x => x.ok && x.c !== 'dn').map(x => [x.label, x.sub])), 'Send DN pack', r.miss);
+  else if (!rxDone(r.st)) act = C2('Record receipt', `<div class="grid3">${rxIn2('amt', 'Amount received', { type: 'number', def: bal, req: 1 })}${rxIn2('ref', 'Payment reference', { def: 'FT26' + rn(8) })}</div>` + KV([['Balance', Q(bal)], ['Reminders sent', String(rc.rem || 0)]]) + rxActs(rxBtn('Claims Handler', 'Send reminder', 'rem:' + r.id, { sec: 1 }) + rxBtn('Claims Handler', 'Record receipt', 'rcv:' + r.id)));
+  return rxHead(r, 'FAC outward — ' + r.cp) + MONEY('Net due', Q(r.amt), null, r.role + ' · ' + r.share + '% · ' + esc(r.slip), META([['Claim', esc(C.no)], ['Debit note', esc(rc.dn || '—') + (r.dnAmt ? ' · ' + Q(r.dnAmt) : '')], ['Credit for recoveries', r.cnAmt ? Q(r.cnAmt) : '—'], ['Received', Q(r.got)]]))
+    + L2(packCard(r, !rxDone(r.st)) + act + rxMails(r.id) + rxLogCard(r.id), C2('Case tracker', CHL([[1, 'Identified by the system', 'At claim registration'], [!!rc.dn, 'Al Koot paid — debit note raised', rc.dn || ''], [!!rc.sent, 'DN pack sent', rc.sent || ''], [r.got > 0, 'Payment received', r.got ? Q(r.got) : ''], [rxDone(r.st), 'Closed', '']])) + claimCard(C));
+}
+function caseRi(r) {
+  const rc = rcs(r.id), C = r.C, n = r.notes, bal = r.amt - r.got;
+  const tbl = n.length ? `<table class="hist"><tr><th>Note</th><th>Treaty</th><th>Reinsurer</th><th>Event</th><th style="text-align:right">Amount</th><th>Sent</th></tr>${n.map((x, i) => `<tr><td class="nw">${x.kind} ${esc(x.no)}</td><td>${esc(x.treaty)}</td><td>${esc(x.party)}</td><td>${esc(x.ev)}</td><td style="text-align:right;white-space:nowrap">${x.amt < 0 ? '−' : ''}${Q(Math.abs(x.amt))}</td><td>${i < (rc.sentN || 0) ? tagH(['Sent', 'g']) : tagH(['To send', 'a'])}</td></tr>`).join('')}<tr><td colspan="4"><b>Net due from reinsurers</b></td><td style="text-align:right"><b>${Q(r.amt)}</b></td><td></td></tr></table>` : '<div class="help">No notes yet — debit notes are raised on every payment and credit notes on every recovery received.</div>';
+  let act = '';
+  if (r.st === 'To send') act = rxCompose(r.id, 'Reinsurance panel — treaty mailbox (party master)', 'Reinsurance notes — ' + C.no + ' — ' + QS.name,
+    ['Dear Reinsurers,', '', `Please find ${r.unsent} new note${r.unsent > 1 ? 's' : ''} for claim ${C.no} under ${QS.name}${n.some(x => x.treaty === XOLN) ? ' and ' + XOLN : ''}.`, `Net due from the panel to date: ${Q(r.amt)}.`, '', 'Regards,', 'Reinsurance team', 'Al Koot Insurance & Reinsurance'].join('\n'),
+    n.slice(rc.sentN || 0).map(x => [x.kind + ' ' + x.no, x.party + ' · ' + Q(Math.abs(x.amt))]).concat(r.pack.filter(x => x.ok && x.c !== 'notes').map(x => [x.label, x.sub])), 'Send notes to reinsurers', r.miss);
+  else if (r.st === 'Awaiting settlement') act = C2('Record settlement', `<div class="grid3">${rxIn2('amt', 'Amount settled', { type: 'number', def: bal, req: 1 })}${rxIn2('ref', 'Treaty account / reference', { def: 'Q4-2026 account' })}</div>` + rxActs(rxBtn('Reinsurance team', 'Record settlement', 'rcv:' + r.id)));
+  return rxHead(r, 'Reinsurance outward') + MONEY('Net due from reinsurers', Q(r.amt), null, esc(QS.name) + ' · ' + QS.ced * 100 + '% ceded · XoL per risk above ' + Q(RET), META([['Claim', esc(C.no)], ['Notes', String(n.length)], ['Settled', Q(r.got)], ['Al Koot share of the policy', Math.round(akShare(C) * 100) + '%']]))
+    + L2(packCard(r, !rxDone(r.st)) + C2('Notes', tbl) + act + rxMails(r.id) + rxLogCard(r.id), C2('Case tracker', CHL([[1, 'Identified by the system', 'Policy under ' + QS.name], [n.length > 0, 'Notes raised', n.length ? n.length + ' notes' : 'On payment / recovery'], [(rc.sentN || 0) > 0, 'Notes sent', rc.sentW || ''], [r.got > 0, 'Settlement recorded', r.got ? Q(r.got) : ''], [r.st === 'Settled', 'Settled', '']])) + claimCard(C));
+}
+function caseDcJ(r) {
+  return rxHead(r, 'Direct claim — ' + r.cp) + MONEY('Payable to the TPI', r.amt ? Q(r.amt) : '—', null, esc(r.sub), META([['Claim', esc(r.claim)], ['Status', esc(r.st)]]))
+    + L2(STAT(rxTag(r.st), 'This direct claim was registered on the claim and runs through its child-claim journey (survey, approval, credit note, payment).', '') , claimCard(r.C, r.k));
+}
+function caseDc(r) {
+  const x = r.x, C = r.C, f = S.rx.f; let act = '';
+  if (x.st === 'Registered') act = C2('Liability check', KV([['Police report', esc(x.pr)], ['Al Koot insured', C ? (odParty(C).fault || '—') : 'No matching claim']]) + rxActs(rxBtn('Claims Handler', 'Not liable — reject', 'dcrej:' + r.id, { sec: 1 }) + rxBtn('Claims Handler', 'Liability confirmed', 'dcliab:' + r.id)));
+  else if (x.st === 'Liability confirmed') act = C2('Agree the amount', `<div class="grid3">${rxIn2('agreed', 'Agreed amount', { type: 'number', def: x.amt, req: 1 })}</div>` + KV([['Claimed by the TPI', Q(x.amt)]]) + rxActs(rxBtn('Claims Handler', 'Send for approval', 'dcamt:' + r.id)));
+  else if (x.st === 'CC check' || x.st === 'HoC approval') { const role = x.st === 'CC check' ? 'Claims Controller' : 'Head of Claims'; act = C2(x.st, KV([['Agreed amount', Q(x.agreed)], ['Al Koot pays the TPI', 'Credit note raised on approval']]) + rxActs(rxBtn(role, 'Return', 'dcret:' + r.id, { sec: 1 }) + rxBtn(role, x.st === 'CC check' ? 'Check' : 'Approve', 'dcok:' + r.id))); }
+  else if (x.st === 'Approved — CN raised' || x.st === 'Rejected — to notify') { const rej = x.st !== 'Approved — CN raised';
+    act = rxCompose(r.id, x.tpi + ' — claims mailbox (party master)', (rej ? 'Direct claim declined — ' : 'Direct claim settlement — ') + x.ref,
+      ['Dear Sir / Madam,', '', `Your claim ${x.ref} for ${x.owner} (${x.plate}), police report ${x.pr}.`, rej ? 'Our review of the police report shows our insured was not liable, so the claim is declined.' : `We have approved ${Q(x.agreed)} and raised credit note ${x.cn}. Payment follows within 5 working days.`, '', 'Regards,', 'Claims team', 'Al Koot Insurance & Reinsurance'].join('\n'),
+      (rej ? [] : [['Credit note ' + x.cn, Q(x.agreed)]]), rej ? 'Send decline e-mail' : 'Send settlement e-mail', r.miss); }
+  else if (x.st === 'Awaiting payment') act = C2('Payment to the TPI', `<div class="grid3">${rxIn2('ref', 'Payment reference', { def: 'FT26' + rn(8), req: 1 })}</div>` + KV([['Amount', Q(x.agreed)], ['Credit note', esc(x.cn)]]) + rxActs(rxBtn('Finance', 'Record payment', 'dcpay:' + r.id)));
+  const net = C && C.kids.flatMap(k => k.recs).find(q => q.type === '1A' && q.from === x.tpi && q.dn);
+  return rxHead(r, 'Direct claim — ' + x.tpi) + MONEY('Payable to the TPI', Q(x.agreed || x.amt), null, 'TP owner ' + esc(x.owner) + ' · ' + esc(x.plate), META([['TPI reference', esc(x.ref)], ['Claim', esc(x.claim || '—')], ['Credit note', esc(x.cn || '—')], ['Paid', x.paidOut ? Q(x.paidOut) : '—']]))
+    + L2(packCard(r, !rxDone(x.st) && !/Closed/.test(x.st)) + act + rxMails(r.id) + rxLogCard(r.id),
+      C2('Case tracker', CHL([[1, 'Registered by hand', x.w], [x.st !== 'Registered', 'Liability check', x.st === 'Registered' ? '' : /Rejected|declined/.test(x.st) ? 'Not liable' : 'Insured at fault'], [!!x.agreed, 'Amount agreed', x.agreed ? Q(x.agreed) : ''], [!!x.cn, 'CC check · HoC approval · CN raised', x.cn || ''], [!!rcs(r.id).mail.length, 'E-mail to the TPI', ''], [!!x.paidOut || /Closed/.test(x.st), 'Closed', /Closed/.test(x.st) ? x.st.replace('Closed – ', '') : '']]))
+      + (net ? C2('Netting', KV([['Our recovery from ' + esc(x.tpi), Q(net.amt) + ' · ' + esc(net.dn)], ['This direct claim', Q(x.agreed || x.amt)], ['Net', Q(net.amt - (x.agreed || x.amt))]])) : '') + claimCard(C));
+}
+function caseFi(r) {
+  const x = r.x; let act = '';
+  if (x.st === 'Registered') act = C2('Verify against the slip', KV([['Slip', esc(x.slip)], ['Al Koot share', x.share + '%'], ['Leader claim (100%)', Q(x.gross)], ['Al Koot share payable', Q(x.amt)]]) + rxActs(rxBtn('Claims Handler', 'Not payable', 'finp:' + r.id, { sec: 1 }) + rxBtn('Claims Handler', 'Verified — send to HoC', 'fiver:' + r.id)));
+  else if (x.st === 'HoC approval') act = C2('Head of Claims approval', KV([['Al Koot share payable', Q(x.amt)], ['Reserve', 'None — FAC inward is paid on the leader’s advice']]) + rxActs(rxBtn('Head of Claims', 'Return', 'firet:' + r.id, { sec: 1 }) + rxBtn('Head of Claims', 'Approve', 'fiok:' + r.id)));
+  else if (x.st === 'Approved — CN raised' || x.st === 'Not payable') { const np = x.st === 'Not payable';
+    act = rxCompose(r.id, x.leader + ' — claims mailbox (party master)', (np ? 'FAC inward — not payable — ' : 'FAC inward settlement — ') + x.lref,
+      ['Dear Sir / Madam,', '', `Your claim ${x.lref} under ${x.slip} (insured ${x.insured}).`, np ? 'After checking the slip, this loss is not payable under our share.' : `Our ${x.share}% share is ${Q(x.amt)}. Credit note ${x.cn} is raised; payment follows within 5 working days.`, '', 'Regards,', 'Claims team', 'Al Koot Insurance & Reinsurance'].join('\n'),
+      np ? [] : [['Credit note ' + x.cn, Q(x.amt)]], np ? 'Send decline e-mail' : 'Send settlement e-mail', r.miss); }
+  else if (x.st === 'Awaiting payment') act = C2('Payment to the leader', `<div class="grid3">${rxIn2('ref', 'Payment reference', { def: 'FT26' + rn(8), req: 1 })}</div>` + KV([['Amount', Q(x.amt)], ['Credit note', esc(x.cn)]]) + rxActs(rxBtn('Finance', 'Record payment', 'fipay:' + r.id)));
+  return rxHead(r, 'FAC inward — ' + x.leader) + MONEY('Al Koot share payable', Q(x.amt), null, x.share + '% of ' + Q(x.gross) + ' · ' + esc(x.slip), META([['Leader claim ref', esc(x.lref)], ['Insured', esc(x.insured)], ['Credit note', esc(x.cn || '—')], ['Paid', x.paidOut ? Q(x.paidOut) : '—']]))
+    + L2(packCard(r, !/Closed/.test(x.st)) + act + rxMails(r.id) + rxLogCard(r.id), C2('Case tracker', CHL([[1, 'Registered by hand', x.w], [x.st !== 'Registered', 'Verified against the slip', ''], [!!x.cn, 'HoC approved — CN raised', x.cn || ''], [!!rcs(r.id).mail.length, 'E-mail to the leader', ''], [/Closed/.test(x.st), 'Closed', /Closed/.test(x.st) ? x.st.replace('Closed – ', '') : '']])));
+}
+
+// ── manual create: direct claim (TPI claims from Al Koot) and FAC inward
+function newDc() {
+  const f = S.rx.f, up = f.up || (f.up = {}), C = S.claims.find(c => c.posted && f.pr && c.f.rep.number.toLowerCase() === String(f.pr).trim().toLowerCase()), od = C ? odParty(C) : null;
+  if (C && od.fault !== 'Not at fault' && !up.pr) up.pr = 'Police report ' + C.f.rep.number + ' (from FNOL)';
+  const match = !f.pr ? '' : !C ? `<div class="dinfo a"><div><b>No claim with this police report</b>Register the FNOL first, or check the number.</div></div>` : od.fault === 'Not at fault' ? `<div class="dinfo a"><div><b>Al Koot insured is not at fault</b>${esc(C.no)} — the TP vehicle loss is for its own insurer. The direct claim cannot be registered.</div></div>` : `<div class="dinfo g"><div><b>Matched ${esc(C.no)}</b>${esc(C.f.pol.name)} · insured ${esc(od.fault || '')}</div></div>`;
+  return `<div class="crumb">Claims Operation &nbsp;›&nbsp; <button class="link" data-rx="back">Recovery</button> &nbsp;›&nbsp; <b>Register direct claim</b></div><div class="rxh"><h1>Register direct claim</h1></div>`
+    + L2(C2('Claim from the third-party insurer', `<div class="grid3">${rxSel('tpi', 'Third-party insurer', RX_INS, { req: 1 })}${rxIn2('ref', 'TPI claim reference', { req: 1 })}${rxIn2('pr', 'Police report number', { req: 1 })}${rxIn2('owner', 'TP vehicle owner', { req: 1 })}${rxIn2('plate', 'TP plate number', { req: 1 })}${rxIn2('amt', 'Amount claimed', { type: 'number', req: 1 })}</div>`
+      + `<div class="rxacts"><button class="btn sm" data-rx="find">Find claim</button></div>` + match)
+      + C2('Documents', DCDOCS.map(([c, l]) => doclRow(esc(l), up[c] ? esc(up[c]) : 'Optional now — needed before any e-mail', up[c] ? tagH(['Uploaded', 'g']) : `<button class="btn sm" data-rx="nup:${c}">Upload</button>`, '')).join(''))
+      + rxActs(`<button class="btn sm" data-rx="back">Cancel</button><button class="btn sm pri" data-rx="mk:dc">Register</button>`),
+      C ? claimCard(C) : C2('Matched claim', '<div class="help">Enter the police report number to find the Al Koot claim.</div>'));
+}
+function newFi() {
+  const f = S.rx.f, up = f.up || (f.up = {}), g = Number(f.gross) || 0, s = Number(f.share) || 0;
+  return `<div class="crumb">Claims Operation &nbsp;›&nbsp; <button class="link" data-rx="back">Recovery</button> &nbsp;›&nbsp; <b>Register FAC inward claim</b></div><div class="rxh"><h1>Register FAC inward claim</h1></div>`
+    + L2(C2('Claim from the leader', `<div class="grid3">${rxSel('leader', 'Leader (ceding insurer)', RX_INS, { req: 1 })}${rxIn2('lref', 'Leader claim reference', { req: 1 })}${rxIn2('slip', 'FAC slip number', { req: 1, def: 'FAC/IN/2026/' })}${rxIn2('insured', 'Insured (leader policy)', { req: 1 })}${rxIn2('gross', 'Claim amount (100%)', { type: 'number', req: 1 })}${rxIn2('share', 'Al Koot share %', { type: 'number', req: 1 })}</div>`)
+      + C2('Documents', FIDOCS.map(([c, l]) => doclRow(esc(l), up[c] ? esc(up[c]) : 'Optional now — needed before any e-mail', up[c] ? tagH(['Uploaded', 'g']) : `<button class="btn sm" data-rx="nup:${c}">Upload</button>`, '')).join(''))
+      + rxActs(`<button class="btn sm" data-rx="back">Cancel</button><button class="btn sm pri" data-rx="mk:fi">Register</button>`),
+      C2('Al Koot share', KV([['Claim (100%)', g ? Q(g) : '—'], ['Share', s ? s + '%' : '—'], ['Payable by Al Koot', g && s ? Q(r10(g * s / 100)) : '—'], ['Reserve', 'None — paid on the leader’s advice']])));
+}
+
+// ── actions
+function rxDo(a, id) {
+  if (a === 'up') { const [cid, c] = id.split(':'); const rr = rxFind(cid); const x = rr.pack.find(p => p.c === c); (rr.x ? rr.x.up : rcs(cid).up)[c] = c.toUpperCase() + '_' + cid.slice(-6) + '.pdf'; rxLog(cid, 'Document uploaded', x ? x.label : c); return; }
+  const f = S.rx.f, r = id ? rxFind(id) : null, rc = id ? rcs(id) : null;
+  const kT = (t, s, by) => { if (r && r.k) withC(r.C, () => T(r.k, t, s, by)); rxLog(id, t, s, ROLE[by] || by || 'Claims Handler'); };
+  switch (a) {
+    case 'send': {
+      if (r.miss) return toast('Add the missing documents first.');
+      const m = { dir: 'out', to: f.mto, sub: f.msub, body: f.mbody };
+      if (r.t === 'out') { const R = r.r; m.att = demandMail(r.C, r.k, R, r.pack).att; rxMail(id, m); R.st = 'Awaiting payment'; R.due = isoPlus(14); withC(r.C, () => { T(r.k, 'Demand and debit note sent', R.dn + ' to ' + R.from + ' · follow-up every 14 days'); fin(r.k, 'rec'); }); rxLog(id, 'Demand e-mail sent', R.dn + ' · ' + R.from); }
+      else if (r.t === 'fo') { rxMail(id, m); rc.st = 'Awaiting payment'; rc.sent = stamp(0); kT('FAC outward DN pack sent', r.cp + ' · ' + Q(r.amt)); }
+      else if (r.t === 'ri') { rxMail(id, m); rc.sentN = r.notes.length; rc.sentW = stamp(0); kT('Reinsurance notes sent', r.unsent + ' notes · net ' + Q(r.amt), 'Reinsurance team'); }
+      else { rxMail(id, m); const x = r.x; if (/Rejected|Not payable/.test(x.st)) { x.st = r.t === 'dc' ? 'Closed – declined' : 'Closed – not payable'; } else x.st = 'Awaiting payment'; rxLog(id, 'E-mail sent', x.st); }
+      S.rx.f = {}; return; }
+    case 'rcv': { const amt = Math.round(Number(f.amt) || 0); if (!(amt > 0)) return toast('Enter the amount.');
+      if (r.t === 'out') { const R = r.r, a2 = Math.min(amt, R.amt - R.recvd); R.recvd += a2; const full = R.recvd >= R.amt; R.st = full ? (R.type === '1A' ? 'Recovered – awaiting bulk settlement' : 'Closed – recovered') : 'Partially recovered';
+        withC(r.C, () => { T(r.k, full ? 'Recovery received' : 'Part payment received', Q(a2) + ' against ' + R.dn + (f.ref ? ' · ' + f.ref : '')); riRaise(r.k, 'CN', 'Recovery from ' + R.from, a2); }); rxLog(id, 'Receipt recorded', Q(a2)); }
+      else { rc.got = (rc.got || 0) + amt; if (r.t === 'fo' && rc.got >= r.amt) rc.st = 'Closed – recovered'; if (r.t === 'ri' && rc.got >= r.amt) rc.closed = 1; rxLog(id, r.t === 'ri' ? 'Settlement recorded' : 'Receipt recorded', Q(amt) + (f.ref ? ' · ' + f.ref : ''), r.t === 'ri' ? 'Reinsurance team' : 'Claims Handler'); }
+      S.rx.f = {}; return; }
+    case 'bulk': { r.r.st = 'Closed – recovered'; kT('Bulk settlement recorded', (f.utr || '') + ' · ' + r.r.dn, 'Finance'); S.rx.f = {}; return; }
+    case 'rem': { rc.rem = (rc.rem || 0) + 1; rxMail(id, { dir: 'out', to: r.t === 'out' ? rxTo(r.r) : r.cp + ' — mailbox (party master)', sub: 'Reminder ' + rc.rem + ' — ' + (r.t === 'out' ? r.r.dn : id), body: 'Reminder: ' + Q(r.amt - r.got) + ' is still outstanding on ' + (r.t === 'out' ? r.r.dn : id) + '. Please arrange payment.' }); if (r.t === 'out') r.r.due = isoPlus(14); kT('Reminder sent', 'Follow-up ' + rc.rem); return; }
+    case 'disp': { r.r.st = 'Disputed'; rc.disp = (r.r.type === '1A' ? 'TPI disputes liability / amount' : 'Counterparty disputes'); kT('Recovery disputed', rc.disp); return; }
+    case 'undisp': { r.r.st = r.r.recvd ? 'Partially recovered' : 'Awaiting payment'; kT('Dispute resolved', 'Back to ' + r.r.st); return; }
+    case 'to1b': { const R = r.r; R.st = 'Closed – moved to TP'; withC(r.C, () => { const tp = tpOf(), nr = addRec(r.k, '1B', tp.owner || r.k.tpN || 'Third party', 'Registered'); raiseDNs(r.k); }); kT('TPI declined — recovery moved to the third party', R.no); return; }
+    case 'wo': { rc.wo = 'Requested'; rc.woW = stamp(0); kT('Write-off requested', Q(r.r.amt - r.r.recvd) + ' balance · to the Head of Claims'); return; }
+    case 'woa': { rc.wo = 'Approved'; r.r.st = 'Closed – written off'; kT('Write-off approved', Q(r.r.amt - r.r.recvd), 'HoC'); return; }
+    case 'wor': { rc.wo = ''; kT('Write-off rejected — keep following up', '', 'HoC'); return; }
+    // direct claim
+    case 'dcliab': { r.x.st = 'Liability confirmed'; rxLog(id, 'Liability confirmed', 'Police report — insured at fault'); return; }
+    case 'dcrej': { r.x.st = 'Rejected — to notify'; rxLog(id, 'Not liable', 'Decline e-mail to the TPI'); return; }
+    case 'dcamt': { const v = Math.round(Number(f.agreed) || 0); if (!(v > 0)) return toast('Enter the agreed amount.'); r.x.agreed = v; r.x.st = 'CC check'; rxLog(id, 'Amount agreed — sent for approval', Q(v)); S.rx.f = {}; return; }
+    case 'dcret': { rxLog(id, 'Returned to the Claims Handler', '', r.x.st === 'CC check' ? 'Claims Controller' : 'Head of Claims'); r.x.st = 'Liability confirmed'; return; }
+    case 'dcok': { if (r.x.st === 'CC check') { r.x.st = 'HoC approval'; rxLog(id, 'Checked', '', 'Claims Controller'); } else { r.x.cn = 'AK-CN-2026-' + rn(); r.x.st = 'Approved — CN raised'; rxLog(id, 'Approved — credit note raised', r.x.cn + ' · ' + Q(r.x.agreed), 'Head of Claims'); } return; }
+    case 'dcpay': { r.x.paidOut = r.x.agreed; r.x.st = 'Closed – settled'; rxLog(id, 'Payment recorded', (f.ref || '') + ' · ' + Q(r.x.agreed), 'Finance'); S.rx.f = {}; return; }
+    // FAC inward
+    case 'fiver': { r.x.st = 'HoC approval'; rxLog(id, 'Verified against the slip', r.x.slip); return; }
+    case 'finp': { r.x.st = 'Not payable'; rxLog(id, 'Not payable', 'Decline e-mail to the leader'); return; }
+    case 'firet': { r.x.st = 'Registered'; rxLog(id, 'Returned to the Claims Handler', '', 'Head of Claims'); return; }
+    case 'fiok': { r.x.cn = 'AK-CN-2026-' + rn(); r.x.st = 'Approved — CN raised'; rxLog(id, 'Approved — credit note raised', r.x.cn + ' · ' + Q(r.x.amt), 'Head of Claims'); return; }
+    case 'fipay': { r.x.paidOut = r.x.amt; r.x.st = 'Closed – paid'; rxLog(id, 'Payment recorded', (f.ref || '') + ' · ' + Q(r.x.amt), 'Finance'); S.rx.f = {}; return; }
+  }
+}
+function rxMake(t) {
+  const f = S.rx.f, up = f.up || {};
+  if (t === 'dc') {
+    const C = S.claims.find(c => c.posted && f.pr && c.f.rep.number.toLowerCase() === String(f.pr).trim().toLowerCase());
+    if (!f.tpi || !f.ref || !f.owner || !f.plate || !(Number(f.amt) > 0)) return toast('Fill in the required fields.');
+    if (!C) return toast('No Al Koot claim matches this police report.');
+    if (odParty(C).fault === 'Not at fault') return toast('Al Koot insured is not at fault — cannot register a direct claim.');
+    if (!up.pr) up.pr = 'Police report ' + C.f.rep.number + ' (from FNOL)';
+    const x = { no: 'AK-DC-2026-' + rn(), claim: C.no, tpi: f.tpi, ref: f.ref, pr: C.f.rep.number, owner: f.owner, plate: f.plate, amt: Math.round(+f.amt), up, st: 'Registered', w: stamp(0) };
+    S.dcIn.unshift(x); withC(C, () => T(C.kids[0], 'Direct claim registered in Recovery', x.no + ' · ' + x.tpi + ' · ' + Q(x.amt))); rxLog(x.no, 'Direct claim registered', x.tpi + ' · ' + x.ref + (packMiss(dcRowM(x).pack) ? ' · incomplete documents' : ''));
+    return x.no;
+  }
+  if (!f.leader || !f.lref || !f.slip || !f.insured || !(Number(f.gross) > 0) || !(Number(f.share) > 0 && Number(f.share) <= 100)) return toast('Fill in the required fields.');
+  const x = { no: 'AK-FAI-2026-' + rn(), leader: f.leader, lref: f.lref, slip: f.slip, insured: f.insured, gross: Math.round(+f.gross), share: +f.share, amt: r10(+f.gross * +f.share / 100), up, st: 'Registered', w: stamp(0) };
+  S.fiIn.unshift(x); rxLog(x.no, 'FAC inward claim registered', x.leader + ' · ' + x.lref + (packMiss(fiRowM(x).pack) ? ' · incomplete documents' : ''));
+  return x.no;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-rx]'); if (!t || t.disabled) return; e.stopPropagation();
+  const v = t.dataset.rx, i = v.indexOf(':'), a = i < 0 ? v : v.slice(0, i), arg = i < 0 ? '' : v.slice(i + 1), x = S.rx;
+  if (a === 't') { x.t = arg; x.b = 'all'; return renderRec(); }
+  if (a === 'b') { x.b = arg; return renderRec(); }
+  if (a === 'back') { x.id = null; x.nw = null; x.f = {}; return renderRec(); }
+  if (a === 'open') { const dr = document.getElementById('drawer'); if (dr) dr.innerHTML = ''; x.nw = null; x.id = arg; const r = rxFind(arg); if (r) x.t = r.t; x.f = {}; if (S.mode !== 'rec') go('rec'); else renderRec(); document.getElementById('content').scrollTop = 0; return; }
+  if (a === 'new') { const [tt, cno] = arg.split(':'); const dr = document.getElementById('drawer'); if (dr) dr.innerHTML = ''; x.id = null; x.nw = tt; x.t = tt; x.f = { up: {} }; if (cno) { const C = S.claims.find(c => c.no === cno); if (C) x.f.pr = C.f.rep.number; } if (S.mode !== 'rec') go('rec'); else renderRec(); return; }
+  if (a === 'find') return renderRec();
+  if (a === 'nup') { const L = (x.nw === 'dc' ? DCDOCS : FIDOCS).find(d => d[0] === arg); (x.f.up = x.f.up || {})[arg] = L[1].replace(/[^A-Za-z]+/g, '_') + '.pdf'; return renderRec(); }
+  if (a === 'mk') { const no = rxMake(arg); if (!no) return; x.nw = null; x.id = no; x.f = {}; renderRec(); document.getElementById('content').scrollTop = 0; return; }
+  const top = document.getElementById('content').scrollTop;
+  rxDo(a, arg); renderRec(); document.getElementById('content').scrollTop = top;
+}, true);
+document.addEventListener('input', e => { const t = e.target, f = t.dataset && t.dataset.rf; if (!f) return; if (f === 's') { S.rx.s = t.value; rxBody(); return; } S.rx.f[f] = t.value; if (S.rx.nw === 'fi' && (f === 'gross' || f === 'share')) { const p = t.selectionStart; renderRec(); const n = document.querySelector(`[data-rf="${f}"]`); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e2) { } } } });
+document.addEventListener('change', e => { const t = e.target, f = t.dataset && t.dataset.rf; if (!f || t.tagName !== 'SELECT') return; S.rx.f[f] = t.value; });
+// documents opened from a recovery case: switch to the claim + child claim for the shared viewer, then restore
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-doc]'); if (!t) return; let no, kid; if (t.dataset.rxc) [no, kid] = t.dataset.rxc.split('|'); else if (S.mode === 'rec' && S.rx.id) { const r = rxFind(S.rx.id); if (!r || !r.C) return; no = r.C.no; kid = r.kid; } else return; const C = S.claims.find(c => c.no === no); if (!C) return;
+  const o = S.claim, os = C.sel; S.claim = C; if (kid) C.sel = kid; else if (!C.sel) C.sel = C.kids[0].id;
+  setTimeout(() => { C.sel = os || C.sel; S.claim = o || C; }, 0);
+}, true);
+// recovery documents generated here: demand letter, debit note, credit note to the garage, subrogation letter
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-doc]'); if (!t || !['rdl', 'rdn', 'rcn', 'rsub'].includes(t.dataset.doc)) return;
+  setTimeout(() => {
+    const box = document.getElementById('evbox'); if (!box) return; const R = rxFind(t.dataset.rxid || S.rx.id || '') || {}; if (!R.C) return; const kind = t.dataset.doc, C = R.C, k = R.k || C.kids.find(q => q.id === R.kid) || C.kids[0], f = C.f, d = k.data, rr = R.r || {}, rc = rcs(R.id);
+    const nm = { rdl: 'Recovery_demand_letter.pdf', rdn: (rr.dn || rc.dn || 'Debit_note') + '.pdf', rcn: (d.cn || 'Credit_note') + '.pdf', rsub: 'Subrogation_letter.pdf' }[kind];
+    const body = kind === 'rdn' ? `<h4>DEBIT NOTE</h4><p class="dc">${esc(rr.dn || rc.dn || '')} · ${fmtD(isoPlus(0))}</p>${kv4([['To', esc(R.cp || '')], ['Our claim no.', C.no], ['Policy no.', esc(f.pol.number)], ['Police report', esc(f.rep.number)]])}<table class="hist"><tr><th>Description</th><th style="text-align:right">Amount</th></tr><tr><td>${esc(R.sub || 'Recovery')}${rr.basis ? ' — ' + esc(rr.basis) : ''}</td><td style="text-align:right">${Q(R.dnAmt || rr.amt || R.amt)}</td></tr></table>`
+      : kind === 'rcn' ? `<h4>CREDIT NOTE — PAYMENT TO THE GARAGE</h4><p class="dc">${esc(d.cn || '')}</p>${kv4([['Payee', esc(withC(C, () => payee(k)))], ['Our claim no.', C.no], ['Amount paid', Q(k.paid)], ['Payment reference', esc(d.payref || '—')]])}`
+      : kind === 'rsub' ? `<h4>SUBROGATION LETTER</h4><p class="dc">${C.no}</p><p style="font-size:13px;line-height:1.6">I, ${esc(f.pol.name)}, having received settlement of my claim ${C.no} from Al Koot Insurance &amp; Reinsurance, transfer to Al Koot all my rights of recovery against any party responsible for the loss of ${fmtD(f.inc.date || isoPlus(0))}.</p><div class="sig"><div>✓ Signed<b>${esc(f.pol.name)}</b><span>Insured</span></div></div>`
+      : `<h4>RECOVERY DEMAND</h4><p class="dc">${esc(rr.dn || '')} · ${fmtD(isoPlus(0))}</p>${kv4([['To', esc(rr.from || R.cp || '')], ['Our claim no.', C.no], ['Our insured', esc(f.pol.name)], ['Police report', esc(f.rep.number)], ['Accident date', f.inc.date ? fmtD(f.inc.date) : '—'], ['Amount due', Q((rr.amt || 0) - (rr.recvd || 0))]])}<p style="font-size:13px;line-height:1.6">Al Koot has settled this claim in full. Under the subrogation rights transferred by our insured, please pay the amount above within 14 days against our debit note. The recovery pack is enclosed.</p>`;
+    box.innerHTML = `<div class="evov" data-evx="1"><div class="evbig docv" data-evk="1"><div class="dvh"><b>${esc(nm)}</b><button class="btn sm" data-toast="Downloaded ${esc(nm)}">Download</button><button class="btn sm" data-evx="1">Close</button></div><div class="dvb"><div class="dsheet">${dhdr()}${body}</div></div></div></div>`;
+  }, 0);
+});
+
+// ── claim details → Recovery tab: every recovery on this claim, by type, with the documents flag
+recBlock = function (C) {
+  const T5 = [['out', 'Outbound — recover from others'], ['dc', 'Direct claim — claims against Al Koot'], ['fo', 'FAC outward'], ['ri', 'Reinsurance outward']], R = {}; T5.forEach(([t]) => R[t] = rxRows(t, C));
+  const exp = R.out.filter(r => !/moved to TP/.test(r.st)).reduce((a, r) => a + (r.amt || 0), 0) + R.fo.reduce((a, r) => a + r.amt, 0), got = R.out.reduce((a, r) => a + (r.got || 0), 0) + R.fo.reduce((a, r) => a + r.got, 0), paid = sumK(C, k => k.paid), inc = T5.reduce((a, [t]) => a + R[t].filter(r => r.miss).length, 0);
+  let h = `<div class="tiles"><div><span>Recoverable</span><b>${Q(exp)}</b></div><div><span>Recovered</span><b class="g">${Q(got)}</b></div><div><span>Outstanding</span><b class="r">${Q(Math.max(0, exp - got))}</b></div><div><span>Al Koot net payout</span><b>${Q(paid - got)}</b></div></div>`;
+  if (inc) h += `<div class="dinfo a"><div><b>Incomplete documents on ${inc} case${inc > 1 ? 's' : ''}</b>E-mails go only when the pack is complete.</div></div>`;
+  T5.forEach(([t, l]) => { const rows = R[t];
+    h += dsc(l + ' · ' + rows.length, rows.length ? `<table class="hist"><tr><th>Case</th><th>Counterparty</th><th style="text-align:right">Amount</th><th style="text-align:right">${t === 'dc' ? 'Paid' : 'Received'}</th><th>Status</th><th></th></tr>${rows.map(r => `<tr><td class="nw">${esc(r.id)}${r.kid ? ' <span class="help">-' + r.kid.slice(-2) + '</span>' : ''}</td><td>${esc(r.cp)}<div class="help">${esc(r.sub)}</div></td><td style="text-align:right;white-space:nowrap">${r.amt || (r.notes && r.notes.length) ? Q(r.amt) : '—'}</td><td style="text-align:right;white-space:nowrap">${r.got ? Q(r.got) : '—'}</td><td>${tagH(rxTag(r.st))}${r.miss ? ' ' + tagH(['Incomplete documents', 'r']) : ''}</td><td style="text-align:right"><button class="link" style="font-size:12.5px" data-rx="open:${r.id}">Open</button></td></tr>`).join('')}</table>`
+      : `<div class="help">${{ out: 'No outbound recovery on this claim.', dc: 'No claim received from another insurer.', fo: 'Al Koot holds 100% of this policy — no FAC outward.', ri: 'Not posted yet.' }[t]}</div>`,
+      t === 'dc' && C.posted && odParty(C).fault !== 'Not at fault' ? `<button class="link" style="font-size:12.5px" data-rx="new:dc:${C.no}">Register direct claim</button>` : '');
+  });
+  return h;
+};
+// seed: one manual direct claim and two FAC inward claims (one with the full pack, one flagged incomplete)
+function rxSeed() {
+  if (S.rxSeed) return; S.rxSeed = 1;
+  const C = S.claims.find(c => c.posted && odParty(c).fault === 'At fault' && !c.kids.some(k => k.dc));
+  if (C) { const tp = withC(C, () => tpOf());
+    const x = { no: 'AK-DC-2026-' + rn(), claim: C.no, tpi: 'Doha Insurance Group', ref: 'DIG/MC/2026/' + rn(4), pr: C.f.rep.number, owner: tp.owner || 'Saeed Al Marri', plate: tp.plate || '552190', amt: 9850, up: { tcl: 'TPI_claim_letter.pdf', pr: 'Police report ' + C.f.rep.number + ' (from FNOL)', est: 'TPI_approved_estimate.pdf' }, st: 'Registered', w: stamp(0) };
+    S.dcIn.push(x); rxLog(x.no, 'Direct claim registered', x.tpi + ' · ' + x.ref + ' · incomplete documents'); }
+  const a = { no: 'AK-FAI-2026-' + rn(), leader: 'Qatar Insurance Company (QIC)', lref: 'QIC/FAC/CL/2026/0418', slip: 'FAC/IN/2026/0007', insured: 'Gulf Logistics Fleet WLL', gross: 186000, share: 15, amt: 27900, up: { adv: 'QIC_claim_advice.pdf', slip: 'FAC_IN_2026_0007.pdf', sr: 'QIC_survey_report.pdf', stl: 'QIC_settlement_proof.pdf', ldn: 'QIC_debit_note.pdf' }, st: 'Registered', w: stamp(0) };
+  const b = { no: 'AK-FAI-2026-' + rn(), leader: 'Al Khaleej Takaful', lref: 'AKT/MOT/2026/1192', slip: 'FAC/IN/2026/0011', insured: 'Doha Rent A Car', gross: 64000, share: 20, amt: 12800, up: { adv: 'AKT_claim_advice.pdf', slip: 'FAC_IN_2026_0011.pdf' }, st: 'Registered', w: stamp(0) };
+  [a, b].forEach(x => { S.fiIn.push(x); rxLog(x.no, 'FAC inward claim registered', x.leader + ' · ' + x.lref + (packMiss(fiRowM(x).pack) ? ' · incomplete documents' : '')); });
+}
+(() => { const p = rxRows; rxRows = function (t, C0) { if (S.claims && S.claims.length) rxSeed(); return p(t, C0); }; })();
+
+// drawer tab label counts every recovery case on the claim
+(() => { const p = renderCDrawer; renderCDrawer = function () { p.apply(this, arguments); const C = S.claim, n = ['out', 'dc', 'fo', 'ri'].reduce((a, t) => a + rxRows(t, C).length, 0), b = document.querySelector('#drawer [data-dtab="rec"]'); if (b) b.textContent = 'Recovery' + (n ? ' · ' + n : ''); }; })();
 
 // ───────────────────────────── queues
 const kidOf = (id, C = S.claim) => C.kids.find(k => k.id === id);
